@@ -42,7 +42,7 @@ const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim
     $('#ex-cap').textContent=t===0?`门槛为 0：每题都答。「只算答对」时这就是最高分，但也产生了约 ${s.e.toFixed(0)} 个错误回答。`:`门槛提高后，答错的少了，「只算答对」的分却只降不升，所以只看准确率的评测永远鼓励瞎猜。而在「答错扣 ${pen} 分」的规则下，门槛约 ${best}% 时得分最高。`;
     plot(t);}
   sl.addEventListener('input',render);
-  cv.addEventListener('pointerdown',e=>{const rc=cv.getBoundingClientRect();const x=(e.clientX-rc.left)/rc.width*cv.width;const v=Math.max(0,Math.min(95,Math.round(((x-44)/(cv.width-58)*.95*100)/5)*5));sl.value=v;render();});
+  cv.addEventListener('click',e=>{const rc=cv.getBoundingClientRect();const x=(e.clientX-rc.left)/rc.width*cv.width;const v=Math.max(0,Math.min(95,Math.round(((x-44)/(cv.width-58)*.95*100)/5)*5));sl.value=v;render();});
   render();
 })();
 

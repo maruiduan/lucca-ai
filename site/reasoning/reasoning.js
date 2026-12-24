@@ -66,7 +66,7 @@ function segs(box,items,cur,cb){items.forEach(([k,n])=>{const b=el('button',k===
     $('#sc-cap').textContent=N===1?'只写 1 遍时，投票等于没投。把 N 往右拖。':p>.5?`写 ${N} 遍取多数，准确率从 ${(p*100).toFixed(0)}% 升到 ${(m*100).toFixed(1)}%，代价是 ${N} 倍的计算。注意曲线越往右越平：多投的票，收益递减。`:p<.5?`p 低于 50% 时，错的票总是更多，投得越多越确定地选错：准确率从 ${(p*100).toFixed(0)}% 降到 ${(m*100).toFixed(1)}%。`:'p 正好 50%：投票既不帮忙也不添乱。';
     $('#sc-vote').innerHTML='';plot(p,N);}
   sp.addEventListener('input',render);sn.addEventListener('input',render);
-  cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*cv.width;const n=1+(x-46)/(cv.width-60)*24;sn.value=Math.max(0,Math.min(12,Math.round((n-1)/2)));render();});
+  cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*cv.width;const n=1+(x-46)/(cv.width-60)*24;sn.value=Math.max(0,Math.min(12,Math.round((n-1)/2)));render();});
   $('#sc-run').onclick=()=>{const p=sp.value/100,N=2*sn.value+1;const v=$('#sc-vote');v.innerHTML='';let k=0;
     for(let i=0;i<N;i++){const ok=Math.random()<p;k+=ok;const s=el('span',ok?'ok':'no',ok?'✓':'✗');s.style.animationDelay=(i*40)+'ms';v.append(s);}
     const win=k>N/2;$('#sc-cap').textContent=`这次 ${N} 票里 ${k} 票对、${N-k} 票错，多数投票的结果：${win?'答对 ✓':'答错 ✗'}。多点几次，答对的比例会接近上面的 ${(maj(p,N)*100).toFixed(1)}%。`;};

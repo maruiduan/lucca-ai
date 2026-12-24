@@ -132,6 +132,12 @@ def main():
     if len(sys.argv) != 3:
         raise SystemExit("usage: upload_oss.py DIST bucket-name | upload_oss.py --check")
     dist, bucket_name = Path(sys.argv[1]), sys.argv[2]
+    if not dist.is_dir():
+        raise SystemExit(f"Invalid build directory: {dist}")
+    index = dist / "index.html"
+    files = sorted(p for p in dist.rglob("*") if p.is_file() and p.name != "stamp-manifest.json")
+    if index not in files or not index.stat().st_size:
+        raise SystemExit(f"Missing or empty homepage: {index}")
     ak = os.environ.get("OSS_ACCESS_KEY_ID") or ""
     sk = os.environ.get("OSS_ACCESS_KEY_SECRET") or ""
     if not ak or not sk:
@@ -139,7 +145,6 @@ def main():
     import oss2
     endpoint = os.environ.get("OSS_ENDPOINT", "https://oss-cn-hongkong.aliyuncs.com")
     b = oss2.Bucket(oss2.Auth(ak, sk), endpoint, bucket_name)
-    files = sorted(p for p in dist.rglob("*") if p.is_file() and p.name != "stamp-manifest.json")
     assets, entries = [], []
     for p in files:
         rel = p.relative_to(dist).as_posix()
