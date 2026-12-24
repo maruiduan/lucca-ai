@@ -4,7 +4,28 @@ const {$,el,reduce}=window.AI;
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 function ctx2(cv){const c=cv.getContext('2d');return c;}
 function ptr(cv,e){const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height};}
-function dragOn(cv,fn){let down=false;cv.addEventListener('pointerdown',e=>{down=true;cv.setPointerCapture(e.pointerId);fn(ptr(cv,e),'down');});cv.addEventListener('pointermove',e=>{if(down)fn(ptr(cv,e),'move');});const up=()=>{down=false;};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);}
+function dragOn(cv,fn){
+  let start=null,dragging=false;
+  cv.addEventListener('pointerdown',e=>{
+    if(e.isPrimary===false||e.button!==0)return;
+    start=e;dragging=false;cv.setPointerCapture(e.pointerId);
+  });
+  function update(e){
+    if(!start||start.pointerId!==e.pointerId)return;
+    const up=e.type==='pointerup';
+    if(!dragging){
+      const dx=Math.abs(e.clientX-start.clientX),dy=Math.abs(e.clientY-start.clientY);
+      if(Math.max(dx,dy)<8){if(!up)return;}
+      else if(dy>=dx){start=null;return;}
+      else dragging=true;
+    }
+    if(up)start=null;
+    fn(ptr(cv,e));
+  }
+  cv.addEventListener('pointermove',update);
+  cv.addEventListener('pointerup',update);
+  cv.addEventListener('pointercancel',e=>{if(start?.pointerId===e.pointerId)start=null;});
+}
 
 /* ① 数据清洗 */
 (function(){
@@ -91,17 +112,33 @@ function dragOn(cv,fn){let down=false;cv.addEventListener('pointerdown',e=>{down
    '唐诗':`床前明月光\n疑是地上霜\n举头望明月\n低头思故乡\n白日依山尽\n黄河入海流\n欲穷千里目\n更上一层楼\n春眠不觉晓\n处处闻啼鸟\n夜来风雨声\n花落知多少\n红豆生南国\n春来发几枝\n愿君多采撷\n此物最相思\n千山鸟飞绝\n万径人踪灭\n孤舟蓑笠翁\n独钓寒江雪\n松下问童子\n言师采药去\n只在此山中\n云深不知处\n锄禾日当午\n汗滴禾下土\n谁知盘中餐\n粒粒皆辛苦\n离离原上草\n一岁一枯荣\n野火烧不尽\n春风吹又生`,
    '日常':`今天天气很好\n我们去公园散步吧\n我想吃火锅\n小猫喜欢晒太阳\n小狗在门口等主人\n妈妈在厨房做饭\n这家店的面条很好吃\n明天我想去图书馆看书\n春天来了花都开了\n你今天吃饭了吗\n周末我们一起去看电影吧\n今天下雨了记得带伞\n我喜欢喝热茶\n天空很蓝白云很白\n谢谢你的帮助\n祝你天天开心`
   };
-  let lines=[],V=[],idx=new Map(),cnt,rowN,Wt,N=0,opt=0,steps=0,hist=[],timer=null,name='唐诗';
+  let V=[],cnt,rowN,Wt,N=0,opt=0,steps=0,hist=[],timer=null,name='唐诗';
   const cv=$('#mini-cv'),c=cv.getContext('2d'),ta=$('#mini-text');
+  const runBtn=$('#mini-run'),hint=$('#mini-hint'),maxLength=4000,maxChars=256;
+  let pending=null,version=0;
+  function clearModel(){
+    clearTimeout(pending);pending=null;version++;
+    steps=0;stop();runBtn.disabled=true;
+    V=[];cnt=rowN=Wt=null;hist=[];N=opt=0;
+    $('#mini-n').textContent='0';$('#mini-l').textContent=$('#mini-p').textContent='–';
+    $('#mini-sample').replaceChildren();c.clearRect(0,0,cv.width,cv.height);
+    hint.textContent='';
+  }
   function setup(text){
-    lines=text.split(/\n+/).map(s=>s.replace(/[\s，。！？、,.!?]/g,'')).filter(Boolean);
-    const chars=new Set();lines.forEach(l=>[...l].forEach(ch=>chars.add(ch)));
-    V=['^','$',...chars];idx=new Map(V.map((v,i)=>[v,i]));const n=V.length;
+    // 先用 UTF-16 长度挡住超大粘贴，再按实际字符数判断。
+    if(text.length>maxLength*2||[...text].length>maxLength){
+      hint.textContent='文字太长了，请缩短到 '+maxLength+' 个字符以内（含空格、标点和换行）。';return;
+    }
+    const lines=text.split(/\n+/).map(s=>s.replace(/[^\p{L}\p{N}]/gu,'')).filter(Boolean);
+    if(!lines.length){hint.textContent='请输入一些文字或数字，每行一句。空格和标点不会参与训练。';return;}
+    const chars=new Set(lines.join(''));
+    if(chars.size>maxChars){hint.textContent='不同的字太多了，请换一小段文字，最多用 '+maxChars+' 种不同的字或数字。';return;}
+    V=['^','$',...chars];const idx=new Map(V.map((v,i)=>[v,i])),n=V.length;
     cnt=Array.from({length:n},()=>new Float64Array(n));rowN=new Float64Array(n);N=0;
     lines.forEach(l=>{const t=['^',...l,'$'];for(let i=0;i<t.length-1;i++){const a=idx.get(t[i]),b=idx.get(t[i+1]);cnt[a][b]++;rowN[a]++;N++;}});
     Wt=Array.from({length:n},()=>new Float64Array(n));
     opt=0;for(let a=0;a<n;a++)for(let b=0;b<n;b++)if(cnt[a][b])opt-=cnt[a][b]*Math.log(cnt[a][b]/rowN[a]);opt/=N;
-    steps=0;hist=[loss()];$('#mini-p').textContent=(n*n).toLocaleString();upd();draw();sample();
+    hist=[loss()];$('#mini-p').textContent=(n*n).toLocaleString();upd();draw();sample();runBtn.disabled=false;
   }
   function soft(row){let m=-1e9;for(const v of row)m=Math.max(m,v);let z=0;const p=new Float64Array(row.length);for(let i=0;i<row.length;i++){p[i]=Math.exp(row[i]-m);z+=p[i];}for(let i=0;i<p.length;i++)p[i]/=z;return p;}
   function loss(){let L=0;for(let a=0;a<V.length;a++){if(!rowN[a])continue;const p=soft(Wt[a]);for(let b=0;b<V.length;b++)if(cnt[a][b])L-=cnt[a][b]*Math.log(p[b]);}return L/N;}
@@ -129,11 +166,27 @@ function dragOn(cv,fn){let down=false;cv.addEventListener('pointerdown',e=>{down
   function stop(){cancelAnimationFrame(timer);timer=null;$('#mini-run').textContent=steps?'▶ 继续训练':'▶ 开始训练';}
   function run(){let k=0;const loop=()=>{for(let i=0;i<(reduce?10:1);i++)train();k++;upd();draw();if(k%15===0)sample();
       if(hist[hist.length-1]-opt<.01||steps>=600){stop();sample();return;}timer=requestAnimationFrame(loop);};timer=requestAnimationFrame(loop);$('#mini-run').textContent='❚❚ 暂停';}
-  $('#mini-run').onclick=()=>timer?stop():run();
-  $('#mini-reset').onclick=()=>{stop();setup(name==='自己写'?ta.value||'你好':C[name]);stop();};
-  ['唐诗','日常','自己写'].forEach(n=>{const b=el('button',n===name?'on':'',n);b.onclick=()=>{name=n;document.querySelectorAll('#mini-corpus button').forEach(x=>x.classList.toggle('on',x===b));ta.hidden=n!=='自己写';stop();setup(n==='自己写'?(ta.value||'在这里输入你自己的句子\n每行一句'):C[n]);stop();};$('#mini-corpus').append(b);});
-  let tt;ta.addEventListener('input',()=>{clearTimeout(tt);tt=setTimeout(()=>{stop();setup(ta.value||'你好');stop();},400);});
-  setup(C[name]);
+  runBtn.onclick=()=>timer?stop():run();
+  function resetModel(){clearModel();setup(name==='自己写'?ta.value:C[name]);}
+  $('#mini-reset').onclick=resetModel;
+  ['唐诗','日常','自己写'].forEach(n=>{
+    const b=el('button',n===name?'on':'',n);
+    b.onclick=()=>{
+      name=n;document.querySelectorAll('#mini-corpus button').forEach(x=>x.classList.toggle('on',x===b));
+      ta.hidden=n!=='自己写';resetModel();
+    };
+    $('#mini-corpus').append(b);
+  });
+  ta.addEventListener('input',()=>{
+    if(name!=='自己写')return;
+    clearModel();
+    const current=version;
+    pending=setTimeout(()=>{
+      if(current!==version||name!=='自己写')return;
+      pending=null;setup(ta.value);
+    },400);
+  });
+  resetModel();
   AI.onVisible(cv,v=>{if(!v&&timer)stop();});
 })();
 

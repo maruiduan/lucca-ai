@@ -9,7 +9,7 @@
 <title>工具调用 · AI 是怎么回事 · lucca</title>
 <!--seo--><meta name="description" content="工具调用（function calling）是什么：模型怎么「动手」查天气、算数、调接口，一次调用实际传了什么。"><link rel="canonical" href="https://ai.lucca.top/tools/"><meta property="og:type" content="article"><meta property="og:site_name" content="AI 是怎么回事 · lucca"><meta property="og:title" content="工具调用 · AI 是怎么回事 · lucca"><meta property="og:description" content="工具调用（function calling）是什么：模型怎么「动手」查天气、算数、调接口，一次调用实际传了什么。"><meta property="og:url" content="https://ai.lucca.top/tools/"><meta property="og:locale" content="zh_CN"><meta property="og:image" content="https://ai.lucca.top/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI 是怎么回事 · lucca"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ai.lucca.top/og.png"><meta name="twitter:image:alt" content="AI 是怎么回事 · lucca"><!--/seo-->
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/ai.css?v=4">
+<link rel="stylesheet" href="../assets/ai.css?v=7">
 <style>
 .lanes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 4px}
 .lane{text-align:center;font-size:12.5px;padding:7px 2px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--sub);transition:all .25s}
@@ -25,8 +25,8 @@
 @media (prefers-reduced-motion:reduce){.sc{animation:none}}
 .ann{list-style:none;padding:0!important;margin:6px 0}
 .ann li{font-size:14.5px;margin:6px 0;padding-left:30px;position:relative}
-.ann li i{position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font:600 12px/22px system-ui;text-align:center;font-style:normal}
-.rawbox .n{display:inline-block;width:17px;height:17px;border-radius:50%;background:var(--accent);color:#fff;font:600 11px/17px system-ui;text-align:center;margin-left:4px}
+.ann li i{position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--on-fill);font:600 12px/22px system-ui;text-align:center;font-style:normal}
+.rawbox .n{display:inline-block;width:17px;height:17px;border-radius:50%;background:var(--accent);color:var(--on-fill);font:600 11px/17px system-ui;text-align:center;margin-left:4px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
 .sch{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0;background:var(--bg)}
 .sch .nm{font:600 14px ui-monospace,monospace;color:var(--blue)}
@@ -34,7 +34,7 @@
 .par{display:grid;gap:6px;margin:10px 0}
 .par .r{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:8px;font-size:13px;color:var(--sub)}
 .par .tr{position:relative;height:26px;background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.par .tr span{position:absolute;top:3px;bottom:3px;border-radius:6px;font-size:11.5px;color:#fff;display:flex;align-items:center;justify-content:center;transform-origin:left;transform:scaleX(0);transition:transform .7s ease}
+.par .tr span{position:absolute;top:3px;bottom:3px;border-radius:6px;font-size:11.5px;color:var(--on-fill);display:flex;align-items:center;justify-content:center;transform-origin:left;transform:scaleX(0);transition:transform .7s ease}
 .par.go .tr span{transform:scaleX(1)}
 .par .m{background:var(--accent)}.par .t{background:var(--blue)}
 #sch-bars .cand{grid-template-columns:112px 1fr 48px;gap:8px}
@@ -56,7 +56,7 @@ var _hmt = _hmt || [];
 </head>
 <body>
 <div class="progress" id="progress"></div>
-<div class="sbar ui" id="sbar" aria-hidden="true"><button id="sb-toc" aria-label="打开目录">☰ 目录</button><span id="sb-cur"></span><button id="fs-m" aria-label="缩小字号">A−</button><button id="fs-p" aria-label="放大字号">A+</button></div>
+<div class="sbar ui" id="sbar" aria-hidden="true" inert><button id="sb-toc" aria-label="打开目录">☰ 目录</button><span id="sb-cur"></span><button id="fs-m" aria-label="缩小字号">A−</button><button id="fs-p" aria-label="放大字号">A+</button></div>
 <div class="sheet ui" id="sheet" hidden><div class="sheet-bg" id="sheet-bg"></div><div class="sheet-body" role="dialog" aria-label="目录"><div class="sheet-h"><b>目录</b><button id="sheet-x" aria-label="关闭">✕</button></div><ol id="sheet-list"></ol></div></div>
 <div class="wrap">
 <nav class="crumb"><a class="home" href="https://www.lucca.top/" aria-label="回 lucca 首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg><span>lucca</span></a><span>›</span><a href="../">AI 是怎么回事</a><span>›</span><span>第 9 篇</span></nav>
@@ -64,7 +64,8 @@ var _hmt = _hmt || [];
 <h1>工具调用：模型怎么「动手」</h1>
 <p class="meta-line"><span>第二部分 · 智能体</span><span>第 1 篇</span><span>约 14 分钟</span><span>3 个小实验</span></p>
 <div class="lead"><small>一句话结论</small>模型本身只会输出文字。工具调用（function calling）就是让它输出一种<strong>格式固定的文字</strong>，意思是「请帮我用某个工具、参数是这些」；真正去执行的是<strong>你的程序</strong>，执行完把结果再交回给模型，由它写成回答。模型负责<strong>决定</strong>，程序负责<strong>动手</strong>。</div>
-<details class="toc" id="toc" open><summary><b>目录</b><span class="toc-n">8 节 · 点开/收起</span></summary>
+<details class="toc" id="toc"><summary><b>目录</b><span class="toc-n">8 节 · 点开/收起</span></summary>
+<script>if(innerWidth>=560||location.hash==='#toc')document.currentScript.parentElement.open=true</script>
 <ol>
 <li><a href="#s1">只会说话的大脑</a></li>
 <li><a href="#s2">一次工具调用的来回</a></li>
@@ -236,7 +237,7 @@ var _hmt = _hmt || [];
 </article>
 <footer>© <span id="y"></span> lucca.top</footer>
 </div>
-<script src="../assets/common.js?v=3"></script>
-<script src="tools.js?v=1"></script>
+<script src="../assets/common.js?v=5"></script>
+<script src="tools.js?v=3"></script>
 </body>
 </html>

@@ -51,7 +51,7 @@ function segs(box,items,cur,cb){items.forEach(([k,n])=>{const b=el('button',k===
   sl.addEventListener('input',render);
   $('#q-out').onclick=()=>{out=!out;$('#q-out').classList.toggle('on',out);render();};
   $('#q-grp').onclick=()=>{grp=!grp;$('#q-grp').classList.toggle('on',grp);render();};
-  cv.addEventListener('pointerdown',()=>{out=!out;$('#q-out').classList.toggle('on',out);render();});
+  cv.addEventListener('click',()=>{out=!out;$('#q-out').classList.toggle('on',out);render();});
   render();
 })();
 

@@ -9,7 +9,7 @@
 <title>预训练 · AI 是怎么回事 · lucca</title>
 <!--seo--><meta name="description" content="预训练是怎么回事：大模型如何从海量文字里学会「接话」，数据、算力和规模各起什么作用。"><link rel="canonical" href="https://ai.lucca.top/pretrain/"><meta property="og:type" content="article"><meta property="og:site_name" content="AI 是怎么回事 · lucca"><meta property="og:title" content="预训练 · AI 是怎么回事 · lucca"><meta property="og:description" content="预训练是怎么回事：大模型如何从海量文字里学会「接话」，数据、算力和规模各起什么作用。"><meta property="og:url" content="https://ai.lucca.top/pretrain/"><meta property="og:locale" content="zh_CN"><meta property="og:image" content="https://ai.lucca.top/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI 是怎么回事 · lucca"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ai.lucca.top/og.png"><meta name="twitter:image:alt" content="AI 是怎么回事 · lucca"><!--/seo-->
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/ai.css?v=4">
+<link rel="stylesheet" href="../assets/ai.css?v=7">
 <script>
 var _hmt = _hmt || [];
 (function () {
@@ -25,7 +25,7 @@ var _hmt = _hmt || [];
 </head>
 <body>
 <div class="progress" id="progress"></div>
-<div class="sbar ui" id="sbar" aria-hidden="true"><button id="sb-toc" aria-label="打开目录">☰ 目录</button><span id="sb-cur"></span><button id="fs-m" aria-label="缩小字号">A−</button><button id="fs-p" aria-label="放大字号">A+</button></div>
+<div class="sbar ui" id="sbar" aria-hidden="true" inert><button id="sb-toc" aria-label="打开目录">☰ 目录</button><span id="sb-cur"></span><button id="fs-m" aria-label="缩小字号">A−</button><button id="fs-p" aria-label="放大字号">A+</button></div>
 <div class="sheet ui" id="sheet" hidden><div class="sheet-bg" id="sheet-bg"></div><div class="sheet-body" role="dialog" aria-label="目录"><div class="sheet-h"><b>目录</b><button id="sheet-x" aria-label="关闭">✕</button></div><ol id="sheet-list"></ol></div></div>
 <div class="wrap">
 <nav class="crumb"><a class="home" href="https://www.lucca.top/" aria-label="回 lucca 首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg><span>lucca</span></a><span>›</span><a href="../">AI 是怎么回事</a><span>›</span><span>第 2 篇</span></nav>
@@ -33,7 +33,8 @@ var _hmt = _hmt || [];
 <h1>预训练：从海量文字里学「接话」</h1>
 <p class="meta-line"><span>第一部分 · 大模型本身</span><span>第 2 篇</span><span>约 15 分钟</span><span>4 个小实验</span></p>
 <div class="lead"><small>一句话结论</small>预训练就是让模型对着海量文字一遍遍<strong>猜下一个 token</strong>，每猜一次就按「错得有多离谱」把上千亿个旋钮往「猜得更准」的方向拧一点点。拧完得到的叫<strong>基础模型</strong>：知识很多、很会接话，但还不会好好回答问题。</div>
-<details class="toc" id="toc" open><summary><b>目录</b><span class="toc-n">8 节 · 点开/收起</span></summary>
+<details class="toc" id="toc"><summary><b>目录</b><span class="toc-n">8 节 · 点开/收起</span></summary>
+<script>if(innerWidth>=560||location.hash==='#toc')document.currentScript.parentElement.open=true</script>
 <ol>
 <li><a href="#s1">先打个比方：读遍图书馆的学徒</a></li>
 <li><a href="#s2">第一步：准备教材</a></li>
@@ -114,7 +115,8 @@ var _hmt = _hmt || [];
 <div class="demo" id="mini-demo">
  <div class="demo-h"><b>小实验 ④：训练你自己的语言模型</b><span class="badge">玩具模型 · 真的在训练</span></div>
  <div class="row seg" id="mini-corpus"></div>
- <textarea id="mini-text" rows="3" hidden placeholder="在这里粘贴或输入一些句子，每行一句"></textarea>
+ <textarea id="mini-text" rows="3" hidden aria-describedby="mini-hint" placeholder="在这里粘贴或输入一些句子，每行一句"></textarea>
+ <div class="lbl" id="mini-hint" role="status"></div>
  <canvas class="plot pan" id="mini-cv" width="640" height="220" aria-label="损失曲线"></canvas>
  <div class="legend"><span><i style="background:var(--accent)"></i>损失（越低越好）</span><span><i style="background:var(--blue)"></i>这个模型最好能到的损失</span></div>
  <div class="kpis"><div class="kpi">训练步数<b id="mini-n">0</b></div><div class="kpi">当前损失<b class="ac" id="mini-l">–</b></div><div class="kpi">旋钮（参数）个数<b id="mini-p">–</b></div></div>
@@ -173,7 +175,7 @@ var _hmt = _hmt || [];
 </article>
 <footer>© <span id="y"></span> lucca.top</footer>
 </div>
-<script src="../assets/common.js?v=3"></script>
-<script src="pretrain.js?v=3"></script>
+<script src="../assets/common.js?v=5"></script>
+<script src="pretrain.js?v=4"></script>
 </body>
 </html>

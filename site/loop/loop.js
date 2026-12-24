@@ -11,7 +11,7 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
   let h=`<defs><marker id="ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>`;
   const arcs=[['M232 62 Q300 80 304 128'],['M300 202 Q296 262 236 274'],['M124 274 Q64 262 60 202'],['M60 128 Q64 80 126 62']];
   arcs.forEach((a,i)=>{h+=`<path id="ce${i}" d="${a[0]}" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#ca)" opacity=".25" style="transition:opacity .4s"/>`;});
-  h+=`<path id="ce4" d="M60 202 L60 300 L20 300" fill="none" stroke="var(--green)" stroke-width="2" stroke-dasharray="4 3" opacity=".25" style="transition:opacity .4s"/><text x="64" y="318" font-size="12" fill="var(--green)" id="cex" opacity=".3">→ 交给你</text>
+  h+=`<path id="ce4" d="M60 202 L60 300 L20 300" fill="none" stroke="var(--green)" stroke-width="2" stroke-dasharray="4 3" opacity=".25" style="transition:opacity .4s"/><text x="64" y="318" font-size="12" fill="var(--sub)" id="cex">→ 交给你</text>
   <text x="180" y="170" text-anchor="middle" font-size="13" fill="var(--sub)">直到做完</text><text x="180" y="188" text-anchor="middle" font-size="12" fill="var(--sub)" id="cround">第 1 圈</text>`;
   N.forEach((n,i)=>{h+=`<g><rect id="cn${i}" x="${n[0]-54}" y="${n[1]-26}" width="108" height="52" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.6" style="transition:all .3s"/><text x="${n[0]}" y="${n[1]-3}" text-anchor="middle" font-size="15" fill="var(--ink)">${n[2]}</text><text x="${n[0]}" y="${n[1]+15}" text-anchor="middle" font-size="11" fill="var(--sub)">${n[3]}</text></g>`;});
   svg.innerHTML=h;
@@ -19,7 +19,7 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
   const dots=CAP.map((_,i)=>{const b=el('button',null,String(i+1));b.onclick=()=>{stop();show(i);};$('#cyc-dots').append(b);return b;});
   function show(k){s=k;N.forEach((_,i)=>{const r=$('#cn'+i);const on=(k<4&&i===k)||(k===4&&i===3);r.setAttribute('stroke',on?'var(--accent)':'var(--line)');r.setAttribute('fill',on?'var(--soft)':'var(--card)');});
     for(let i=0;i<4;i++)$('#ce'+i).style.opacity=(k<4&&i===k)?1:.25;
-    $('#ce4').style.opacity=k===4?1:.25;$('#cex').setAttribute('opacity',k===4?1:.3);$('#cround').textContent='第 '+round+' 圈';
+    $('#ce4').style.opacity=k===4?1:.25;$('#cex').setAttribute('fill',k===4?'var(--green)':'var(--sub)');$('#cround').textContent='第 '+round+' 圈';
     dots.forEach((d,i)=>d.classList.toggle('on',i===k));$('#cyc-cap').textContent=CAP[k];}
   function stop(){if(timer){clearInterval(timer);timer=null;}$('#cyc-play').textContent='▶ 播放';}
   let seq=[0,1,2,3,0,1,2,3,4],si=0;
@@ -60,7 +60,11 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
       W('end',{t:'建议周六 16:30 前从公司出发：14:00 后已转晴，不会淋雨；路上约 50 分钟，17:20 左右到，比日落（17:52）早半小时。周末缆车可能要排队，想稳妥可以 16:00 出发。'}));
     return s;}
   function build(){const s=script();ev=[];let used=0;
-    for(const e of s){if(e.k==='act'){if(used>=B){ev.push(W('stop',{t:'已经用完 '+B+' 步的上限，按规定停下。',budget:1}));return;}used++;e.n=used;}ev.push(e);}}
+    for(const e of s){
+      if(e.k!=='act'){ev.push(e);continue;}
+      if(used>=B){ev.push(W('stop',{t:'已经用完 '+B+' 步的上限，按规定停下。',budget:1}));return;}
+      ev.push({...e,n:++used});
+    }}
   let plan=[],st=[],facts=[],used=0;
   function pad(){const p=$('#ag-pad');let h='<h4>📋 草稿本 · 计划</h4><ul>'+(plan.length?plan.map((t,i)=>'<li class="'+(st[i]||'')+'">'+esc(t)+'</li>').join(''):'<li>（还没列）</li>')+'</ul>';
     h+='<h4 style="margin-top:8px">📌 已知事实</h4><ul class="facts">'+(facts.length?facts.map(t=>'<li>'+esc(t)+'</li>').join(''):'<li>（暂无）</li>')+'</ul>';

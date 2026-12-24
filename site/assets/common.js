@@ -39,28 +39,40 @@ if($('#fs-p'))$('#fs-p').onclick=()=>setFs(fs+1);
 (function(){
   const toc=$('#toc'),bar=$('#sbar'),cur=$('#sb-cur'),sheet=$('#sheet'),list=$('#sheet-list');
   if(!toc||!bar)return;
-  if(innerWidth<560)toc.removeAttribute('open');
   toc.querySelectorAll('a').forEach(a=>{const li=el('li');const b=a.cloneNode(true);b.onclick=()=>close();li.append(b);list.append(li);});
   let hideTimer=null,showFrame=null,isOpen=false,previousOverflow='',previousFocus=null;
+  const wrap=$('.wrap'),first=$('#sheet-x'),last=list.querySelector('li:last-child a')||first;
+  function syncFocus(){
+    bar.toggleAttribute('inert',isOpen||!bar.classList.contains('show'));
+    wrap.toggleAttribute('inert',isOpen);
+    sheet.toggleAttribute('inert',!isOpen);
+  }
   const open=()=>{
     clearTimeout(hideTimer);cancelAnimationFrame(showFrame);
     if(!isOpen){previousOverflow=document.body.style.overflow;previousFocus=document.activeElement;}
-    isOpen=true;sheet.hidden=false;document.body.style.overflow='hidden';
-    showFrame=requestAnimationFrame(()=>{if(isOpen){sheet.classList.add('show');$('#sheet-x').focus();}});
+    isOpen=true;sheet.hidden=false;document.body.style.overflow='hidden';syncFocus();
+    showFrame=requestAnimationFrame(()=>{if(isOpen){sheet.classList.add('show');first.focus();}});
   };
   const close=()=>{
     if(!isOpen)return;
     isOpen=false;cancelAnimationFrame(showFrame);sheet.classList.remove('show');
-    document.body.style.overflow=previousOverflow;
+    document.body.style.overflow=previousOverflow;syncFocus();
     if(previousFocus&&previousFocus.isConnected)previousFocus.focus({preventScroll:true});
     hideTimer=setTimeout(()=>{if(!isOpen)sheet.hidden=true;},reduce?0:220);
   };
   $('#sb-toc').onclick=open;$('#sheet-x').onclick=close;$('#sheet-bg').onclick=close;
-  addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)close();});
+  addEventListener('keydown',e=>{
+    if(!isOpen)return;
+    if(e.key==='Escape')close();
+    if(e.key==='Tab'&&(!sheet.contains(document.activeElement)||document.activeElement===(e.shiftKey?first:last))){
+      e.preventDefault();(e.shiftKey?last:first).focus();
+    }
+  });
   const heads=[...document.querySelectorAll('article h2[id]')];
   let ticking=false;
   function upd(){ticking=false;
-    const show=toc.getBoundingClientRect().bottom<0;bar.classList.toggle('show',show);bar.setAttribute('aria-hidden',!show);
+    const show=toc.getBoundingClientRect().bottom<0;
+    bar.classList.toggle('show',show);bar.setAttribute('aria-hidden',!show);syncFocus();
     let c=null;for(const h of heads){if(h.getBoundingClientRect().top<90)c=h;else break;}
     cur.textContent=c?c.textContent.replace(/^\d+|^参考/,'').trim():'';
     list.querySelectorAll('a').forEach(a=>a.classList.toggle('cur',!!c&&a.getAttribute('href')==='#'+c.id));
@@ -68,8 +80,13 @@ if($('#fs-p'))$('#fs-p').onclick=()=>setFs(fs+1);
   addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(upd);}},{passive:true});upd();
 })();
 const evs=document.querySelectorAll('.ev');
-if('IntersectionObserver' in window&&!reduce){
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px'});
-  evs.forEach(e=>io.observe(e));
-}else evs.forEach(e=>e.classList.add('in'));
+if(evs.length&&!reduce&&typeof IntersectionObserver==='function'){
+  // 脚本晚到时，已在视口内的正文保持可见，只给下方条目做一次入场动画。
+  const io=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
+    if(!isIntersecting)return;
+    io.unobserve(target);
+    target.classList.add('in');
+  }));
+  evs.forEach(e=>{if(e.getBoundingClientRect().top>=innerHeight)io.observe(e);});
+}
 })();

@@ -26,7 +26,7 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
   svg.innerHTML=h;
   let s=0,timer=null;const dots=CAP.map((_,i)=>{const b=el('button',null,String(i+1));b.onclick=()=>{stop();show(i);};$('#flow-dots').append(b);return b;});
   function show(k){s=k;const act=new Set(STEP[k]);const done=new Set(STEP.slice(0,k).flat());
-    N.forEach((n,i)=>{const g=$('#fn'+i);const r=g.querySelector('rect');g.style.opacity=act.has(i)||done.has(i)?1:.35;r.setAttribute('stroke',act.has(i)?'var(--accent)':'var(--line)');r.setAttribute('stroke-width',act.has(i)?3:1.5);r.setAttribute('fill',act.has(i)?'var(--soft)':'var(--card)');});
+    N.forEach((n,i)=>{const g=$('#fn'+i);const r=g.querySelector('rect');g.style.opacity=act.has(i)||done.has(i)?1:.7;r.setAttribute('stroke',act.has(i)?'var(--accent)':'var(--line)');r.setAttribute('stroke-width',act.has(i)?3:1.5);r.setAttribute('fill',act.has(i)?'var(--soft)':'var(--card)');});
     E.forEach(([a,b],i)=>$('#fe'+i).setAttribute('opacity',(done.has(a)||act.has(a))&&(act.has(b)||done.has(b))?1:.25));
     dots.forEach((d,i)=>d.classList.toggle('on',i===k));$('#flow-cap').textContent=CAP[k];}
   function stop(){clearInterval(timer);timer=null;$('#flow-play').textContent='▶ 播放';}

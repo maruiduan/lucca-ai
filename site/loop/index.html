@@ -9,7 +9,7 @@
 <title>智能体循环 · AI 是怎么回事 · lucca</title>
 <!--seo--><meta name="description" content="智能体循环：AI 智能体怎样想一步、做一步，遇到工具出错或结果不对时如何发现问题并改计划。"><link rel="canonical" href="https://ai.lucca.top/loop/"><meta property="og:type" content="article"><meta property="og:site_name" content="AI 是怎么回事 · lucca"><meta property="og:title" content="智能体循环 · AI 是怎么回事 · lucca"><meta property="og:description" content="智能体循环：AI 智能体怎样想一步、做一步，遇到工具出错或结果不对时如何发现问题并改计划。"><meta property="og:url" content="https://ai.lucca.top/loop/"><meta property="og:locale" content="zh_CN"><meta property="og:image" content="https://ai.lucca.top/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI 是怎么回事 · lucca"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ai.lucca.top/og.png"><meta name="twitter:image:alt" content="AI 是怎么回事 · lucca"><!--/seo-->
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/ai.css?v=4">
+<link rel="stylesheet" href="../assets/ai.css?v=7">
 <style>
 .lanes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 4px}
 .sc{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 11px;font-size:14.5px;line-height:1.7;animation:fin .35s ease}
@@ -53,7 +53,7 @@ var _hmt = _hmt || [];
 </head>
 <body>
 <div class="progress" id="progress"></div>
-<div class="sbar ui" id="sbar" aria-hidden="true"><button id="sb-toc" aria-label="打开目录">☰ 目录</button><span id="sb-cur"></span><button id="fs-m" aria-label="缩小字号">A−</button><button id="fs-p" aria-label="放大字号">A+</button></div>
+<div class="sbar ui" id="sbar" aria-hidden="true" inert><button id="sb-toc" aria-label="打开目录">☰ 目录</button><span id="sb-cur"></span><button id="fs-m" aria-label="缩小字号">A−</button><button id="fs-p" aria-label="放大字号">A+</button></div>
 <div class="sheet ui" id="sheet" hidden><div class="sheet-bg" id="sheet-bg"></div><div class="sheet-body" role="dialog" aria-label="目录"><div class="sheet-h"><b>目录</b><button id="sheet-x" aria-label="关闭">✕</button></div><ol id="sheet-list"></ol></div></div>
 <div class="wrap">
 <nav class="crumb"><a class="home" href="https://www.lucca.top/" aria-label="回 lucca 首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg><span>lucca</span></a><span>›</span><a href="../">AI 是怎么回事</a><span>›</span><span>第 10 篇</span></nav>
@@ -61,7 +61,8 @@ var _hmt = _hmt || [];
 <h1>智能体循环：想一步，做一步</h1>
 <p class="meta-line"><span>第二部分 · 智能体</span><span>第 2 篇</span><span>约 15 分钟</span><span>4 个小实验</span></p>
 <div class="lead"><small>一句话结论</small>上一篇的工具调用是「问一次、用一次工具、答一次」。把它放进一个<strong>循环</strong>：模型想下一步做什么 → 调用工具 → 看结果 → 再想，一直转到任务完成，它就成了<strong>智能体</strong>（agent）。难点不在循环本身，而在<strong>什么时候停</strong>、<strong>出错了怎么办</strong>，以及<strong>这件事到底需不需要智能体</strong>。</div>
-<details class="toc" id="toc" open><summary><b>目录</b><span class="toc-n">9 节 · 点开/收起</span></summary>
+<details class="toc" id="toc"><summary><b>目录</b><span class="toc-n">9 节 · 点开/收起</span></summary>
+<script>if(innerWidth>=560||location.hash==='#toc')document.currentScript.parentElement.open=true</script>
 <ol>
 <li><a href="#s1">从一次调用到一个循环</a></li>
 <li><a href="#s2">循环长什么样</a></li>
@@ -234,7 +235,7 @@ var _hmt = _hmt || [];
 </article>
 <footer>© <span id="y"></span> lucca.top</footer>
 </div>
-<script src="../assets/common.js?v=3"></script>
-<script src="loop.js?v=1"></script>
+<script src="../assets/common.js?v=5"></script>
+<script src="loop.js?v=3"></script>
 </body>
 </html>
