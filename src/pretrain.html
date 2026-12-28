@@ -1,5 +1,7 @@
 <!--title: 预训练：从海量文字里学「接话」-->
 <!--short: 预训练-->
+<!--description: 预训练是怎么回事：大模型如何从海量文字里学会「接话」，数据、算力和规模各起什么作用。-->
+<!--version: 4-->
 <!--meta: <span>第一部分 · 大模型本身</span><span>第 2 篇</span><span>约 15 分钟</span><span>4 个小实验</span>-->
 <!--lead: 预训练就是让模型对着海量文字一遍遍<strong>猜下一个 token</strong>，每猜一次就按「错得有多离谱」把上千亿个旋钮往「猜得更准」的方向拧一点点。拧完得到的叫<strong>基础模型</strong>：知识很多、很会接话，但还不会好好回答问题。-->
 
@@ -73,7 +75,8 @@
 <div class="demo" id="mini-demo">
  <div class="demo-h"><b>小实验 ④：训练你自己的语言模型</b><span class="badge">玩具模型 · 真的在训练</span></div>
  <div class="row seg" id="mini-corpus"></div>
- <textarea id="mini-text" rows="3" hidden placeholder="在这里粘贴或输入一些句子，每行一句"></textarea>
+ <textarea id="mini-text" rows="3" hidden aria-describedby="mini-hint" placeholder="在这里粘贴或输入一些句子，每行一句"></textarea>
+ <div class="lbl" id="mini-hint" role="status"></div>
  <canvas class="plot pan" id="mini-cv" width="640" height="220" aria-label="损失曲线"></canvas>
  <div class="legend"><span><i style="background:var(--accent)"></i>损失（越低越好）</span><span><i style="background:var(--blue)"></i>这个模型最好能到的损失</span></div>
  <div class="kpis"><div class="kpi">训练步数<b id="mini-n">0</b></div><div class="kpi">当前损失<b class="ac" id="mini-l">–</b></div><div class="kpi">旋钮（参数）个数<b id="mini-p">–</b></div></div>

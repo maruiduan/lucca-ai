@@ -1,0 +1,221 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { execFileSync } = require('node:child_process');
+const { createServer } = require('node:http');
+const { once } = require('node:events');
+const { readFile } = require('node:fs/promises');
+const { extname, resolve, sep } = require('node:path');
+const chrome = require('./chrome.cjs');
+
+async function serve(t) {
+  const root = resolve(__dirname, '../../dist');
+  const csp = execFileSync('python3', ['-B', '-c', 'from scripts.upload_oss import CSP; print(CSP)'],
+    { cwd: resolve(__dirname, '../..'), encoding: 'utf8' }).trim();
+  const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript',
+    '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.png': 'image/png' };
+  const server = createServer(async (req, res) => {
+    const path = new URL(req.url, 'http://localhost').pathname;
+    const file = resolve(root, '.' + path + (path.endsWith('/') ? 'index.html' : ''));
+    const ext = extname(file);
+    if (!file.startsWith(root + sep) || !types[ext]) return res.writeHead(404).end();
+    try {
+      const data = await readFile(file);
+      if (ext === '.html') res.setHeader('Content-Security-Policy', csp);
+      res.writeHead(200, { 'Content-Type': types[ext] }).end(data);
+    } catch {
+      res.writeHead(404).end();
+    }
+  });
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  t.after(() => server.close());
+  return 'http://127.0.0.1:' + server.address().port;
+}
+
+// Control and observable output for each experiment. Range inputs start off-center.
+const controls = {
+  llm: [['pipe-step', 'pipe-cap'], ['nt-sample', 'nt-ctx']],
+  pretrain: [['gd-step', 'gd-n'], ['mini-run', 'mini-n']],
+  posttrain: [['rl-bug', 'rl-r']],
+  context: [['cd-next', 'cd-chat']],
+  hallucination: [['fam-ask', 'fam-ans']],
+  rag: [['flow-next', 'flow-cap']],
+  reasoning: [['rl-one', 'rl-k0']],
+  small: [['q-out', 'q-k2']],
+  tools: [['flow-next', 'flow-cap'], ['sim-all', 'sim-log']],
+  loop: [['cyc-next', 'cyc-cap'], ['ag-all', 'ag-log']],
+  'context-eng': [['bud-trim', 'bud-tot']],
+  mcp: [['seq-next', 'seq-n']],
+  skill: [['tr-vague', 'tr-r']],
+  plugins: [['hk-inj', 'hk-r']],
+  memory: [['sp-n', 'sp-nv']],
+  'computer-use': [['cl-next', 'cl-log']],
+  coding: [['tr-next', 'tr-cap']],
+  frameworks: [['gp-run', 'gp-cost'], ['gp-cp', 'gp-cost']],
+  'eval-safety': [['pk-p', 'pk-pv']],
+};
+const graphics = {
+  llm: ['pipe', 'emb'], pretrain: ['loss-cv', 'gd-cv', 'mini-cv'],
+  hallucination: ['exam-cv'], rag: ['flow'], reasoning: ['tk-fig', 'sc-cv', 'rl-cv'],
+  small: ['q-cv', 'mem-fig'], tools: ['flow'], loop: ['cyc', 'cp-svg'],
+  'context-eng': ['lim-svg'], mcp: ['mx-a', 'mx-b'],
+};
+const paths = Object.keys(controls).map(slug => '/' + slug + '/');
+
+test('stamped site under production CSP', { timeout: 120000 }, async t => {
+  const origin = await serve(t);
+  const errors = [], requests = new Map();
+  let loaded;
+  const send = await chrome(t, (method, p) => {
+    if (method === 'Page.loadEventFired') loaded?.();
+    if (method === 'Runtime.exceptionThrown') errors.push(p.exceptionDetails.exception?.description || p.exceptionDetails.text);
+    if (method === 'Runtime.consoleAPICalled' && p.type === 'error') errors.push(p.args);
+    if (method === 'Log.entryAdded' && p.entry.level === 'error') errors.push(p.entry.text);
+    if (method === 'Network.requestWillBeSent' && p.request.url.startsWith(origin + '/'))
+      requests.set(p.requestId, p.request.url);
+    if (method === 'Network.responseReceived' && requests.has(p.requestId) && p.response.status >= 400)
+      errors.push(p.response.status + ' ' + p.response.url);
+    if (method === 'Network.loadingFailed' && requests.has(p.requestId))
+      errors.push(p.errorText + ' ' + requests.get(p.requestId));
+    if (method === 'Network.loadingFinished' || method === 'Network.loadingFailed') requests.delete(p.requestId);
+    if (method === 'Fetch.requestPaused') {
+      // Keep analytics offline without changing the stamped HTML or relaxing CSP.
+      send('Fetch.fulfillRequest', { requestId: p.requestId, responseCode: 200,
+        responseHeaders: [{ name: 'Content-Type', value: 'application/javascript' }], body: '' })
+        .catch(error => errors.push(error.message));
+    }
+  });
+  await send('Fetch.enable', { patterns: [{ urlPattern: 'https://hm.baidu.com/*' }] });
+  await send('Page.addScriptToEvaluateOnNewDocument', {
+    source: "addEventListener('securitypolicyviolation', e => console.error(e.violatedDirective, e.blockedURI))",
+  });
+  await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+
+  async function evaluate(expression) {
+    const { result, exceptionDetails } = await send('Runtime.evaluate',
+      { expression, returnByValue: true, awaitPromise: true });
+    if (exceptionDetails) throw new Error(exceptionDetails.exception?.description || exceptionDetails.text);
+    return result.value;
+  }
+  async function waitFor(condition) {
+    assert.ok(await evaluate(`new Promise(resolve => {
+      const end = performance.now() + 2000;
+      function check() {
+        if (${condition}) resolve(true);
+        else if (performance.now() > end) resolve(false);
+        else requestAnimationFrame(check);
+      }
+      check();
+    })`), condition);
+  }
+  async function click(selector) {
+    const point = await evaluate(`(() => {
+      const el = document.querySelector(${JSON.stringify(selector)});
+      el.scrollIntoView({block: 'center', behavior: 'instant'});
+      const r = el.getBoundingClientRect();
+      return {x: r.x + r.width / 2, y: r.y + r.height / 2};
+    })()`);
+    for (const type of ['mousePressed', 'mouseReleased'])
+      await send('Input.dispatchMouseEvent', { type, ...point, button: 'left', clickCount: 1 });
+  }
+  async function key(key, windowsVirtualKeyCode, modifiers = 0) {
+    for (const type of ['keyDown', 'keyUp'])
+      await send('Input.dispatchKeyEvent', { type, key, windowsVirtualKeyCode, modifiers,
+        text: key === 'Enter' && type === 'keyDown' ? '\r' : '' });
+  }
+  async function navigate(path, selector) {
+    let timer;
+    const load = new Promise((resolve, reject) => {
+      loaded = resolve;
+      timer = setTimeout(() => reject(new Error('Load timeout: ' + path)), 6000);
+    });
+    try {
+      if (selector) await click(selector);
+      else await send('Page.navigate', { url: origin + path });
+      await load;
+    } finally {
+      loaded = null;
+      clearTimeout(timer);
+    }
+    assert.equal(await evaluate('location.href'), origin + path);
+    await evaluate('document.fonts.ready.then(() => new Promise(r => requestAnimationFrame(() => r(true))))');
+    assert.deepEqual(errors.splice(0), []);
+  }
+
+  async function drawer() {
+    await click('#toc li:nth-child(2) a');
+    await waitFor("location.hash === document.querySelector('#toc li:nth-child(2) a').hash && !document.querySelector('#sbar').inert");
+    await evaluate("document.querySelector('#sb-toc').focus({preventScroll: true})");
+    await key('Enter', 13);
+    await waitFor("document.activeElement.id === 'sheet-x' && document.querySelector('.wrap').inert");
+    await key('Tab', 9, 8);
+    assert.ok(await evaluate("document.activeElement.matches('#sheet-list li:last-child a')"));
+    await key('Tab', 9);
+    assert.equal(await evaluate('document.activeElement.id'), 'sheet-x');
+    await key('Escape', 27);
+    await waitFor("document.querySelector('#sheet').hidden && document.activeElement.id === 'sb-toc'");
+    await key('Enter', 13);
+    await waitFor("document.activeElement.id === 'sheet-x'");
+    await click('#sheet-list a');
+    await waitFor("location.hash === document.querySelector('#toc a').hash && document.querySelector('#sheet').hidden");
+  }
+
+  async function experiment(slug) {
+    for (const [control, output] of controls[slug]) {
+      const value = `document.getElementById('${output}').textContent`;
+      const before = await evaluate(value);
+      await click('#' + control);
+      await waitFor(`${value} !== ${JSON.stringify(before)}`);
+    }
+    const charts = "[...document.querySelectorAll('article canvas, article svg')]";
+    assert.deepEqual(await evaluate(charts + '.map(el => el.id)'), graphics[slug] || []);
+    assert.deepEqual(await evaluate(`${charts}.filter(el => {
+      if (!el.clientWidth || !el.clientHeight) return true;
+      if (el instanceof SVGElement) return !el.getBBox().width || !el.getBBox().height;
+      const pixels = el.getContext('2d').getImageData(0, 0, el.width, el.height).data;
+      const colors = new Uint32Array(pixels.buffer);
+      return !colors.some(pixel => pixel !== colors[0]);
+    }).map(el => el.id)`), []);
+  }
+
+  for (const width of [320, 375, 1280]) {
+    await send('Emulation.setDeviceMetricsOverride', { width, height: 800, deviceScaleFactor: 1, mobile: width < 560 });
+    for (const [i, path] of ['/', ...paths].entries()) {
+      await t.test(width + 'px ' + path, async () => {
+        await navigate(path);
+        assert.equal(await evaluate('innerWidth'), width);
+        assert.ok(await evaluate("document.querySelector('link[rel=stylesheet]').href.match(/\\.[a-f0-9]{8}\\.css$/) !== null"));
+        if (!i) {
+          assert.deepEqual(await evaluate("[...document.querySelectorAll('.list a')].map(a => a.href)"),
+            paths.map(p => origin + p));
+        } else {
+          assert.ok(await evaluate("document.querySelector('article h1').textContent.trim()"));
+          const scripts = await evaluate("[...document.querySelectorAll('script[src]')].map(s => s.src).filter(url => url.startsWith(location.origin + '/'))");
+          assert.ok(scripts.length);
+          for (const url of scripts) assert.match(url, /\.[a-f0-9]{8}\.js$/);
+          assert.equal(await evaluate("document.querySelector('#toc').open"), width >= 560);
+          assert.ok(await evaluate(`[...document.querySelectorAll('#toc a')].length > 1 &&
+            [...document.querySelectorAll('#toc a')].every(a => document.getElementById(a.hash.slice(1)))`));
+          assert.deepEqual(await evaluate("[...document.querySelectorAll('.pn a')].map(a => a.href)"),
+            [origin + (paths[i-2] || '/'), origin + (paths[i] || '/')]);
+          if (width === 320 && path === '/pretrain/') {
+            await click('#toc summary');
+            await drawer();
+          }
+          if (width === 1280) {
+            await drawer();
+            await experiment(path.split('/')[1]);
+          }
+        }
+        const scrollWidth = await evaluate('document.documentElement.scrollWidth');
+        assert.ok(scrollWidth <= width, 'scrollWidth ' + scrollWidth);
+        assert.deepEqual(errors.splice(0), []);
+      });
+    }
+  }
+  await navigate('/');
+  await navigate('/llm/', '#p1 a');
+  await navigate('/pretrain/', '.pn a.nx');
+  await navigate('/llm/', '.pn a:first-child');
+  assert.deepEqual(errors, []);
+});

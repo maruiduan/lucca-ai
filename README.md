@@ -1,16 +1,58 @@
 # lucca-ai — ai.lucca.top
 
-「AI 是怎么回事」系列预览站。Live: https://ai.lucca.top/
+「AI 是怎么回事」系列站点。Live: https://ai.lucca.top/
 
-## Layout
-- `site/` — editable source (unstamped)
-- `src/` / `build.py` / `p2src/` — article builders that write into `site/`
-- `scripts/stamp_static.py` — builds hashed `dist/`
-- `scripts/upload_oss.py` — uploads to OSS bucket `lucca-ai` (Hong Kong)
-- CI on `master` stamps and deploys
+## Article sources
 
-## Local
+`site/` is the checked-in, unstamped input to deployment. Edit the home page,
+`llm`, `loop`, `tools`, `context-eng`, JavaScript, CSS and other assets there.
+For the 15 generated HTML pages, edit the sources below and include the rebuilt
+`site/<slug>/index.html` in the same change.
+
+- Part 1 uses `src/*.html` and `build.py`. Comment fields hold metadata.
+  Headings supply the TOC and `<!--PN-->` marks the previous/next links.
+- Part 2 uses `p2src/*.html` and `p2src/build.py`. The first line is JSON
+  metadata, followed by inline CSS and article HTML including navigation.
+- Both builders use `p2src/article.py`, `head.tpl` and `reader.tpl` for SEO,
+  analytics, reader controls, responsive TOC behavior and shared asset versions.
+  Each article supplies its own description and script version.
+
+Run from the repository root with Python 3.12.
+
 ```bash
+python3 build.py                         # all seven generated Part 1 pages
+python3 p2src/build.py                   # all eight generated Part 2 pages
+python3 build.py pretrain rag            # or select specific slugs
+python3 p2src/build.py --out /tmp/ai-preview mcp
+python3 scripts/check_sources.py
+```
+
+Both builders accept `--out DIR` instead of the default `site/`. The drift check
+builds both parts in a temporary directory and fails on missing pages or any
+byte difference. PR and deployment workflows run it before stamping.
+
+## Tests and deployment
+
+```bash
+npm ci --ignore-scripts                  # Node.js 24+
+npm test                                 # jsdom tests
+npm run test:e2e                         # stamps site into dist, then runs Chrome
+python3 scripts/upload_oss.py --check    # no credentials needed
+```
+
+The E2E suite uses Chrome DevTools Protocol over a pipe. Install Google Chrome
+on PATH as `google-chrome` or set `CHROME_PATH` to its executable. It serves
+`dist/` on loopback with the upload script's HTML CSP and stubs Baidu analytics
+in Chrome. It checks all pages at 320, 375 and 1280 px, navigation, keyboard
+focus, interactive examples, graphics and browser errors. The home page
+creates its article links with JavaScript, so the suite requires it enabled.
+
+The master workflow stamps static assets and uploads to OSS in Hong Kong.
+For manual deployment in a Python 3.12 virtual environment, use
+
+```bash
+python3 -m pip install -r requirements.txt
+python3 scripts/check_sources.py
 python3 scripts/stamp_static.py site dist
 OSS_ACCESS_KEY_ID=… OSS_ACCESS_KEY_SECRET=… python3 scripts/upload_oss.py dist lucca-ai
 ```

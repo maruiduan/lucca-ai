@@ -1,9 +1,9 @@
-{"n":12,"short":"MCP","js":"mcp.js"}
+{"n":12,"short":"MCP","js":"mcp.js","description":"MCP（模型上下文协议）是什么：AI 应用连接外部工具的统一接口，角色分工、一次调用的内容和工具投毒等风险。","version":1}
 <style>
 .mx{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
 .mx svg{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .mx figcaption{font-size:12.5px;color:var(--sub);text-align:center;margin-top:2px}
-.mx line{stroke:var(--accent);stroke-width:1;opacity:.55}.mx .hub{fill:var(--blue)}
+.mx line{stroke:var(--accent);stroke-width:1;opacity:.55}.mx .hub{fill:var(--blue)}.mx text{fill:var(--on-fill)}
 .mx .a{fill:var(--gold)}.mx .t{fill:var(--green)}
 .seq{display:grid;gap:8px;margin:10px 0}
 .sq{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--bg);font-size:14px;line-height:1.6;transition:opacity .3s}
@@ -23,7 +23,8 @@
 <h1>MCP：给智能体一个通用插座</h1>
 <p class="meta-line"><span>第二部分 · 智能体</span><span>第 4 篇</span><span>约 15 分钟</span><span>4 个小实验</span></p>
 <div class="lead"><small>一句话结论</small><a href="../tools/">工具调用</a>让模型能「动手」，但每个应用、每个工具都得单独对接一遍。<strong>MCP（Model Context Protocol，模型上下文协议）</strong>是一套公开的规矩：工具方按它做一次「服务器」，任何支持它的 AI 应用都能直接接上。官方的比喻是 AI 应用的 <strong>USB‑C 接口</strong>。</div>
-<details class="toc" id="toc" open><summary><b>目录</b><span class="toc-n">8 节 · 点开/收起</span></summary>
+<details class="toc" id="toc"><summary><b>目录</b><span class="toc-n">8 节 · 点开/收起</span></summary>
+<!--TOC_SCRIPT-->
 <ol>
 <li><a href="#s1">问题：M 个应用 × N 个工具</a></li>
 <li><a href="#s2">三个角色：主机、客户端、服务器</a></li>

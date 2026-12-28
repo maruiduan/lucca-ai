@@ -50,6 +50,8 @@ jobs:
         run: |
           npm ci --ignore-scripts
           npm test
+      - name: Check generated article sources
+        run: python3 scripts/check_sources.py
       - name: Stamp site → dist
         run: python3 scripts/stamp_static.py site dist
       - name: Check OSS security header encoding
