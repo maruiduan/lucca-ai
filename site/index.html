@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16150f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbf8f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#20201d" media="(prefers-color-scheme: dark)">
 <title>AI 是怎么回事 · lucca</title>
 <!--seo--><meta name="description" content="用大白话和互动小实验讲清楚 AI：大模型怎么训练、为什么会幻觉、RAG 和推理模型是什么，以及智能体、MCP、Skill 怎么工作。"><link rel="canonical" href="https://ai.lucca.top/"><meta property="og:type" content="website"><meta property="og:site_name" content="AI 是怎么回事 · lucca"><meta property="og:title" content="AI 是怎么回事 · lucca"><meta property="og:description" content="用大白话和互动小实验讲清楚 AI：大模型怎么训练、为什么会幻觉、RAG 和推理模型是什么，以及智能体、MCP、Skill 怎么工作。"><meta property="og:url" content="https://ai.lucca.top/"><meta property="og:locale" content="zh_CN"><meta property="og:image" content="https://ai.lucca.top/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI 是怎么回事 · lucca"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ai.lucca.top/og.png"><meta name="twitter:image:alt" content="AI 是怎么回事 · lucca"><!--/seo-->
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/ai.css?v=7">
+<link rel="stylesheet" href="assets/ai.css?v=9">
+<style>@font-face{font-family:"Lucca Title";src:url(assets/fonts/index.woff2) format("woff2");font-weight:400;font-display:swap;ascent-override:108%;descent-override:21.5%}</style>
 <script>
 var _hmt = _hmt || [];
 (function () {
@@ -24,66 +25,69 @@ var _hmt = _hmt || [];
 </script>
 </head>
 <body>
-<div class="wrap">
-  <nav class="crumb"><a class="home" href="https://www.lucca.top/" aria-label="回 lucca 首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg><span>lucca</span></a><span>›</span><span>AI</span></nav>
-  <header>
-    <div class="brand"><div class="seal">L</div><h1>AI 是怎么回事</h1></div>
-    <p class="tag">给不写代码的人看的 AI 原理。每篇一个问题，配一个能动手玩的小实验，读完就懂一点。</p>
-  </header>
-
-  <div class="part-head"><h2>第一部分 · 大模型本身</h2><span>LLM 是怎么「想」出下一句话的</span></div>
-  <div class="list" id="p1"></div>
-
-  <div class="part-head"><h2>第二部分 · 智能体</h2><span>从会说话，到会干活</span></div>
-  <div class="list" id="p2"></div>
-
+<div class="wrap contents">
+  <nav class="crumb" aria-label="站点导航">
+    <a class="home" href="https://www.lucca.top/" aria-label="回 lucca 首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg>lucca</a><span>›</span><span>AI</span>
+    <a href="#models">大模型</a><a href="#agents">智能体</a>
+  </nav>
+  <main>
+    <header class="masthead">
+      <div class="brand"><span class="seal" aria-hidden="true">L</span><h1>AI 是怎么回事</h1></div>
+      <a class="preview" href="llm/#nt-demo">
+        <span>给「我想吃」接一个词，看看概率怎么变<span class="go" aria-hidden="true">→</span></span>
+        <span class="preview-figure">
+          <svg viewBox="0 0 360 104" role="img" aria-label="示意模型给「我想吃」接词的概率，火锅 50%，面条和苹果各 25%">
+            <g fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M66 52H81C102 52 91 18 114 18H126M81 52H126M81 52C102 52 91 86 114 86H126"/>
+              <path d="M122 14L126 18L122 22M122 48L126 52L122 56M122 82L126 86L122 90"/>
+            </g>
+            <g fill="currentColor">
+              <text x="0" y="58" font-size="19">我想吃</text>
+              <text x="136" y="24">火锅</text><text x="136" y="58">面条</text><text x="136" y="92">苹果</text>
+            </g>
+            <g class="probability">
+              <path d="M184 18H304M184 52H244M184 86H244" stroke="currentColor" stroke-width="6"/>
+              <text x="358" y="24">50%</text><text x="358" y="58">25%</text><text x="358" y="92">25%</text>
+            </g>
+          </svg>
+          <span class="caption"><b>图 01</b>示意模型 · 温度 1.0</span>
+        </span>
+      </a>
+    </header>
+    <div class="parts">
+      <section id="models">
+        <div class="part-head"><h2><span>第一部分</span>大模型本身</h2><span>8 篇</span></div>
+        <ol class="list" role="list" id="p1" start="1">
+          <li><a class="item" href="llm/"><h3>什么是 LLM</h3><p>模型怎么猜出下一个词？</p></a></li>
+          <li><a class="item" href="pretrain/"><h3>预训练</h3><p>模型从文字里学到了什么？</p></a></li>
+          <li><a class="item" href="posttrain/"><h3>后训练</h3><p>谁来教模型好好回答问题？</p></a></li>
+          <li><a class="item" href="context/"><h3>上下文与提示词</h3><p>模型能看到多少聊天记录？</p></a></li>
+          <li><a class="item" href="hallucination/"><h3>幻觉与局限</h3><p>模型为什么会编造事实？</p></a></li>
+          <li><a class="item" href="rag/"><h3>RAG：先查资料再回答</h3><p>怎样知道答案出自哪段资料？</p></a></li>
+          <li><a class="item" href="reasoning/"><h3>推理模型</h3><p>多打几遍草稿，答案会更准吗？</p></a></li>
+          <li><a class="item" href="small/"><h3>蒸馏与量化</h3><p>你的电脑能跑多大的模型？</p></a></li>
+        </ol>
+      </section>
+      <section id="agents">
+        <div class="part-head"><h2><span>第二部分</span>智能体</h2><span>11 篇</span></div>
+        <ol class="list" role="list" id="p2" start="9">
+          <li><a class="item" href="tools/"><h3>工具调用</h3><p>只会写字的模型怎么查天气？</p></a></li>
+          <li><a class="item" href="loop/"><h3>智能体循环</h3><p>做完一步，怎么决定下一步？</p></a></li>
+          <li><a class="item" href="context-eng/"><h3>上下文工程</h3><p>对话快装不下了，该留下什么？</p></a></li>
+          <li><a class="item" href="mcp/"><h3>MCP</h3><p>不同的应用怎么共用一套工具？</p></a></li>
+          <li><a class="item" href="skill/"><h3>Skill</h3><p>模型什么时候才翻说明书？</p></a></li>
+          <li><a class="item" href="plugins/"><h3>扩展与插件</h3><p>一个插件里装了哪些东西？</p></a></li>
+          <li><a class="item" href="memory/"><h3>记忆与子任务</h3><p>拆开任务后，谁来记住进度？</p></a></li>
+          <li><a class="item" href="computer-use/"><h3>会用电脑的智能体</h3><p>它怎么知道鼠标该点哪里？</p></a></li>
+          <li><a class="item" href="coding/"><h3>编程智能体</h3><p>代码改完，怎么知道改对了？</p></a></li>
+          <li><a class="item" href="frameworks/"><h3>LangChain 等框架</h3><p>框架替你写了哪些代码？</p></a></li>
+          <li><a class="item" href="eval-safety/"><h3>评测与安全</h3><p>怎么发现智能体被带偏了？</p></a></li>
+        </ol>
+      </section>
+    </div>
+  </main>
   <footer>© <span id="y"></span> lucca.top</footer>
 </div>
-<script>
-const P1=[
- {t:"什么是 LLM",d:"它其实只做一件事：猜下一个字。从发展历史讲到 token、向量、注意力和温度，配四个小实验。",u:"llm/",live:1},
- {t:"预训练",d:"在海量文字上学「接话」：数据从哪来、损失和梯度下降是什么。你还能在浏览器里亲手训练一个小模型。",u:"pretrain/",live:1},
- {t:"后训练",d:"指令微调和人类反馈（RLHF）：让只会接话的模型学会好好回答。你来当标注员，训练一个奖励模型。",u:"posttrain/",live:1},
- {t:"上下文与提示词",d:"模型每次只看眼前这串文字：聊天记录、系统提示、上下文窗口，以及怎样把话说清楚。",u:"context/",live:1},
- {t:"幻觉与局限",d:"它为什么会一本正经地胡说，为什么数不清 strawberry 里的 r，以及该怎么核对。",u:"hallucination/",live:1},
- {t:"RAG：先查资料再回答",d:"给模型接一个资料库，看它从凭印象乱说变成照着资料答、注明出处。",u:"rag/",live:1},
- {t:"推理模型",d:"先写草稿再回答：思维链、多想几遍投票，以及用强化学习练出「会想」的模型。",u:"reasoning/",live:1},
- {t:"蒸馏与量化",d:"让大模型变小、变快：老师教学生、把参数存得更省，算算你的电脑能跑多大的模型。",u:"small/",live:1}
-];
-const P2=[
- {t:"工具调用",d:"模型只会输出文字，怎么「动手」？看它开出一张调用申请单，程序替它执行。配一个能一步步点的模拟器。",u:"tools/",live:1},
- {t:"智能体循环",d:"想一步、做一步、看结果、再想：看一个智能体带着草稿本一步步完成任务，以及它什么时候该停。",u:"loop/",live:1},
- {t:"上下文工程",d:"智能体干活时上下文越塞越满：又贵又容易糊涂。看它怎么写笔记、按需取用、压缩摘要、给工具结果瘦身。",u:"context-eng/",live:1},
- {t:"MCP",d:"给 AI 接工具的统一插口，服务端和客户端各管什么。",u:"mcp/",live:1},
- {t:"Skill",d:"把经验写成说明书，用到时才翻开，省下宝贵的上下文。",u:"skill/",live:1},
- {t:"扩展与插件",d:"把工具、说明书和配置打包，装进软件里。",u:"plugins/",live:1},
- {t:"记忆与子任务",d:"长期记忆怎么存、怎么取；把大任务分给多个智能体一起做。",u:"memory/",live:1},
- {t:"会用电脑的智能体",d:"看屏幕、点鼠标、敲键盘：让 AI 直接操作浏览器和电脑。",u:"computer-use/",live:1},
- {t:"编程智能体",d:"读代码、改代码、跑测试：AI 写程序到底是怎么做到的，又差在哪里。",u:"coding/",live:1},
- {t:"LangChain 等框架",d:"搭智能体的现成积木，它们帮你做了什么、没做什么。",u:"frameworks/",live:1},
- {t:"评测与安全",d:"怎么判断智能体靠不靠谱，以及怎样防止它被一段文字带偏。",u:"eval-safety/",live:1}
-];
-function render(id,arr,start){
-  const box=document.getElementById(id);
-  const soon=arr.filter(a=>!a.live).length;
-  if(soon){
-    const note=document.createElement('span');
-    note.className='soon-note';
-    note.textContent=soon+' 篇即将上线';
-    box.previousElementSibling.appendChild(note);
-  }
-  arr.forEach((a,i)=>{
-    const el=document.createElement(a.live?'a':'div');
-    el.className='item'+(a.live?'':' off');
-    if(a.live)el.href=a.u;else el.setAttribute('aria-disabled','true');
-    // 未完成只加角标「即将上线」；已发布的篇目不加状态角标
-    el.innerHTML=`<span class="num">${start+i}</span><div class="body"><div class="t"><span class="tt"></span>${a.live?'':'<span class="badge">即将上线</span>'}</div><p class="d"></p></div>`;
-    el.querySelector('.tt').textContent=a.t;el.querySelector('.d').textContent=a.d;
-    box.appendChild(el);
-  });
-}
-render('p1',P1,1);render('p2',P2,P1.length+1);
-document.getElementById('y').textContent=new Date().getFullYear();
-</script>
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
 </body>
 </html>

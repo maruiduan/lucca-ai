@@ -12,7 +12,7 @@ async function serve(t) {
   const csp = execFileSync('python3', ['-B', '-c', 'from scripts.upload_oss import CSP; print(CSP)'],
     { cwd: resolve(__dirname, '../..'), encoding: 'utf8' }).trim();
   const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript',
-    '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.png': 'image/png' };
+    '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.png': 'image/png', '.woff2': 'font/woff2' };
   const server = createServer(async (req, res) => {
     const path = new URL(req.url, 'http://localhost').pathname;
     const file = resolve(root, '.' + path + (path.endsWith('/') ? 'index.html' : ''));
@@ -58,7 +58,8 @@ const graphics = {
   llm: ['pipe', 'emb'], pretrain: ['loss-cv', 'gd-cv', 'mini-cv'],
   hallucination: ['exam-cv'], rag: ['flow'], reasoning: ['tk-fig', 'sc-cv', 'rl-cv'],
   small: ['q-cv', 'mem-fig'], tools: ['flow'], loop: ['cyc', 'cp-svg'],
-  'context-eng': ['lim-svg'], mcp: ['mx-a', 'mx-b'],
+  'context-eng': ['lim-svg', 'method-write', 'method-select', 'method-compress', 'method-isolate'],
+  mcp: ['mx-a', 'mx-b'],
 };
 const paths = Object.keys(controls).map(slug => '/' + slug + '/');
 
@@ -138,6 +139,7 @@ test('stamped site under production CSP', { timeout: 120000 }, async t => {
       clearTimeout(timer);
     }
     assert.equal(await evaluate('location.href'), origin + path);
+    // Wait for swap and the resulting layout before checking fonts or measuring text.
     await evaluate('document.fonts.ready.then(() => new Promise(r => requestAnimationFrame(() => r(true))))');
     assert.deepEqual(errors.splice(0), []);
   }
@@ -189,6 +191,26 @@ test('stamped site under production CSP', { timeout: 120000 }, async t => {
     }
   }
 
+  for (const width of [832, 1440]) {
+    await t.test(width + 'px home preview stays inside its link at 100% and 200%', async () => {
+      for (const zoom of [1, 2]) {
+        await send('Emulation.setDeviceMetricsOverride', {
+          width: width / zoom, height: 900 / zoom, deviceScaleFactor: zoom, mobile: false,
+        });
+        await navigate('/');
+        assert.ok(await evaluate(`(() => {
+          const rect = selector => document.querySelector(selector).getBoundingClientRect();
+          const brand = rect('.brand'), figure = rect('.preview-figure'), link = rect('.preview');
+          return (brand.right <= figure.left || brand.bottom <= figure.top) &&
+            !document.elementFromPoint(rect('h1').right + 8, brand.top + brand.height / 2).closest('a') &&
+            rect('.crumb').bottom <= link.top && link.bottom <= rect('.parts').top &&
+            link.top <= figure.top && link.bottom >= figure.bottom &&
+            link.left <= figure.left && link.right >= figure.right;
+        })()`), 'preview bounds at ' + zoom + 'x');
+      }
+    });
+  }
+
   for (const [width, height] of [[390, 844], [430, 932]]) {
     await t.test(width + 'px /posttrain/ reward model labels', async () => {
       await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: true });
@@ -208,20 +230,38 @@ test('stamped site under production CSP', { timeout: 120000 }, async t => {
         await navigate(path);
         assert.equal(await evaluate('innerWidth'), width);
         assert.ok(await evaluate("document.querySelector('link[rel=stylesheet]').href.match(/\\.[a-f0-9]{8}\\.css$/) !== null"));
+        const fonts = await evaluate("performance.getEntriesByType('resource').filter(r => r.name.endsWith('.woff2')).map(r => r.name)");
+        assert.equal(fonts.length, 1);
+        const slug = path.split('/')[1] || 'index';
+        assert.equal(new URL(fonts[0]).origin, origin);
+        assert.match(new URL(fonts[0]).pathname, new RegExp('^/assets/fonts/' + slug + '\\.[a-f0-9]{8}\\.woff2$'));
+        assert.ok(await evaluate("[...document.fonts].some(f => f.family.replaceAll('\"', '') === 'Lucca Title' && f.status === 'loaded' && f.display === 'swap')"));
+        assert.ok(await evaluate(`[...document.querySelectorAll('.list,.keep,.steps')].every(ol =>
+          ol.getAttribute('role') === 'list')`));
         if (!i) {
           assert.deepEqual(await evaluate("[...document.querySelectorAll('.list a')].map(a => a.href)"),
             paths.map(p => origin + p));
+          assert.deepEqual(await evaluate("[...document.querySelectorAll('.list')].map(ol => [ol.start, ol.children.length])"), [[1, 8], [9, 11]]);
+          assert.ok(await evaluate(`[...document.querySelectorAll('.item p')].every(p =>
+            p.textContent.endsWith('？') && p.clientHeight > 0 &&
+            p.clientHeight <= parseFloat(getComputedStyle(p).lineHeight) + 1 &&
+            p.scrollWidth <= p.clientWidth + 1)`));
         } else {
           assert.ok(await evaluate("document.querySelector('article h1').textContent.trim()"));
+          assert.equal(await evaluate("getComputedStyle(document.querySelector('#art')).fontSize"), width < 720 ? '18px' : '19px');
           const scripts = await evaluate("[...document.querySelectorAll('script[src]')].map(s => s.src).filter(url => url.startsWith(location.origin + '/'))");
           assert.ok(scripts.length);
           for (const url of scripts) assert.match(url, /\.[a-f0-9]{8}\.js$/);
           assert.equal(await evaluate("document.querySelector('#toc').open"), width >= 560);
           assert.ok(await evaluate(`[...document.querySelectorAll('#toc a')].length > 1 &&
             [...document.querySelectorAll('#toc a')].every(a => document.getElementById(a.hash.slice(1)))`));
-          assert.deepEqual(await evaluate("[...document.querySelectorAll('.pn a')].map(a => a.href)"),
+          assert.deepEqual(await evaluate("[...document.querySelector('.pn').children].map(a => a.href)"),
             [origin + (paths[i-2] || '/'), origin + (paths[i] || '/')]);
+          assert.ok(await evaluate(`[...document.querySelectorAll('.limit')].every(p =>
+            /^(说明|示意模型|注意)：(?!玩具)/.test(p.textContent.trim()))`));
           if (width === 320 && path === '/pretrain/') {
+            assert.equal(await evaluate("getComputedStyle(document.querySelector('#mini-text')).fontFamily"),
+              await evaluate("getComputedStyle(document.querySelector('#mini-run')).fontFamily"));
             await click('#toc summary');
             await drawer();
           }
@@ -238,8 +278,139 @@ test('stamped site under production CSP', { timeout: 120000 }, async t => {
     }
   }
   await navigate('/');
+  await navigate('/llm/#nt-demo', '.preview');
+  assert.equal(await evaluate("document.querySelector('#nt-in').value"), '我想吃');
+  assert.deepEqual(await evaluate("[...document.querySelectorAll('#nt-cands button')].map(b => b.textContent)"),
+    ['火锅50%', '面条25%', '苹果25%']);
+  await evaluate("document.querySelector('#nt-t').focus()");
+  await key('ArrowLeft', 37);
+  assert.equal(await evaluate("document.querySelector('#nt-tv').textContent"), '0.9');
+  assert.notEqual(await evaluate("document.querySelector('#nt-cands .p').textContent"), '50%');
+  await click('#att-sent .att-tok:nth-child(11)');
+  assert.ok(await evaluate("document.querySelector('#att-sent .pct') && document.querySelector('#att-cap').textContent.includes('箱子')"));
+  const tokens = await evaluate("document.querySelector('#tok-out').textContent");
+  await click('#tok-presets button:nth-child(2)');
+  assert.notEqual(await evaluate("document.querySelector('#tok-out').textContent"), tokens);
+  await navigate('/');
   await navigate('/llm/', '#p1 a');
   await navigate('/pretrain/', '.pn a.nx');
   await navigate('/llm/', '.pn a:first-child');
+
+  await t.test('pipeline dashes run only on their step and replay on return', async () => {
+    const dashes = `document.getElementById('pipe').getAnimations({subtree:true})
+      .filter(a => a.animationName === 'dash')`;
+    assert.equal(await evaluate(dashes + '.length'), 0, 'reduced motion');
+    await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
+    try {
+      await navigate('/llm/');
+      assert.equal(await evaluate(dashes + '.length'), 0, 'hidden steps');
+      for (const step of [3, 4, 5, 0, 3, 5]) {
+        await click('#pipe-dots button:nth-child(' + (step + 1) + ')');
+        const active = await evaluate(`${dashes}.map(a => [
+          a.effect.target.parentElement.style.opacity,
+          a.effect.target.parentElement.classList.contains('g${step}'),
+          a.effect.getTiming().iterations
+        ])`);
+        const count = step === 3 ? 3 : step === 5 ? 1 : 0;
+        assert.deepEqual(active, Array(count).fill(['1', true, 2]), 'step ' + step);
+      }
+    } finally {
+      await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    }
+  });
+
+  await t.test('stacked bars match their legends and contrast with both backgrounds', async () => {
+    for (const path of ['/skill/', '/context-eng/']) {
+      await navigate(path);
+      for (const theme of ['dark', 'light']) {
+        await send('Emulation.setEmulatedMedia', { features: [
+          { name: 'prefers-reduced-motion', value: 'reduce' }, { name: 'prefers-color-scheme', value: theme },
+        ] });
+        assert.ok(await evaluate(`(() => {
+          function luminance(color) {
+            const [r,g,b] = color.match(/\\d+/g).map(n => n / 255)
+              .map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+            return .2126 * r + .7152 * g + .0722 * b;
+          }
+          const legend = [...document.querySelectorAll('.lg span')].map(e => getComputedStyle(e, '::before').backgroundColor);
+          const stacks = [...document.querySelectorAll('.stack')];
+          return stacks.length && legend.length && stacks.every(stack => {
+            const backgrounds = [stack, stack.closest('.demo')].map(e => luminance(getComputedStyle(e).backgroundColor));
+            const bars = [...stack.querySelectorAll('i')];
+            return bars.length === legend.length && bars.every((bar, i) => {
+              const color = getComputedStyle(bar).backgroundColor, fg = luminance(color);
+              return color === legend[i] && backgrounds.every(bg =>
+                (Math.max(fg, bg) + .05) / (Math.min(fg, bg) + .05) >= 3);
+            });
+          });
+        })()`), path + ' ' + theme);
+      }
+    }
+  });
+
+  await t.test('320px experiments with a 32px default font', async () => {
+    await send('Emulation.setDeviceMetricsOverride', { width: 320, height: 844, deviceScaleFactor: 1, mobile: true });
+    await send('Page.setFontSizes', { fontSizes: { standard: 32 } });
+    await navigate('/llm/');
+    assert.ok(await evaluate(`(() => {
+      const rows = [...document.querySelectorAll('#nt-cands .cand')];
+      return document.documentElement.scrollWidth <= 320 && rows.length && rows.every(row => {
+        const bar = row.querySelector('.bar').getBoundingClientRect();
+        const size = s => parseFloat(getComputedStyle(row.querySelector(s)).fontSize);
+        return bar.width >= 100 && bar.left >= 0 && bar.right <= 320 &&
+          row.scrollWidth <= row.clientWidth + 1 && size('.w') > size('.p');
+      });
+    })()`), 'next-token bars and labels fit the viewport');
+    await click('#att-sent .att-tok:nth-child(11)');
+    const gaps = await evaluate(`[...document.querySelectorAll('.att-tok .pct')].map(p =>
+      p.parentElement.getBoundingClientRect().top - p.getBoundingClientRect().bottom)`);
+    assert.ok(gaps.length && gaps.every(gap => gap > 0), 'percentages clear the tokens');
+    async function checkType(primary, secondary) {
+      assert.ok(await evaluate(`(() => {
+        const size = s => parseFloat(getComputedStyle(document.querySelector(s)).fontSize);
+        return size('${primary}') >= 32 && size('${primary}') >= size('${secondary}') &&
+          size('${secondary}') >= 28 && document.documentElement.scrollWidth <= 320;
+      })()`), primary + ' scales with ' + secondary);
+    }
+    await checkType('.ev .h', '.ev .x');
+    await checkType('.stat b', '.stat');
+    await checkType('#refs', '#refs .k');
+    await navigate('/pretrain/');
+    await checkType('.doc', '.doc .tags span');
+    await navigate('/rag/');
+    await checkType('.chunk', '.chunk .sc');
+    await navigate('/coding/');
+    await click('#tr-all');
+    await checkType('.tc', '.tc code');
+    await checkType('.tc', '.tc .h');
+    await navigate('/skill/');
+    await checkType('.ski', '.ski code');
+    await checkType('.ski', '.ski small');
+    await navigate('/tools/');
+    await click('#par-go');
+    await waitFor("document.querySelector('#par').classList.contains('go')");
+    assert.ok(await evaluate(`(() => {
+      const [beijing, shanghai] = document.querySelectorAll('#par .parallel .t');
+      const a = beijing.getBoundingClientRect(), b = shanghai.getBoundingClientRect();
+      return a.left === b.left && a.bottom <= b.top && b.right <= shanghai.nextElementSibling.getBoundingClientRect().left &&
+        [...document.querySelectorAll('#par .tr span')].every(s => parseFloat(getComputedStyle(s).fontSize) >= 28 &&
+          s.scrollWidth <= s.clientWidth + 1 && s.scrollHeight <= s.clientHeight + 1);
+    })()`), 'parallel tool labels fit in separate rows before the answer');
+    for (const [path, demo] of [['/mcp/', '#seq-demo'], ['/plugins/', '#hk-demo']]) {
+      await navigate(path);
+      if (path === '/mcp/') {
+        // Reveal all the messages, including the long list_issues call.
+        await evaluate("document.querySelectorAll('#seq .sq.off').forEach(() => document.querySelector('#seq-next').click())");
+        assert.ok(await evaluate("document.querySelector('#seq-next').disabled"));
+      } else {
+        await click('#hk-m button:nth-child(2)');
+      }
+      const fits = await evaluate(`(() => {
+        const el = document.querySelector('${demo}');
+        return el.scrollWidth <= el.clientWidth + 1 && document.documentElement.scrollWidth <= 320;
+      })()`);
+      assert.ok(fits, path + ' experiment fits the viewport');
+    }
+  });
   assert.deepEqual(errors, []);
 });

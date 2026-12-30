@@ -4,25 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16150f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbf8f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#20201d" media="(prefers-color-scheme: dark)">
 <title>智能体循环 · AI 是怎么回事 · lucca</title>
 <!--seo--><meta name="description" content="智能体循环：AI 智能体怎样想一步、做一步，遇到工具出错或结果不对时如何发现问题并改计划。"><link rel="canonical" href="https://ai.lucca.top/loop/"><meta property="og:type" content="article"><meta property="og:site_name" content="AI 是怎么回事 · lucca"><meta property="og:title" content="智能体循环 · AI 是怎么回事 · lucca"><meta property="og:description" content="智能体循环：AI 智能体怎样想一步、做一步，遇到工具出错或结果不对时如何发现问题并改计划。"><meta property="og:url" content="https://ai.lucca.top/loop/"><meta property="og:locale" content="zh_CN"><meta property="og:image" content="https://ai.lucca.top/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI 是怎么回事 · lucca"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ai.lucca.top/og.png"><meta name="twitter:image:alt" content="AI 是怎么回事 · lucca"><!--/seo-->
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/ai.css?v=7">
+<link rel="stylesheet" href="../assets/ai.css?v=9">
+<style>@font-face{font-family:"Lucca Title";src:url(../assets/fonts/loop.woff2) format("woff2");font-weight:400;font-display:swap;ascent-override:108%;descent-override:21.5%}</style>
 <style>
 .lanes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 4px}
-.sc{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 11px;font-size:14.5px;line-height:1.7;animation:fin .35s ease}
-.sc small{display:block;font-size:11.5px;color:var(--sub);margin-bottom:2px}
+.sc{border:1px solid var(--line);border-radius:4px;background:var(--bg);padding:8px 11px;font-size:var(--caption);line-height:1.7}
+.sc small{display:block;font-size:.875rem;color:var(--sub);margin-bottom:2px}
 .sc.th{border-style:dashed}.sc.act{border-color:var(--accent)}.sc.obs{border-color:var(--blue)}.sc.err{border-color:var(--accent);background:var(--soft)}.sc.end{border-color:var(--green);border-width:2px}.sc.stop{border-color:var(--gold);background:var(--gold-soft)}
-.sc pre{margin:4px 0 0;font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word}
-@keyframes fin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.sc{animation:none}}
+.sc pre{margin:4px 0 0;font:var(--code)/1.6 var(--mono);white-space:break-spaces;overflow-wrap:anywhere}
 .slog{display:flex;flex-direction:column;gap:8px;margin:10px 0;max-height:440px;overflow:auto;padding-right:2px}
-.pad{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 11px;margin:10px 0;font-size:14px;line-height:1.7}
-.pad h4{margin:0 0 4px;font-size:13px;color:var(--sub);font-weight:600}
+.pad{border:1px solid var(--line);border-radius:4px;background:var(--card);padding:8px 11px;margin:10px 0;font-size:var(--caption);line-height:1.7}
+.pad h4{margin:0 0 4px;font-size:.875rem;color:var(--sub);font-weight:600}
 .pad ul{list-style:none;padding:0!important;margin:0}
-.pad li{margin:2px 0;padding-left:22px;position:relative}
+.pad li{margin:2px 0;padding-left:1.375em;position:relative}
 .pad li:before{content:"○";position:absolute;left:2px;color:var(--sub)}
 .pad li.ok:before{content:"✓";color:var(--green);font-weight:700}
 .pad li.x:before{content:"!";color:var(--accent);font-weight:700}
@@ -30,11 +29,12 @@
 .meter{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}
 .meter i{width:22px;height:10px;border-radius:3px;background:var(--line)}
 .meter i.u{background:var(--accent)}
-.flowbox{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0;font-size:13.5px}
-.flowbox span{padding:6px 9px;border-radius:9px;border:1px solid var(--line);background:var(--bg)}
+.flowbox{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0;font-size:var(--caption)}
+.flowbox span{padding:6px 9px;border-radius:4px;border:1px solid var(--line);background:var(--bg)}
 .flowbox span.hot{border-color:var(--accent);background:var(--soft)}
 .flowbox span.bad{border-color:var(--accent);color:var(--accent);text-decoration:line-through}
 .flowbox em{color:var(--sub);font-style:normal}
+#wf-demo div.lbl{padding-right:.5em;text-wrap:balance}
 #wf-demo table.t{min-width:0;width:100%}#wf-demo table.t td:first-child{white-space:nowrap}
 @media (min-width:900px){.simg{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;align-items:start}.simg .pad{position:sticky;top:60px;margin-top:10px}}
 </style>
@@ -53,8 +53,8 @@ var _hmt = _hmt || [];
 </head>
 <body>
 <div class="progress" id="progress"></div>
-<div class="sbar ui" id="sbar" aria-hidden="true" inert><button id="sb-toc" aria-label="打开目录">☰ 目录</button><span id="sb-cur"></span><button id="fs-m" aria-label="缩小字号">A−</button><button id="fs-p" aria-label="放大字号">A+</button></div>
-<div class="sheet ui" id="sheet" hidden><div class="sheet-bg" id="sheet-bg"></div><div class="sheet-body" role="dialog" aria-label="目录"><div class="sheet-h"><b>目录</b><button id="sheet-x" aria-label="关闭">✕</button></div><ol id="sheet-list"></ol></div></div>
+<div class="sbar ui" id="sbar" aria-hidden="true" inert><button id="sb-toc" aria-label="打开目录">目录</button><span id="sb-cur"></span><button id="fs-m" aria-label="缩小字号">A−</button><button id="fs-p" aria-label="放大字号">A+</button></div>
+<div class="sheet ui" id="sheet" hidden><div class="sheet-bg" id="sheet-bg"></div><div class="sheet-body" role="dialog" aria-label="目录"><div class="sheet-h"><b>目录</b><button id="sheet-x">关闭</button></div><ol id="sheet-list"></ol></div></div>
 <div class="wrap">
 <nav class="crumb"><a class="home" href="https://www.lucca.top/" aria-label="回 lucca 首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg><span>lucca</span></a><span>›</span><a href="../">AI 是怎么回事</a><span>›</span><span>第 10 篇</span></nav>
 <article id="art">
@@ -88,7 +88,7 @@ var _hmt = _hmt || [];
  <svg id="cyc" viewBox="0 0 360 330" role="img" aria-label="智能体循环示意图" style="max-width:460px;margin:0 auto"></svg>
  <div class="dots" id="cyc-dots"></div>
  <p class="pipe-cap" id="cyc-cap"></p>
- <div class="row"><button class="pri" id="cyc-play">▶ 播放</button><button id="cyc-next">下一步</button></div>
+ <div class="row"><button class="pri" id="cyc-play">播放</button><button id="cyc-next">下一步</button></div>
 </div>
 <p>写成程序，核心其实只有几行（这是示意，不是哪个产品的源码）：</p>
 <div class="rawbox"><span class="dim">// 智能体的核心：一个循环</span>
@@ -135,7 +135,7 @@ var _hmt = _hmt || [];
   <div class="pad" id="ag-pad"></div>
  </div>
  <div class="row"><button class="pri" id="ag-next">下一步</button><button id="ag-all">直接看完</button><button id="ag-reset">重来</button></div>
- <p class="lbl">⚠️ 这是演示，不连网也不连真模型。每一步的想法、工具结果都是按真实智能体的样子预先写好的剧本，天气、日落、路程数据是虚构的。</p>
+ <p class="lbl limit"><b>说明：</b>这是演示，不连网也不连真模型。每一步的想法、工具结果都是按真实智能体的样子预先写好的剧本，天气、日落、路程数据是虚构的。</p>
 </div>
 <p>多试几种：</p>
 <ul>
@@ -152,7 +152,7 @@ var _hmt = _hmt || [];
 
 <h2 id="s6"><span class="k">06</span>什么时候停，卡住了怎么办</h2>
 <p>循环最怕两件事：<b>停不下来</b>，和<b>停得太早</b>。实际系统通常同时设好几道闸：</p>
-<ol class="steps">
+<ol class="steps" role="list">
 <li><b>模型说做完了</b>：回复里不再有工具调用。这是正常结束，但模型也可能过早宣布完成，所以重要任务要有检查（比如编程智能体最后跑一遍测试）。</li>
 <li><b>步数上限</b>：最多转 N 圈，防止无限循环。到了上限要如实汇报进度。</li>
 <li><b>花费和时间上限</b>：每一圈都要调用一次模型，长任务的费用会一路累加。</li>
@@ -170,7 +170,7 @@ var _hmt = _hmt || [];
  </div>
  <div class="kpis"><div class="kpi">全部做对的概率<b class="ac" id="cp-r">36%</b></div><div class="kpi">每步出错后能自己发现并改正一半<b id="cp-r2">—</b></div></div>
  <svg id="cp-svg" viewBox="0 0 340 130" style="width:100%;height:auto;display:block" aria-label="成功率随步数下降的曲线"></svg>
- <p class="lbl">⚠️ 这是简化模型：假设每一步独立、出错就失败。第二个数字假设一步出错后，有一半机会被智能体自己发现并改正（比如跑测试发现失败）。它说明了为什么「能发现并改正错误」对智能体这么重要。</p>
+ <p class="lbl limit"><b>示意模型：</b>假设每一步独立、出错就失败。第二个数字假设一步出错后，有一半机会被智能体自己发现并改正（比如跑测试发现失败）。它说明了为什么「能发现并改正错误」对智能体这么重要。</p>
 </div>
 <p>这也解释了模拟器里「结果不对劲」那一幕的价值：<b>智能体强不强，很大程度上看它能不能发现自己错了</b>。</p>
 
@@ -190,7 +190,7 @@ var _hmt = _hmt || [];
  <div class="flowbox" id="wf-b"></div>
  <div class="hscroll"><table class="t" id="wf-tab"></table></div>
  <p class="pipe-cap" id="wf-cap" style="min-height:3em"></p>
- <p class="lbl">⚠️ 步数和花费是示意的相对值，用来说明取舍，不是某个产品的实测。</p>
+ <p class="lbl limit"><b>说明：</b>步数和花费是示意的相对值，用来说明取舍，不是某个产品的实测。</p>
 </div>
 <p>一个经验法则：<b>步骤能提前说清楚的，用工作流</b>，更快、更便宜、更好排查；<b>步骤说不清、要看情况随机应变的</b>，比如修一个原因未知的 bug、做一份要不断跟着线索走的调研，才值得用智能体。很多好产品是两者混用：大框架是工作流，某一步里放一个小智能体。</p>
 
@@ -209,7 +209,7 @@ var _hmt = _hmt || [];
 <p>所以现在最靠谱的用法是：<b>让智能体做苦力，人来定方向和验收</b>。</p>
 
 <h2 id="s9"><span class="k">09</span>记住这些就够了</h2>
-<ol class="keep">
+<ol class="keep" role="list">
 <li>智能体 = <b>大模型 + 工具 + 循环</b>：想下一步 → 调用工具 → 看结果 → 再想，直到模型认为做完了。下一步做什么由模型决定。</li>
 <li><b>ReAct</b>（边想边做）让事实来自工具、计划能随结果调整；先<b>列计划</b>、遇到意外就<b>改计划</b>。</li>
 <li>必须设好<b>停止条件</b>：步数、花费、卡住检测、危险动作先问人。步骤越多错误越容易累积，<b>能发现并改正错误</b>是关键。</li>
@@ -219,7 +219,7 @@ var _hmt = _hmt || [];
  <a href="../tools/"><small>← 上一篇</small>工具调用</a>
  <a class="nx" href="../context-eng/"><small>下一篇 →</small>上下文工程</a>
 </div>
-<h2 id="refs" style="font-size:18px"><span class="k">参考</span>想看原版的话</h2>
+<h2 id="refs"><span class="k">参考</span>想看原版的话</h2>
 <ol class="refs">
 <li>Anthropic，<a href="https://www.anthropic.com/research/building-effective-agents" rel="noopener">Building effective agents</a>（2024）。智能体的定义、五种工作流、「先用最简单的办法」。</li>
 <li>Yao 等，<a href="https://arxiv.org/abs/2210.03629" rel="noopener">ReAct: Synergizing Reasoning and Acting in Language Models</a>（2022）。想法—行动—观察。</li>
@@ -235,7 +235,7 @@ var _hmt = _hmt || [];
 </article>
 <footer>© <span id="y"></span> lucca.top</footer>
 </div>
-<script src="../assets/common.js?v=5"></script>
-<script src="loop.js?v=3"></script>
+<script src="../assets/common.js?v=6"></script>
+<script src="loop.js?v=4"></script>
 </body>
 </html>

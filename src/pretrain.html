@@ -1,7 +1,7 @@
 <!--title: 预训练：从海量文字里学「接话」-->
 <!--short: 预训练-->
 <!--description: 预训练是怎么回事：大模型如何从海量文字里学会「接话」，数据、算力和规模各起什么作用。-->
-<!--version: 4-->
+<!--version: 5-->
 <!--meta: <span>第一部分 · 大模型本身</span><span>第 2 篇</span><span>约 15 分钟</span><span>4 个小实验</span>-->
 <!--lead: 预训练就是让模型对着海量文字一遍遍<strong>猜下一个 token</strong>，每猜一次就按「错得有多离谱」把上千亿个旋钮往「猜得更准」的方向拧一点点。拧完得到的叫<strong>基础模型</strong>：知识很多、很会接话，但还不会好好回答问题。-->
 
@@ -64,7 +64,7 @@
   <div class="temp-row"><span>学习率（步子大小）<span class="temp-val" id="gd-lrv">0.30</span></span><span id="gd-lrd"></span></div>
   <input type="range" id="gd-lr" min="0.02" max="1.6" step="0.02" value="0.3" aria-label="学习率">
  </div>
- <div class="row"><button class="pri" id="gd-run">▶ 连续走</button><button id="gd-step">走一步</button><button id="gd-reset">回到起点</button></div>
+ <div class="row"><button class="pri" id="gd-run">连续走</button><button id="gd-step">走一步</button><button id="gd-reset">回到起点</button></div>
  <div class="kpis"><div class="kpi">已走步数<b id="gd-n">0</b></div><div class="kpi">当前损失<b class="ac" id="gd-l">–</b></div></div>
  <p class="lbl" id="gd-cap">试试：学习率 0.3 从右边出发；再试 1.4，看小球怎么来回乱跳；再从左边高处出发，看它会不会卡在一个「小坑」里。</p>
 </div>
@@ -80,10 +80,10 @@
  <canvas class="plot pan" id="mini-cv" width="640" height="220" aria-label="损失曲线"></canvas>
  <div class="legend"><span><i style="background:var(--accent)"></i>损失（越低越好）</span><span><i style="background:var(--blue)"></i>这个模型最好能到的损失</span></div>
  <div class="kpis"><div class="kpi">训练步数<b id="mini-n">0</b></div><div class="kpi">当前损失<b class="ac" id="mini-l">–</b></div><div class="kpi">旋钮（参数）个数<b id="mini-p">–</b></div></div>
- <div class="row"><button class="pri" id="mini-run">▶ 开始训练</button><button id="mini-reset">清零重来</button></div>
+ <div class="row"><button class="pri" id="mini-run">开始训练</button><button id="mini-reset">清零重来</button></div>
  <div class="lbl">它现在会写（每次刷新都重新按概率抽）：</div>
  <div class="sample" id="mini-sample"></div>
- <p class="lbl">⚠️ 这是只看 1 个字的「二元模型」，参数一共只有「字数 × 字数」个，在你的手机上用梯度下降实时训练。它学到的是「哪个字后面常跟哪个字」，所以会写出半通不通的句子。真正的大模型用 Transformer、看几千上万个 token、有上千亿参数，但训练的三步和这里完全一样。</p>
+ <p class="lbl limit"><b>示意模型：</b>这是只看 1 个字的「二元模型」，参数一共只有「字数 × 字数」个，在你的手机上用梯度下降实时训练。它学到的是「哪个字后面常跟哪个字」，所以会写出半通不通的句子。真正的大模型用 Transformer、看几千上万个 token、有上千亿参数，但训练的三步和这里完全一样。</p>
 </div>
 <p>留意两个现象：一是损失一开始降得飞快，后来越来越慢，最终贴近蓝线；二是蓝线并不是 0。只看前一个字，本来就不可能每次都猜对，<b>模型的结构限制了它最多能学多好</b>。想再往下降，就要让它看得更远、旋钮更多，这正是 Transformer 和「规模」的意义。</p>
 
@@ -112,13 +112,13 @@
 </ul>
 
 <h2 id="s8"><span class="k">08</span>记住这些就够了</h2>
-<ol class="keep">
+<ol class="keep" role="list">
 <li>预训练 = 在海量清洗过的文字上反复<b>猜下一个 token</b>。文字本身就是题目和答案，不需要人工标注。</li>
 <li>打分用<b>损失</b>（给正确答案的概率越低罚得越重），改进靠<b>梯度下降</b>：每个旋钮朝让损失变小的方向挪一小步，学习率决定步子大小。</li>
 <li>结果是<b>基础模型</b>：知识丰富、很会续写，但还不会好好回答问题；它的知识停在教材收集的那天。</li>
 </ol>
 <!--PN-->
-<h2 id="refs" style="font-size:18px"><span class="k">参考</span>想看原版的话</h2>
+<h2 id="refs"><span class="k">参考</span>想看原版的话</h2>
 <ol class="refs">
 <li>Andrej Karpathy，<a href="https://www.youtube.com/watch?v=7xTGNNLPyMI" rel="noopener">Deep Dive into LLMs like ChatGPT</a>（2025）与 <a href="https://www.youtube.com/watch?v=zjkBMFhNj_g" rel="noopener">Intro to Large Language Models</a>（2023）。图书馆学徒、「压缩互联网」、基础模型是文档模拟器。</li>
 <li>Penedo 等，<a href="https://arxiv.org/abs/2406.17557" rel="noopener">The FineWeb Datasets</a>（2024）与 <a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb" rel="noopener">数据集页面</a>。清洗流水线、15 万亿 token、96 次抓取。</li>

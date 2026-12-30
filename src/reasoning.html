@@ -1,7 +1,7 @@
 <!--title: 推理模型：先想一想，再回答-->
 <!--short: 推理模型-->
 <!--description: 推理模型是什么：为什么让模型「先想一想再回答」能明显提高数学和编程题的正确率，代价又是什么。-->
-<!--version: 4-->
+<!--version: 6-->
 <!--meta: <span>第一部分 · 大模型本身</span><span>第 7 篇</span><span>约 14 分钟</span><span>3 个小实验</span>-->
 <!--lead: 推理模型会在回答前先写一大段<strong>草稿</strong>（思维链），把难题拆成小步、一步步算、回头检查。道理很朴素：模型每写一个 token 只能做固定量的计算，<strong>多写草稿就等于多给它思考时间</strong>。2024 年起，人们开始用强化学习，专门把这种「先想再答」的习惯练出来。-->
 
@@ -60,7 +60,7 @@
 
 <h2 id="s4"><span class="k">04</span>推理模型：用强化学习练出「会想」</h2>
 <p>思维链提示是「请它先想」，推理模型则是在后训练里<b>专门训练它想</b>。DeepSeek-R1 的论文把做法讲得很清楚，核心出奇简单：</p>
-<ol class="steps">
+<ol class="steps" role="list">
 <li>找大量<b>答案可以自动判对错</b>的题：数学题（对一下最终答案）、编程题（跑一下测试）。</li>
 <li>让模型对每道题写好几遍，每遍都先在 &lt;think&gt; 标签里写思考过程，再给答案。</li>
 <li>只按两条规则打分：<b>答案对不对</b>、<b>格式对不对</b>。不评价过程写得好不好，也不用人类标注者。</li>
@@ -91,13 +91,13 @@
 <div class="note">怎么用：数学、编程、复杂分析、需要多步规划的问题，选推理模型或打开「深度思考」；简单问答、润色、聊天，用普通模型就好，又快又便宜。用推理模型时，<b>把目标和条件说清楚就够了</b>，不必再写「请一步步想」，它本来就会。</div>
 
 <h2 id="s6"><span class="k">06</span>记住这些就够了</h2>
-<ol class="keep">
+<ol class="keep" role="list">
 <li>模型每个 token 的计算量是固定的，<b>写出中间步骤 = 多给它思考的时间</b>。这就是思维链有用的原因。</li>
 <li>推理模型用强化学习，在<b>能自动判对错</b>的题上反复练，只奖励答对，「先拆解、再验算」的习惯和更长的思考就自己长出来了。</li>
 <li>多想、多投票都要花更多计算，而且只对难题划算；思维链也不一定忠实反映模型「真正」怎么想的。</li>
 </ol>
 <!--PN-->
-<h2 id="refs" style="font-size:18px"><span class="k">参考</span>想看原版的话</h2>
+<h2 id="refs"><span class="k">参考</span>想看原版的话</h2>
 <ol class="refs">
 <li>Wei 等，<a href="https://arxiv.org/abs/2201.11903" rel="noopener">Chain-of-Thought Prompting Elicits Reasoning in Large Language Models</a>（2022）。8 道例题、PaLM 540B、GSM8K。</li>
 <li>Kojima 等，<a href="https://arxiv.org/abs/2205.11916" rel="noopener">Large Language Models are Zero-Shot Reasoners</a>（2022）。“Let's think step by step”，MultiArith 17.7%→78.7%。</li>

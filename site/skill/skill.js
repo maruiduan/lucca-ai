@@ -6,14 +6,14 @@ const K=v=>v>=1000?(v/1000).toFixed(1).replace(/\.0$/,'')+'K':Math.round(v)+'';
 const segOn=(box,i)=>[...box.children].forEach((x,j)=>x.classList.toggle('on',j==i));
 /* ① */
 (function(){
-  const COL=['#8a8476','#2f6f8f','#b0812a','#a33a2b'],W=200000;let t=0;
-  function bar(id,parts){const b=$(id);b.innerHTML='';parts.forEach((v,i)=>{const s=el('i');s.style.background=COL[i];s.style.width=Math.min(100,v/W*100)+'%';b.append(s);});}
+  const W=200000;let t=0;
+  function bar(id,parts){const b=$(id);b.innerHTML='';parts.forEach((v,i)=>{const s=el('i','k'+(i+1));s.style.width=Math.min(100,v/W*100)+'%';b.append(s);});}
   function run(){const n=+$('#pd-n').value;$('#pd-nv').textContent=n;
     const all=20000+n*100+n*3000+n*4000;
     const used=t==0?0:1,ref=t==2?4000:0;
     const pd=20000+n*100+used*3000+ref;
     bar('#pd-a',[20000,n*100,n*3000,n*4000]);bar('#pd-b',[20000,n*100,used*3000,ref]);
-    $('#pd-x').textContent=K(all)+(all>W?' ⚠️':'');$('#pd-y').textContent=K(pd);
+    $('#pd-x').textContent=K(all)+(all>W?' 超限':'');$('#pd-y').textContent=K(pd);
     $('#pd-cap').textContent=all>W?'全部塞进去的话，装到 '+Math.floor(180000/7100)+' 个左右就超过 200K 窗口了；渐进披露装 '+n+' 个只占 '+K(pd)+'，其中封面一共 '+K(n*100)+'。':'渐进披露时，没用到的 Skill 每个只占约 100 token 的封面。'+(t?'用到的那个才把正文'+(t==2?'和参考资料':'')+'读进来。':'');}
   [...$('#pd-task').children].forEach((b,i)=>b.onclick=()=>{t=i;segOn($('#pd-task'),i);run();});
   $('#pd-n').oninput=run;run();

@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16150f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbf8f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#20201d" media="(prefers-color-scheme: dark)">
 <title>推理模型 · AI 是怎么回事 · lucca</title>
 <!--seo--><meta name="description" content="推理模型是什么：为什么让模型「先想一想再回答」能明显提高数学和编程题的正确率，代价又是什么。"><link rel="canonical" href="https://ai.lucca.top/reasoning/"><meta property="og:type" content="article"><meta property="og:site_name" content="AI 是怎么回事 · lucca"><meta property="og:title" content="推理模型 · AI 是怎么回事 · lucca"><meta property="og:description" content="推理模型是什么：为什么让模型「先想一想再回答」能明显提高数学和编程题的正确率，代价又是什么。"><meta property="og:url" content="https://ai.lucca.top/reasoning/"><meta property="og:locale" content="zh_CN"><meta property="og:image" content="https://ai.lucca.top/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI 是怎么回事 · lucca"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ai.lucca.top/og.png"><meta name="twitter:image:alt" content="AI 是怎么回事 · lucca"><!--/seo-->
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/ai.css?v=7">
+<link rel="stylesheet" href="../assets/ai.css?v=9">
+<style>@font-face{font-family:"Lucca Title";src:url(../assets/fonts/reasoning.woff2) format("woff2");font-weight:400;font-display:swap;ascent-override:108%;descent-override:21.5%}</style>
 <script>
 var _hmt = _hmt || [];
 (function () {
@@ -25,8 +26,8 @@ var _hmt = _hmt || [];
 </head>
 <body>
 <div class="progress" id="progress"></div>
-<div class="sbar ui" id="sbar" aria-hidden="true" inert><button id="sb-toc" aria-label="打开目录">☰ 目录</button><span id="sb-cur"></span><button id="fs-m" aria-label="缩小字号">A−</button><button id="fs-p" aria-label="放大字号">A+</button></div>
-<div class="sheet ui" id="sheet" hidden><div class="sheet-bg" id="sheet-bg"></div><div class="sheet-body" role="dialog" aria-label="目录"><div class="sheet-h"><b>目录</b><button id="sheet-x" aria-label="关闭">✕</button></div><ol id="sheet-list"></ol></div></div>
+<div class="sbar ui" id="sbar" aria-hidden="true" inert><button id="sb-toc" aria-label="打开目录">目录</button><span id="sb-cur"></span><button id="fs-m" aria-label="缩小字号">A−</button><button id="fs-p" aria-label="放大字号">A+</button></div>
+<div class="sheet ui" id="sheet" hidden><div class="sheet-bg" id="sheet-bg"></div><div class="sheet-body" role="dialog" aria-label="目录"><div class="sheet-h"><b>目录</b><button id="sheet-x">关闭</button></div><ol id="sheet-list"></ol></div></div>
 <div class="wrap">
 <nav class="crumb"><a class="home" href="https://www.lucca.top/" aria-label="回 lucca 首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg><span>lucca</span></a><span>›</span><a href="../">AI 是怎么回事</a><span>›</span><span>第 7 篇</span></nav>
 <article id="art">
@@ -98,7 +99,7 @@ var _hmt = _hmt || [];
 
 <h2 id="s4"><span class="k">04</span>推理模型：用强化学习练出「会想」</h2>
 <p>思维链提示是「请它先想」，推理模型则是在后训练里<b>专门训练它想</b>。DeepSeek-R1 的论文把做法讲得很清楚，核心出奇简单：</p>
-<ol class="steps">
+<ol class="steps" role="list">
 <li>找大量<b>答案可以自动判对错</b>的题：数学题（对一下最终答案）、编程题（跑一下测试）。</li>
 <li>让模型对每道题写好几遍，每遍都先在 &lt;think&gt; 标签里写思考过程，再给答案。</li>
 <li>只按两条规则打分：<b>答案对不对</b>、<b>格式对不对</b>。不评价过程写得好不好，也不用人类标注者。</li>
@@ -129,7 +130,7 @@ var _hmt = _hmt || [];
 <div class="note">怎么用：数学、编程、复杂分析、需要多步规划的问题，选推理模型或打开「深度思考」；简单问答、润色、聊天，用普通模型就好，又快又便宜。用推理模型时，<b>把目标和条件说清楚就够了</b>，不必再写「请一步步想」，它本来就会。</div>
 
 <h2 id="s6"><span class="k">06</span>记住这些就够了</h2>
-<ol class="keep">
+<ol class="keep" role="list">
 <li>模型每个 token 的计算量是固定的，<b>写出中间步骤 = 多给它思考的时间</b>。这就是思维链有用的原因。</li>
 <li>推理模型用强化学习，在<b>能自动判对错</b>的题上反复练，只奖励答对，「先拆解、再验算」的习惯和更长的思考就自己长出来了。</li>
 <li>多想、多投票都要花更多计算，而且只对难题划算；思维链也不一定忠实反映模型「真正」怎么想的。</li>
@@ -138,7 +139,7 @@ var _hmt = _hmt || [];
  <a href="../rag/"><small>← 上一篇</small>RAG：先查资料再回答</a>
  <a class="nx" href="../small/"><small>下一篇 →</small>蒸馏与量化</a>
 </div>
-<h2 id="refs" style="font-size:18px"><span class="k">参考</span>想看原版的话</h2>
+<h2 id="refs"><span class="k">参考</span>想看原版的话</h2>
 <ol class="refs">
 <li>Wei 等，<a href="https://arxiv.org/abs/2201.11903" rel="noopener">Chain-of-Thought Prompting Elicits Reasoning in Large Language Models</a>（2022）。8 道例题、PaLM 540B、GSM8K。</li>
 <li>Kojima 等，<a href="https://arxiv.org/abs/2205.11916" rel="noopener">Large Language Models are Zero-Shot Reasoners</a>（2022）。“Let's think step by step”，MultiArith 17.7%→78.7%。</li>
@@ -152,7 +153,7 @@ var _hmt = _hmt || [];
 </article>
 <footer>© <span id="y"></span> lucca.top</footer>
 </div>
-<script src="../assets/common.js?v=5"></script>
-<script src="reasoning.js?v=4"></script>
+<script src="../assets/common.js?v=6"></script>
+<script src="reasoning.js?v=6"></script>
 </body>
 </html>

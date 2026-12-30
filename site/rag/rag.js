@@ -7,11 +7,11 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 (function(){
   const svg=$('#flow');
   const N=[ // x,y,w,h,label,stage
-   [14,44,100,40,'📄 原始资料',1],[130,44,100,40,'✂️ 切成小块',1],[246,44,100,40,'🔢 变成向量',1],
-   [130,118,216,38,'🗄️ 存进向量库',1],
-   [14,214,100,40,'❓ 你的问题',2],[130,214,100,40,'🔢 问题变向量',2],[246,214,100,40,'🔍 找最近 3 块',2],
-   [14,300,160,40,'📝 资料 + 问题拼成提示',2],[190,300,156,40,'🤖 模型照着资料写',2],
-   [70,376,220,40,'✅ 带出处的回答',2]];
+   [14,44,100,40,'原始资料',1],[130,44,100,40,'切成小块',1],[246,44,100,40,'变成向量',1],
+   [130,118,216,38,'存进向量库',1],
+   [14,214,100,40,'你的问题',2],[130,214,100,40,'问题变向量',2],[246,214,100,40,'找最近 3 块',2],
+   [14,300,160,40,'资料 + 问题拼成提示',2],[190,300,156,40,'模型照着资料写',2],
+   [70,376,220,40,'带出处的回答',2]];
   const E=[[0,1],[1,2],[2,3],[4,5],[5,6],[3,6],[6,7],[7,8],[8,9]];
   const STEP=[[0],[1],[2,3],[4,5],[6],[7],[8,9]];
   const CAP=['准备阶段 ①：收集要用的资料，比如说明书、制度、网页。','准备阶段 ②：把长资料切成一小块一小块。','准备阶段 ③：用向量化模型把每块变成一串数字，存进「向量库」。这几步只需做一次，资料更新时再补。','回答阶段 ①：用户提问。问题也用同一个模型变成向量。','回答阶段 ②：在向量库里找离问题最近的几块，也就是意思最相关的资料。','回答阶段 ③：把找到的资料和问题拼成一段提示：「请只根据以下资料回答……」','回答阶段 ④：模型照着资料写出回答，并标明用了哪几块，方便你核对。'];
@@ -22,15 +22,15 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
   E.forEach(([a,b],i)=>{const A=N[a],B=N[b];let [x1,y1]=c(...A),[x2,y2]=c(...B);
     if(Math.abs(y1-y2)<5){x1=A[0]+A[2];x2=B[0];}else if(y2>y1){y1=A[1]+A[3];y2=B[1];}
     h+=`<path id="fe${i}" d="M${x1} ${y1}L${x2-(Math.abs(y1-y2)<5?4:0)} ${y2-(y2>y1?4:0)}" stroke="var(--sub)" stroke-width="1.6" fill="none" marker-end="url(#fa)" opacity=".5"/>`;});
-  N.forEach((n,i)=>{h+=`<g id="fn${i}" style="transition:opacity .4s"><rect x="${n[0]}" y="${n[1]}" width="${n[2]}" height="${n[3]}" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/><text x="${n[0]+n[2]/2}" y="${n[1]+n[3]/2+5}" text-anchor="middle" font-size="13.5" fill="var(--ink)">${n[4]}</text></g>`;});
+  N.forEach((n,i)=>{h+=`<g id="fn${i}" style="transition:opacity .4s"><rect x="${n[0]}" y="${n[1]}" width="${n[2]}" height="${n[3]}" rx="4" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/><text x="${n[0]+n[2]/2}" y="${n[1]+n[3]/2+5}" text-anchor="middle" font-size="13.5" fill="var(--ink)">${n[4]}</text></g>`;});
   svg.innerHTML=h;
   let s=0,timer=null;const dots=CAP.map((_,i)=>{const b=el('button',null,String(i+1));b.onclick=()=>{stop();show(i);};$('#flow-dots').append(b);return b;});
   function show(k){s=k;const act=new Set(STEP[k]);const done=new Set(STEP.slice(0,k).flat());
     N.forEach((n,i)=>{const g=$('#fn'+i);const r=g.querySelector('rect');g.style.opacity=act.has(i)||done.has(i)?1:.7;r.setAttribute('stroke',act.has(i)?'var(--accent)':'var(--line)');r.setAttribute('stroke-width',act.has(i)?3:1.5);r.setAttribute('fill',act.has(i)?'var(--soft)':'var(--card)');});
     E.forEach(([a,b],i)=>$('#fe'+i).setAttribute('opacity',(done.has(a)||act.has(a))&&(act.has(b)||done.has(b))?1:.25));
     dots.forEach((d,i)=>d.classList.toggle('on',i===k));$('#flow-cap').textContent=CAP[k];}
-  function stop(){clearInterval(timer);timer=null;$('#flow-play').textContent='▶ 播放';}
-  $('#flow-play').onclick=()=>{if(timer){stop();return;}if(s>=CAP.length-1)show(0);$('#flow-play').textContent='❚❚ 暂停';timer=setInterval(()=>{if(s>=CAP.length-1){stop();return;}show(s+1);},2400);};
+  function stop(){clearInterval(timer);timer=null;$('#flow-play').textContent='播放';}
+  $('#flow-play').onclick=()=>{if(timer){stop();return;}if(s>=CAP.length-1)show(0);$('#flow-play').textContent='暂停';timer=setInterval(()=>{if(s>=CAP.length-1){stop();return;}show(s+1);},2400);};
   $('#flow-next').onclick=()=>{stop();show(s>=CAP.length-1?0:s+1);};
   svg.addEventListener('click',()=>{stop();show(s>=CAP.length-1?0:s+1);});
   show(0);onVisible(svg,v=>{if(!v)stop();});
@@ -44,9 +44,9 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
   function render(){const sz=+sl.value;$('#chk-v').textContent=sz;$('#chk-sz-wrap').style.display=mode==='len'?'':'none';
     let parts=[];if(mode==='len'){for(let i=0;i<DOC.length;i+=sz)parts.push(DOC.slice(i,i+sz));}else{parts=DOC.match(/[^。]+。/g);}
     const out=$('#chk-out');out.innerHTML='';let cut=0;
-    parts.forEach((p,i)=>{const d=el('div','chunk');const broken=mode==='len'&&!/。$/.test(p)&&i<parts.length-1;if(broken)cut++;d.innerHTML=`<span class="sc">#${i+1}${broken?' ✂️':''}</span>`+esc(p);out.append(d);});
+    parts.forEach((p,i)=>{const d=el('div','chunk');const broken=mode==='len'&&!/。$/.test(p)&&i<parts.length-1;if(broken)cut++;d.innerHTML=`<span class="sc">#${i+1}${broken?' 断句':''}</span>`+esc(p);out.append(d);});
     $('#chk-n').textContent=`共 ${parts.length} 块`;
-    $('#chk-cap').textContent=mode==='sent'?'按句子切，每块都是完整的话。但「它在考试周非常紧张」单独看，不知道「它」是自习室，这就是给块补上下文说明的原因。':sz<=40?`块很小：有 ${cut} 处句子被拦腰切断（✂️），单独检索到一块时往往看不懂。`:sz>=150?'块很大：几乎整篇一块。检索到它时，会把很多无关内容一起塞进提示词。':`有 ${cut} 处句子被切断（✂️）。块大小需要在「完整」和「精准」之间取舍。`;}
+    $('#chk-cap').textContent=mode==='sent'?'按句子切，每块都是完整的话。但「它在考试周非常紧张」单独看，不知道「它」是自习室，这就是给块补上下文说明的原因。':sz<=40?`块很小：有 ${cut} 处句子被拦腰切断（标作「断句」），单独检索到一块时往往看不懂。`:sz>=150?'块很大：几乎整篇一块。检索到它时，会把很多无关内容一起塞进提示词。':`有 ${cut} 处句子被切断（标作「断句」）。块大小需要在「完整」和「精准」之间取舍。`;}
   sl.addEventListener('input',render);render();
 })();
 

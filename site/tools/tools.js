@@ -3,17 +3,19 @@
 const {$,el,reduce,bars,onVisible}=window.AI;
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 
+const roles=['你','程序','模型','工具'];
+
 /* ① 流程动画：四个角色 */
 (function(){
   const svg=$('#flow');
-  const X=[45,135,225,315],L=['🙋 你','🖥️ 程序','🤖 模型','🌤️ 工具'];
+  const X=[45,135,225,315];
   const M=[ // from,to,y,label
    [0,1,98,'首尔现在多少度？'],[1,2,140,'问题 + 工具说明书'],[2,1,182,'申请：get_weather(首尔)'],
    [1,3,224,'调用天气服务'],[3,1,252,'12°C，多云'],[1,2,286,'工具结果'],[2,1,314,'写好的回答'],[1,0,342,'首尔现在 12°C…']];
   const STEP=[[0],[1],[2],[3,4],[5,6],[7]];
   const CAP=['① 你提问。问题先到程序（聊天 App 的后台），不是直接到模型。','② 程序把问题，连同「有哪些工具、怎么用」的说明书，一起放进上下文交给模型。','③ 模型判断：这个问题要查实时数据。它不直接回答，而是输出一张格式固定的「申请单」：要用 get_weather，参数 city=首尔。','④ 程序看懂申请单，替模型去调用真正的天气服务，拿到结果。模型自己从不执行任何东西。','⑤ 程序把结果贴回上下文，再叫模型一次。这回模型看到了真实数据，写出回答。','⑥ 程序把回答显示给你。你只看到最后一句话，中间的来回都在后台。'];
   let h=`<defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>`;
-  X.forEach((x,i)=>{h+=`<rect x="${x-42}" y="14" width="84" height="40" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="1.5" id="fa${i}"/><text x="${x}" y="39" text-anchor="middle" font-size="14" fill="var(--ink)">${L[i]}</text><line x1="${x}" y1="56" x2="${x}" y2="352" stroke="var(--line)" stroke-dasharray="3 4"/>`;});
+  X.forEach((x,i)=>{h+=`<rect x="${x-42}" y="14" width="84" height="40" rx="4" fill="var(--card)" stroke="var(--line)" stroke-width="1.5" id="fa${i}"/><text x="${x}" y="39" text-anchor="middle" font-size="14" fill="var(--ink)">${roles[i]}</text><line x1="${x}" y1="56" x2="${x}" y2="352" stroke="var(--line)" stroke-dasharray="3 4"/>`;});
   M.forEach((m,i)=>{const a=X[m[0]],b=X[m[1]],d=b>a?1:-1;
     h+=`<g id="fm${i}" style="transition:opacity .4s"><line x1="${a+d*4}" y1="${m[2]}" x2="${b-d*6}" y2="${m[2]}" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#fa)"/><text x="${(a+b)/2}" y="${m[2]-6}" text-anchor="middle" font-size="11.5" fill="var(--ink)">${esc(m[3])}</text></g>`;});
   svg.innerHTML=h;
@@ -24,8 +26,8 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
     const who=new Set();STEP[k].forEach(i=>{who.add(M[i][0]);who.add(M[i][1]);});
     X.forEach((_,i)=>{const r=$('#fa'+i);r.setAttribute('stroke',who.has(i)?'var(--accent)':'var(--line)');r.setAttribute('fill',who.has(i)?'var(--soft)':'var(--card)');});
     dots.forEach((d,i)=>d.classList.toggle('on',i===k));$('#flow-cap').textContent=CAP[k];}
-  function stop(){if(timer){clearInterval(timer);timer=null;}$('#flow-play').textContent='▶ 播放';}
-  $('#flow-play').onclick=()=>{if(timer){stop();return;}if(s>=CAP.length-1)show(0);$('#flow-play').textContent='❚❚ 暂停';timer=setInterval(()=>{if(s>=CAP.length-1){stop();return;}show(s+1);},2600);};
+  function stop(){if(timer){clearInterval(timer);timer=null;}$('#flow-play').textContent='播放';}
+  $('#flow-play').onclick=()=>{if(timer){stop();return;}if(s>=CAP.length-1)show(0);$('#flow-play').textContent='暂停';timer=setInterval(()=>{if(s>=CAP.length-1){stop();return;}show(s+1);},2600);};
   $('#flow-next').onclick=()=>{stop();show((s+1)%CAP.length);};
   svg.onclick=()=>{stop();show((s+1)%CAP.length);};
   show(0);
@@ -34,8 +36,7 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 
 /* ② 模拟器 */
 (function(){
-  const LN=['🙋 你','🖥️ 程序','🤖 模型','🧰 工具'];
-  const lanes=LN.map(t=>{const d=el('div','lane');d.innerHTML='<b>'+t.split(' ')[0]+'</b>'+t.split(' ')[1];$('#sim-lanes').append(d);return d;});
+  const lanes=roles.map(t=>{const d=el('div','lane',t);$('#sim-lanes').append(d);return d;});
   const J=o=>JSON.stringify(o,null,1).replace(/\n\s*/g,' ');
   const TOOLS='工具说明书（3 个）：get_weather 查天气 · calculator 计算器 · search_docs 查图书馆资料库';
   const expr='37*48*1.08',val=37*48*1.08;const valS=String(Math.round(val*100)/100);
@@ -75,7 +76,7 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
   function build(){const o=Q[qi];const body=(err&&o.err)||o.ok;
     seq=[['ask',0,'你 → 程序：提问',o.q],['ctx',1,'程序 → 模型：把问题和工具说明书一起送进去',TOOLS]].concat(body);}
   function lane(k){lanes.forEach((d,i)=>d.classList.toggle('on',i===k));}
-  function card(c){const d=el('div','sc '+c[0]);d.innerHTML='<small>'+esc(c[2])+'</small>'+(['call','res','err'].includes(c[0])?'<pre>'+esc(c[3])+'</pre>':esc(c[3]))+(c[4]?'<span class="why">💭 '+esc(c[4])+'</span>':'');$('#sim-log').append(d);return d;}
+  function card(c){const d=el('div','sc '+c[0]);d.innerHTML='<small>'+esc(c[2])+'</small>'+(['call','res','err'].includes(c[0])?'<pre>'+esc(c[3])+'</pre>':esc(c[3]))+(c[4]?'<span class="why">'+esc(c[4])+'</span>':'');$('#sim-log').append(d);return d;}
   function next(scroll){if(step>=seq.length)return;const c=seq[step++];const d=card(c);lane(c[0]==='ans'&&step===seq.length?0:c[1]);
     if(scroll&&d.getBoundingClientRect().bottom>innerHeight-20)d.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});upd();}
   function upd(){const done=step>=seq.length;$('#sim-next').textContent=done?'完成 ✓':'下一步（'+step+'/'+seq.length+'）';$('#sim-next').disabled=done;$('#sim-all').disabled=done;}
@@ -112,7 +113,7 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
     all.forEach((a,i)=>a.p=ex[i]/Z);const best=all.reduce((a,b)=>b.p>a.p?b:a);best.hi=1;
     bars($('#sch-bars'),all.map(a=>({w:a.w,p:a.p,hi:a.hi})));
     const right=ANS[q];const ok=best.w===right;
-    $('#sch-cap').innerHTML=(ok?'✅ 选对了：':'❌ 选错了：')+'它选了 <b>'+esc(best.w)+'</b>'+(ok?'。':'，应该是 <b>'+esc(right)+'</b>。')+(ok?'':(pre==='含糊'?'说明太含糊，它分不清哪个工具管什么。':'它只能看到说明，说明写成什么，它就照着信。'));}
+    $('#sch-cap').innerHTML=(ok?'选对了：':'选错了：')+'它选了 <b>'+esc(best.w)+'</b>'+(ok?'。':'，应该是 <b>'+esc(right)+'</b>。')+(ok?'':(pre==='含糊'?'说明太含糊，它分不清哪个工具管什么。':'它只能看到说明，说明写成什么，它就照着信。'));}
   fill();
 })();
 

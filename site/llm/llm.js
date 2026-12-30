@@ -1,78 +1,6 @@
 (function(){
 "use strict";
-const $=s=>document.querySelector(s);
-const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;};
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-$('#y').textContent=new Date().getFullYear();
-
-/* ---------- 阅读进度 & 字号 ---------- */
-const prog=$('#progress');
-let pt=false;addEventListener('scroll',()=>{if(pt)return;pt=true;requestAnimationFrame(()=>{pt=false;const h=document.documentElement;prog.style.transform='scaleX('+(h.scrollTop/(h.scrollHeight-h.clientHeight))+')';});},{passive:true});
-// Storage is optional (private browsing / disabled storage must not break the page).
-const art=$('#art');let storedFs=null;
-try{storedFs=localStorage.getItem('ai-fs');}catch(e){}
-let fs=Number(storedFs);if(!storedFs||!Number.isFinite(fs))fs=17;
-fs=Math.max(14,Math.min(22,fs));
-const setFs=v=>{fs=Math.max(14,Math.min(22,v));if(art)art.style.fontSize=fs+'px';try{localStorage.setItem('ai-fs',String(fs));}catch(e){}};
-if(art&&storedFs!==null)art.style.fontSize=fs+'px';
-if($('#fs-m'))$('#fs-m').onclick=()=>setFs(fs-1);
-if($('#fs-p'))$('#fs-p').onclick=()=>setFs(fs+1);
-
-/* ---------- 吸顶小栏 & 目录 ---------- */
-(function(){
-  const toc=$('#toc'),bar=$('#sbar'),cur=$('#sb-cur'),sheet=$('#sheet'),list=$('#sheet-list');
-  toc.querySelectorAll('a').forEach(a=>{const li=el('li');const b=a.cloneNode(true);b.onclick=()=>close();li.append(b);list.append(li);});
-  let hideTimer=null,showFrame=null,isOpen=false,previousOverflow='',previousFocus=null;
-  const wrap=$('.wrap'),first=$('#sheet-x'),last=list.querySelector('li:last-child a')||first;
-  function syncFocus(){
-    bar.toggleAttribute('inert',isOpen||!bar.classList.contains('show'));
-    wrap.toggleAttribute('inert',isOpen);
-    sheet.toggleAttribute('inert',!isOpen);
-  }
-  const open=()=>{
-    clearTimeout(hideTimer);cancelAnimationFrame(showFrame);
-    if(!isOpen){previousOverflow=document.body.style.overflow;previousFocus=document.activeElement;}
-    isOpen=true;sheet.hidden=false;document.body.style.overflow='hidden';syncFocus();
-    showFrame=requestAnimationFrame(()=>{if(isOpen){sheet.classList.add('show');first.focus();}});
-  };
-  const close=()=>{
-    if(!isOpen)return;
-    isOpen=false;cancelAnimationFrame(showFrame);sheet.classList.remove('show');
-    document.body.style.overflow=previousOverflow;syncFocus();
-    if(previousFocus&&previousFocus.isConnected)previousFocus.focus({preventScroll:true});
-    hideTimer=setTimeout(()=>{if(!isOpen)sheet.hidden=true;},reduce?0:220);
-  };
-  $('#sb-toc').onclick=open;$('#sheet-x').onclick=close;$('#sheet-bg').onclick=close;
-  addEventListener('keydown',e=>{
-    if(!isOpen)return;
-    if(e.key==='Escape')close();
-    if(e.key==='Tab'&&(!sheet.contains(document.activeElement)||document.activeElement===(e.shiftKey?first:last))){
-      e.preventDefault();(e.shiftKey?last:first).focus();
-    }
-  });
-  const heads=[...document.querySelectorAll('article h2[id]')];
-  let ticking=false;
-  function upd(){ticking=false;
-    const show=toc.getBoundingClientRect().bottom<0;
-    bar.classList.toggle('show',show);bar.setAttribute('aria-hidden',!show);syncFocus();
-    let c=null;for(const h of heads){if(h.getBoundingClientRect().top<90)c=h;else break;}
-    cur.textContent=c?c.textContent.replace(/^\d+|^参考/,'').trim():'';
-    list.querySelectorAll('a').forEach(a=>a.classList.toggle('cur',c&&a.getAttribute('href')==='#'+c.id));
-  }
-  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(upd);}},{passive:true});upd();
-})();
-
-/* ---------- 时间线渐显 ---------- */
-const evs=document.querySelectorAll('.ev');
-if(evs.length&&!reduce&&typeof IntersectionObserver==='function'){
-  // 脚本晚到时，已在视口内的正文保持可见，只给下方条目做一次入场动画。
-  const io=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
-    if(!isIntersecting)return;
-    io.unobserve(target);
-    target.classList.add('in');
-  }));
-  evs.forEach(e=>{if(e.getBoundingClientRect().top>=innerHeight)io.observe(e);});
-}
+const {$,el,reduce}=window.AI;
 
 /* ---------- 玩具语料（已分好词，空格分隔） ---------- */
 const CORPUS=`今天 天气 很 好 ， 我们 去 公园 散步 吧 。
@@ -192,7 +120,7 @@ function tokenize(text){
 const tokIn=$('#tok-in'),tokOut=$('#tok-out'),tokStat=$('#tok-stat');
 function renderTok(){
   const toks=tokenize(tokIn.value);tokOut.innerHTML='';
-  toks.forEach((t,k)=>{const c=el('span','chip c'+(k%5));c.style.animationDelay=Math.min(k*30,600)+'ms';c.append(t.show);const i=el('i',null,t.id===null?'单字':t.id==='数'?'数字':'#'+t.id);c.append(i);tokOut.append(c);});
+  toks.forEach((t,k)=>{const c=el('span','chip c'+(k%5));c.append(t.show);const i=el('i',null,t.id===null?'单字':t.id==='数'?'数字':'#'+t.id);c.append(i);tokOut.append(c);});
   const chars=[...tokIn.value.replace(/\s/g,'')].length;
   tokStat.innerHTML=`<span><b>${chars}</b>个字符</span><span><b>${toks.length}</b>个 token</span><span>平均每个 token <b>${toks.length?(chars/toks.length).toFixed(1):0}</b>个字符</span>`;
 }
@@ -209,40 +137,44 @@ renderTok();
   const op=v=>(.25+v*.75).toFixed(2);
   const cands=[['好',.48],['不错',.22],['冷',.13],['晴朗',.09],['……',.08]];
   const defs=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker>
-  <style>#pipe .st{opacity:0;transition:opacity .5s}#pipe .lab{font-size:13px;fill:var(--sub)}#pipe .bx{fill:var(--card);stroke:var(--line)}#pipe .tx{font-size:17px;fill:var(--ink)}#pipe .pbar{transform-box:fill-box;transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}#pipe.s4on .pbar{transform:scaleX(1)}#pipe .flow{stroke-dasharray:5 5;animation:dash 1s linear infinite}#pipe.paused .flow{animation-play-state:paused}@keyframes dash{to{stroke-dashoffset:-20}}</style></defs>`;
+  <style>#pipe .st{opacity:0;transition:opacity .5s}#pipe .lab{font-size:13px;fill:var(--sub)}#pipe .bx{fill:var(--card);stroke:var(--line)}#pipe .tx{font-size:17px;fill:var(--ink)}#pipe .pbar{transform-box:fill-box;transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}#pipe.s4on .pbar{transform:scaleX(1)}
+  #pipe .flow{stroke-dasharray:5 5}
+  #pipe .current .flow{animation:dash 1s linear 2}
+  #pipe.paused .flow{animation-play-state:paused}
+  @keyframes dash{to{stroke-dashoffset:-20}}</style></defs>`;
   function wide(){
     let h=defs;
     [['① 切 token',50],['② 变向量',160],['③ 注意力 × 很多层',315],['④ 概率',490],['⑤ 抽一个',600]].forEach(([t,x],i)=>h+=`<text class="lab st g${i+1}" x="${x}" y="22" text-anchor="middle">${t}</text>`);
     h+=`<g class="g0 raw"><text class="tx" x="20" y="300">「今天天气很 ___」</text></g>`;
     const Y=[70,130,190];
-    toks.forEach((t,i)=>{h+=`<g class="st g1"><rect class="bx" x="16" y="${Y[i]-18}" width="68" height="34" rx="8"/><text class="tx" x="50" y="${Y[i]+6}" text-anchor="middle">${t}</text></g>`;});
+    toks.forEach((t,i)=>{h+=`<g class="st g1"><rect class="bx" x="16" y="${Y[i]-18}" width="68" height="34" rx="4"/><text class="tx" x="50" y="${Y[i]+6}" text-anchor="middle">${t}</text></g>`;});
     toks.forEach((t,i)=>{h+=`<g class="st g2">`;vec(i+1).forEach((v,j)=>h+=`<rect x="${112+j*16}" y="${Y[i]-10}" width="14" height="20" rx="3" fill="${pal[(i+j)%6]}" opacity="${op(v)}"/>`);h+=`<path d="M86 ${Y[i]}H108" stroke="var(--line)" stroke-width="2"/></g>`;});
-    h+=`<g class="st g3"><rect x="222" y="40" width="190" height="186" rx="16" fill="var(--blue-soft)" stroke="var(--blue)" stroke-opacity=".4"/><text class="lab" x="317" y="246" text-anchor="middle">× 几十到上百层</text>`;
+    h+=`<g class="st g3"><rect x="222" y="40" width="190" height="186" rx="4" fill="var(--blue-soft)" stroke="var(--blue)" stroke-opacity=".4"/><text class="lab" x="317" y="246" text-anchor="middle">× 几十到上百层</text>`;
     [[0,1],[0,2],[1,2]].forEach(([a,b])=>h+=`<path class="flow" d="M264 ${Y[a]} C ${b-a>1?232:244} ${Y[a]}, ${b-a>1?232:244} ${Y[b]}, 264 ${Y[b]}" fill="none" stroke="var(--blue)" stroke-width="${b-a>1?1.2:2.4}"/>`);
     toks.forEach((t,i)=>vec(i+1,i*1.7+2).forEach((v,j)=>h+=`<rect x="${270+j*20}" y="${Y[i]-10}" width="17" height="20" rx="3" fill="${pal[(j+2*i+1)%6]}" opacity="${op(v)}"/>`));
     h+=`</g><g class="st g4"><path d="M412 ${Y[2]}H436" stroke="var(--accent)" stroke-width="2" marker-end="url(#ar)"/>`;
     cands.forEach(([w,p],i)=>{const y=66+i*36;h+=`<text class="tx" x="452" y="${y+6}" font-size="16">${w}</text><rect x="490" y="${y-8}" width="${p*120}" height="16" rx="4" fill="var(--accent)" opacity="${i?0.45:0.95}" class="pbar"/><text class="lab" x="${494+p*120}" y="${y+5}">${Math.round(p*100)}%</text>`;});
-    h+=`</g><g class="st g5"><rect x="580" y="52" width="52" height="30" rx="8" fill="var(--accent)"/><text x="606" y="73" text-anchor="middle" fill="var(--on-fill)" font-size="16">好</text>
+    h+=`</g><g class="st g5"><rect x="580" y="52" width="52" height="30" rx="4" fill="var(--accent)"/><text x="606" y="73" text-anchor="middle" fill="var(--on-fill)" font-size="16">好</text>
     <path class="flow" d="M606 86 C 606 300, 120 300, 70 ${Y[2]+40}" fill="none" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#ar)"/>
-    <rect x="16" y="${Y[2]+42}" width="68" height="30" rx="8" fill="var(--soft)" stroke="var(--accent)"/><text class="tx" x="50" y="${Y[2]+63}" text-anchor="middle">好</text></g>`;
+    <rect x="16" y="${Y[2]+42}" width="68" height="30" rx="4" fill="var(--soft)" stroke="var(--accent)"/><text class="tx" x="50" y="${Y[2]+63}" text-anchor="middle">好</text></g>`;
     return ['0 0 640 330',h];
   }
   function tall(){
     let h=defs;const X=[52,138,224],NX=314;
     h+=`<g class="g0 raw"><text class="tx" x="180" y="26" text-anchor="middle" font-size="18">「今天天气很 ___」</text></g>`;
     h+=`<text class="lab st g1" x="10" y="56">① 切成 token</text>`;
-    toks.forEach((t,i)=>{h+=`<g class="st g1"><rect class="bx" x="${X[i]-38}" y="64" width="76" height="38" rx="9"/><text class="tx" x="${X[i]}" y="89" text-anchor="middle">${t}</text></g>`;});
+    toks.forEach((t,i)=>{h+=`<g class="st g1"><rect class="bx" x="${X[i]-38}" y="64" width="76" height="38" rx="4"/><text class="tx" x="${X[i]}" y="89" text-anchor="middle">${t}</text></g>`;});
     h+=`<text class="lab st g2" x="10" y="128">② 每块变成一串数字（向量）</text>`;
     toks.forEach((t,i)=>{h+=`<g class="st g2"><path d="M${X[i]} 103V134" stroke="var(--line)" stroke-width="2"/>`;vec(i+1).forEach((v,j)=>h+=`<rect x="${X[i]-37+j*12.6}" y="136" width="11" height="22" rx="2.5" fill="${pal[(i+j)%6]}" opacity="${op(v)}"/>`);h+=`</g>`;});
-    h+=`<g class="st g3"><rect x="8" y="174" width="344" height="134" rx="16" fill="var(--blue-soft)" stroke="var(--blue)" stroke-opacity=".4"/><text class="lab" x="20" y="196" style="fill:var(--blue)">③ 注意力：互相看一眼，交换信息</text>`;
+    h+=`<g class="st g3"><rect x="8" y="174" width="344" height="134" rx="4" fill="var(--blue-soft)" stroke="var(--blue)" stroke-opacity=".4"/><text class="lab" x="20" y="196" style="fill:var(--blue)">③ 注意力：互相看一眼，交换信息</text>`;
     [[0,1],[1,2],[0,2]].forEach(([a,b])=>{const hgt=b-a>1?52:30;h+=`<path class="flow" d="M${X[a]} 252 C ${X[a]} ${252-hgt}, ${X[b]} ${252-hgt}, ${X[b]} 252" fill="none" stroke="var(--blue)" stroke-width="${b-a>1?1.4:2.4}"/>`;});
     toks.forEach((t,i)=>vec(i+1,i*1.7+2).forEach((v,j)=>h+=`<rect x="${X[i]-37+j*12.6}" y="254" width="11" height="22" rx="2.5" fill="${pal[(j+2*i+1)%6]}" opacity="${op(v)}"/>`));
     h+=`<text class="lab" x="340" y="298" text-anchor="end">× 几十到上百层</text></g>`;
     h+=`<g class="st g4"><path d="M${X[2]} 309V330" stroke="var(--accent)" stroke-width="2" marker-end="url(#ar)"/><text class="lab" x="10" y="334">④ 每个候选的概率</text>`;
     cands.forEach(([w,p],i)=>{const y=358+i*32;h+=`<text class="tx" x="14" y="${y+6}" font-size="16">${w}</text><rect x="62" y="${y-8}" width="${p*300}" height="16" rx="4" fill="var(--accent)" opacity="${i?0.45:0.95}" class="pbar"/><text class="lab" x="${67+p*300}" y="${y+5}">${Math.round(p*100)}%</text>`;});
-    h+=`</g><g class="st g5"><text class="lab" x="300" y="334" text-anchor="middle">⑤ 抽一个</text><rect x="288" y="344" width="56" height="30" rx="8" fill="var(--accent)"/><text x="316" y="365" text-anchor="middle" fill="var(--on-fill)" font-size="16">好</text>
+    h+=`</g><g class="st g5"><text class="lab" x="300" y="334" text-anchor="middle">⑤ 抽一个</text><rect x="288" y="344" width="56" height="30" rx="4" fill="var(--accent)"/><text x="316" y="365" text-anchor="middle" fill="var(--on-fill)" font-size="16">好</text>
     <path class="flow" d="M346 352 C 372 280, 372 140, ${NX+24} 104" fill="none" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#ar)"/>
-    <rect x="${NX-22}" y="64" width="44" height="38" rx="9" fill="var(--soft)" stroke="var(--accent)"/><text class="tx" x="${NX}" y="89" text-anchor="middle">好</text></g>`;
+    <rect x="${NX-22}" y="64" width="44" height="38" rx="4" fill="var(--soft)" stroke="var(--accent)"/><text class="tx" x="${NX}" y="89" text-anchor="middle">好</text></g>`;
     return ['0 0 360 516',h];
   }
   const caps=['一句没写完的话：「今天天气很」。模型要猜下一个字。',
@@ -253,10 +185,19 @@ renderTok();
    '⑤ 按概率抽中「好」，接到句尾。整句再送回模型，继续猜下一个。'];
   const cap=$('#pipe-cap'),play=$('#pipe-play'),dotsBox=$('#pipe-dots');let step=0,timer=null,mode='';
   const dots=caps.map((c,i)=>{const b=el('button','dot');b.setAttribute('aria-label','第 '+i+' 步');b.textContent=i?i:'始';b.onclick=()=>{stop();show(i);};dotsBox.append(b);return b;});
-  function build(){const m=svg.parentElement.clientWidth<560?'tall':'wide';if(m===mode)return;mode=m;const [vb,h]=m==='tall'?tall():wide();svg.setAttribute('viewBox',vb);svg.innerHTML=h;show(step,true);}
-  function show(s,instant){step=s;for(let i=1;i<=5;i++)svg.querySelectorAll('.g'+i).forEach(g=>g.style.opacity=i<=s?1:0);svg.classList.toggle('s4on',s>=4);cap.textContent=caps[s];dots.forEach((d,i)=>d.classList.toggle('on',i===s));}
-  function stop(){clearInterval(timer);timer=null;play.textContent='▶ 播放';}
-  function start(){if(step>=5)show(0);timer=setInterval(()=>{if(step>=5){stop();return;}show(step+1);},2600);play.textContent='❚❚ 暂停';}
+  function build(){const m=svg.parentElement.clientWidth<560?'tall':'wide';if(m===mode)return;mode=m;const [vb,h]=m==='tall'?tall():wide();svg.setAttribute('viewBox',vb);svg.innerHTML=h;show(step);}
+  function show(s){
+    step=s;
+    for(let i=1;i<=5;i++)svg.querySelectorAll('.g'+i).forEach(g=>{
+      g.style.opacity=i<=s?1:0;
+      g.classList.toggle('current',i===s);
+    });
+    svg.classList.toggle('s4on',s>=4);
+    cap.textContent=caps[s];
+    dots.forEach((d,i)=>d.classList.toggle('on',i===s));
+  }
+  function stop(){clearInterval(timer);timer=null;play.textContent='播放';}
+  function start(){if(step>=5)show(0);timer=setInterval(()=>{if(step>=5){stop();return;}show(step+1);},2600);play.textContent='暂停';}
   play.onclick=()=>timer?stop():start();
   $('#pipe-step').onclick=()=>{stop();show(step>=5?0:step+1);};
   // 左右滑动切换步骤
@@ -284,11 +225,10 @@ renderTok();
    ['汽车',18,70,'交通'],['火车',29,78,'交通'],['飞机',12,84,'交通'],['自行车',31,66,'交通'],
    ['国王',58,57,'人物'],['女王',59,80,'人物'],['男人',80,58,'人物'],['女人',80,80,'人物'],['王子',45,47,'人物'],['公主',50,86,'人物'],
    ['开心',40,30,'心情'],['高兴',50,32,'心情'],['难过',36,40,'心情']];
-  const X=x=>x*3.6+20,Y=y=>y*2.6+26;
-  const NS='http://www.w3.org/2000/svg';
+  const X=x=>x*3.6+20,Y=y=>y*2.8+14;
   let h=`<defs><marker id="ea" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker><marker id="eb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--gold)"/></marker></defs>`;
-  h+=`<rect x="1" y="1" width="398" height="298" rx="12" fill="none" stroke="var(--line)"/>`;
-  [['动物',12,6],['水果',74,6],['交通',20,95],['人物',70,96],['心情',43,22]].forEach(([g,x,y])=>h+=`<text class="grp" x="${X(x)}" y="${Y(y)}" text-anchor="middle">${g}</text>`);
+  h+=`<rect x="1" y="1" width="398" height="298" rx="4" fill="none" stroke="var(--line)"/>`;
+  [['动物',12,6],['水果',74,2],['交通',20,95],['人物',70,96],['心情',43,22]].forEach(([g,x,y])=>h+=`<text class="grp" x="${X(x)}" y="${Y(y)}" text-anchor="middle">${g}</text>`);
   h+=`<g id="emb-lines"></g>`;
   P.forEach(([w,x,y],i)=>h+=`<g class="pt" data-i="${i}" tabindex="0" role="button" aria-label="${w}"><circle cx="${X(x)}" cy="${Y(y)}" r="5" fill="var(--blue)"/><circle cx="${X(x)}" cy="${Y(y)}" r="20" fill="transparent"/><rect x="${X(x)+4}" y="${Y(y)-14}" width="${w.length*14+10}" height="28" fill="transparent"/><text x="${X(x)+8}" y="${Y(y)+5}">${w}</text></g>`);
   svg.innerHTML=h;
@@ -349,10 +289,12 @@ renderTok();
       const b=el('span','att-tok',t);b.tabIndex=0;b.setAttribute('role','button');
       if(w){
         if(i>q)b.classList.add('fut');
-        else{const a=w[i];b.style.background=`color-mix(in srgb, var(--accent) ${Math.round(a*60)}%, var(--bg))`;if(a>=.05){const p=el('span','pct',Math.round(a*100)+'%');b.append(p);}}
+        else{const a=w[i];b.style.background=`color-mix(in srgb, var(--accent) ${Math.round(a*40)}%, var(--bg))`;if(a>=.05){const p=el('span','pct',Math.round(a*100)+'%');b.append(p);}}
         if(i===q)b.classList.add('q');
       }
-      b.onclick=()=>{q=i;render();};b.onkeydown=e=>{if(e.key==='Enter'){q=i;render();}};
+      b.onclick=()=>{q=i;render();};b.onkeydown=e=>{
+        if(e.key==='Enter'||e.key===' '){e.preventDefault();q=i;render();sent.children[i].focus({preventScroll:true});}
+      };
       sent.append(b);
     });
     if(q==null)cap.textContent='点句子里的任意一个词（试试「它」和倒数第二个字），看它在关注前面的哪些词。';
@@ -402,9 +344,9 @@ renderTok();
     if(d.length>8)cands.append(el('div','lbl',`……还有 ${d.length-8} 个概率更小的候选没列出来。`));
     // softmax 表
     const top=d.slice(0,4);
-    let h=`<table style="width:100%;border-collapse:collapse;font-size:13px;min-width:420px"><thead><tr style="color:var(--sub);text-align:right"><th style="text-align:left;padding:4px">候选</th><th>出现次数</th><th>分数 = ln(次数)</th><th>÷ 温度 ${T.toFixed(1)}</th><th>e 的次方</th><th>概率</th></tr></thead><tbody>`;
+    let h=`<table style="width:100%;border-collapse:collapse;font-size:.875rem;min-width:26.25rem"><thead><tr style="color:var(--sub);text-align:right"><th style="text-align:left;padding:4px">候选</th><th>出现次数</th><th>分数 = ln(次数)</th><th>÷ 温度 ${T.toFixed(1)}</th><th>e 的次方</th><th>概率</th></tr></thead><tbody>`;
     const Zall=d.reduce((s,a)=>s+Math.exp(a.s/T),0);
-    top.forEach(a=>{const e=Math.exp(a.s/T);h+=`<tr style="text-align:right;border-top:1px solid var(--line)"><td style="text-align:left;padding:5px 4px;font-size:15px">${a.w.replace(/</g,'&lt;')}</td><td>${a.c}</td><td>${a.s.toFixed(2)}</td><td>${(a.s/T).toFixed(2)}</td><td>${e<1000?e.toFixed(2):e.toExponential(1)}</td><td style="color:var(--accent);font-weight:600">${(e/Zall*100).toFixed(1)}%</td></tr>`;});
+    top.forEach(a=>{const e=Math.exp(a.s/T);h+=`<tr style="text-align:right;border-top:1px solid var(--line)"><td style="text-align:left;padding:5px 4px;font-size:.9375rem">${a.w.replace(/</g,'&lt;')}</td><td>${a.c}</td><td>${a.s.toFixed(2)}</td><td>${(a.s/T).toFixed(2)}</td><td>${e<1000?e.toFixed(2):e.toExponential(1)}</td><td style="color:var(--accent);font-weight:600">${(e/Zall*100).toFixed(1)}%</td></tr>`;});
     h+=`</tbody></table><div class="lbl" style="margin-top:6px">概率 = 这一行的「e 的次方」÷ 所有 ${d.length} 个候选的「e 的次方」之和。${d.length>4?'表里只列了前 4 个。':''}</div>`;
     sm.innerHTML=h;
     return d;
@@ -438,7 +380,9 @@ renderTok();
   const tr=$('#nt-t'),tv=$('#nt-tv'),td=$('#nt-tdesc');
   const setT=()=>{stopAuto();T=+tr.value;tv.textContent=T.toFixed(1);td.textContent=T<.5?'保守：几乎总选第一名':T<=1.2?'正常':'大胆：冷门词机会变大';document.querySelectorAll('#nt-tq button').forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.t-T)<.01));render();};
   tr.addEventListener('input',setT);document.querySelectorAll('#nt-tq button').forEach(b=>b.onclick=()=>{tr.value=b.dataset.t;setT();});
-  toks=tokenize('今天天气').map(t=>t.t);inp.value='今天天气';render();
+  // 从首页图示进入时，沿用图中的开头、温度和候选词。
+  inp.value=location.hash==='#nt-demo'?'我想吃':'今天天气';
+  toks=tokenize(inp.value).map(t=>t.t);render();
 })();
 
 /* ---------- 模型文件大小 ---------- */

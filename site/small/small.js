@@ -68,10 +68,10 @@ function segs(box,items,cur,cb){items.forEach(([k,n])=>{const b=el('button',k===
     $('#mem-cap').textContent=`${p}B 个参数 × ${b/8} 字节 = ${gb(m)}。`+(fit?`${d} GB 的设备装得下，还剩约 ${gb(d-need)}。`:`${d} GB 不够。`)+`按 ${b} 位算，这台设备大约能装下 ${maxP>=10?Math.round(maxP):maxP.toFixed(1)}B 以内的模型。`+(b===16&&!fit?'试试把精度降到 4 位。':'');
     svg.innerHTML='';const full=Math.max(d,need)*1.05,X=v=>10+v/full*340;
     svg.append(sv('text',{x:10,y:14,'font-size':11,fill:css('--sub')},'设备内存'));
-    svg.append(sv('rect',{x:10,y:20,width:X(d)-10,height:18,rx:5,fill:css('--blue'),opacity:.3}));
+    svg.append(sv('rect',{x:10,y:20,width:X(d)-10,height:18,rx:4,fill:css('--blue'),opacity:.3}));
     svg.append(sv('text',{x:10,y:58,'font-size':11,fill:css('--sub')},'模型 + 余量'));
-    svg.append(sv('rect',{x:10,y:64,width:Math.max(2,X(m)-10),height:18,rx:5,fill:fit?css('--green'):css('--accent')}));
-    svg.append(sv('rect',{x:X(m),y:64,width:Math.max(1,X(need)-X(m)),height:18,rx:5,fill:fit?css('--green'):css('--accent'),opacity:.4}));
+    svg.append(sv('rect',{x:10,y:64,width:Math.max(2,X(m)-10),height:18,rx:4,fill:fit?css('--green'):css('--accent')}));
+    svg.append(sv('rect',{x:X(m),y:64,width:Math.max(1,X(need)-X(m)),height:18,rx:4,fill:fit?css('--green'):css('--accent'),opacity:.4}));
     svg.append(sv('line',{x1:X(d),x2:X(d),y1:16,y2:86,stroke:css('--ink'),'stroke-dasharray':'3 3'}));}
   segs($('#mem-p'),P,p,k=>{p=k;render();});segs($('#mem-b'),Bt,b,k=>{b=k;render();});segs($('#mem-d'),D,d,k=>{d=k;render();});
   render();

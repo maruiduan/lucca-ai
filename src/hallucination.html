@@ -1,7 +1,7 @@
 <!--title: 幻觉与局限：它为什么会一本正经地胡说-->
 <!--short: 幻觉与局限-->
 <!--description: AI 幻觉是什么：大模型为什么会一本正经地胡说，它有哪些局限，又该怎样减少被它误导。-->
-<!--version: 4-->
+<!--version: 5-->
 <!--meta: <span>第一部分 · 大模型本身</span><span>第 5 篇</span><span>约 13 分钟</span><span>3 个小实验</span>-->
 <!--lead: 「幻觉」不是偶发的故障，而是模型工作方式的自然结果：它总在生成<strong>最像样</strong>的下一个 token，而像样不等于真实；训练和评测又常常<strong>奖励大胆猜、不奖励说「不知道」</strong>。知道它在哪儿容易错，才能放心地用它。-->
 
@@ -66,7 +66,7 @@
 </div>
 
 <h2 id="s6"><span class="k">06</span>怎么和它打交道</h2>
-<ol class="steps">
+<ol class="steps" role="list">
 <li><b>重要的事要核对</b>：数字、日期、人名、引用、法律和医疗信息，一律当作「待核实」。</li>
 <li><b>让它给出处</b>，并点开看；更好的办法是让它先搜索或基于你给的资料回答（下一篇的 RAG）。</li>
 <li><b>允许它说不知道</b>：在提示里写上「不确定就直说」。</li>
@@ -75,13 +75,13 @@
 </ol>
 
 <h2 id="s7"><span class="k">07</span>记住这些就够了</h2>
-<ol class="keep">
+<ol class="keep" role="list">
 <li>幻觉 = 自信地说错。根源在于模型学的是「像真话」，冷门事实证据太少，它也照样会流畅地编。</li>
 <li>只看准确率的评测会<b>奖励瞎猜</b>；让答错比不答扣得多，才能鼓励模型说「不知道」。</li>
 <li>它还有结构性短板：数字母、大数计算、知识截止、长文中间的信息。重要信息要<b>核对出处</b>，必要时让它查资料或用工具。</li>
 </ol>
 <!--PN-->
-<h2 id="refs" style="font-size:18px"><span class="k">参考</span>想看原版的话</h2>
+<h2 id="refs"><span class="k">参考</span>想看原版的话</h2>
 <ol class="refs">
 <li>OpenAI，<a href="https://openai.com/index/why-language-models-hallucinate/" rel="noopener">Why language models hallucinate</a>（2025 博客）；Kalai 等，<a href="https://arxiv.org/abs/2509.04664" rel="noopener">Why Language Models Hallucinate</a>（论文）。定义、只出现一次的事实、评测鼓励猜测、SimpleQA 数据、改评分规则。</li>
 <li>OpenAI，<a href="https://arxiv.org/abs/2303.08774" rel="noopener">GPT-4 Technical Report</a>（2023）。预训练模型校准良好、后训练后校准变差。</li>

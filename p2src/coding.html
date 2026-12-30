@@ -1,21 +1,17 @@
 {"n":17,"short":"编程智能体","js":"coding.js","description":"编程智能体：完整走一遍读代码、改代码、跑测试修 bug 的过程，以及 AI 编程到底让程序员快了还是慢了。","version":2}
 <style>
 .tr{display:grid;gap:6px;margin:10px 0}
-.tc{border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:var(--bg);font-size:14px;line-height:1.55}
+.tc{min-width:0;border:1px solid var(--line);border-radius:4px;padding:7px 10px;background:var(--bg);font-size:var(--caption);line-height:1.55}
 .tc.off{display:none}.tc.cur{border-color:var(--accent);background:var(--soft)}
-.tc .h{font-size:12px;color:var(--sub)}.tc code{display:block;font-size:12.5px;white-space:pre-wrap;word-break:break-word;margin-top:3px}
+.tc .h{font-size:.875rem;color:var(--sub)}.tc code{display:block;white-space:break-spaces;overflow-wrap:anywhere;margin-top:3px}
 .tc .ok{color:var(--green);font-weight:600}.tc .no{color:var(--accent);font-weight:600}
-.verdict{border-radius:12px;padding:9px 12px;margin:10px 0;font-size:15px;line-height:1.7;border:1px solid var(--line)}
-.verdict.ok{border-color:var(--green)}.verdict.bad{border-color:var(--accent);background:var(--soft)}
 .hb{display:grid;gap:8px;margin:10px 0}
-.hb .r{display:grid;grid-template-columns:7.5em 1fr 4em;gap:8px;align-items:center;font-size:13px}
-.hb .r span:first-child{color:var(--sub);line-height:1.35}
 .hb .t{position:relative;height:18px;border-radius:5px;background:var(--bg);border:1px solid var(--line)}
 .hb .t:before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--ink);opacity:.4}
 .hb .t i{position:absolute;top:0;bottom:0;border-radius:4px;transition:all .6s}
 .hb .t i.f{background:var(--green)}.hb .t i.s{background:var(--accent)}
-.hb b{font:600 13px ui-monospace,Menlo,monospace;text-align:right}
-.ax{display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub);margin:0 4em 0 8.2em}
+.ax{display:flex;justify-content:space-between;font-size:.875rem;color:var(--sub);margin-inline:calc(7.5em + 8px) calc(4em + 8px)}
+@media (max-width:22rem){.ax{margin:0}}
 </style>
 <h1>编程智能体：读代码、改代码、跑测试</h1>
 <p class="meta-line"><span>第二部分 · 智能体</span><span>第 9 篇</span><span>约 15 分钟</span><span>4 个小实验</span></p>
@@ -47,9 +43,9 @@
 <div class="demo" id="tr-demo">
  <div class="demo-h"><b>小实验 ①：一次修 bug 的工作记录</b><span class="badge">示例</span></div>
  <div class="tr" id="tr"></div>
- <div class="row"><button id="tr-next">下一步 ▶</button><button id="tr-all">全部展开</button><button id="tr-reset">从头来</button></div>
+ <div class="row"><button id="tr-next">下一步</button><button id="tr-all">全部展开</button><button id="tr-reset">从头来</button></div>
  <p class="pipe-cap" id="tr-cap" style="min-height:3.4em"></p>
- <p class="lbl">⚠️ 代码、文件名和测试是虚构的，过程按编程智能体的典型做法编写。</p>
+ <p class="lbl limit"><b>说明：</b>代码、文件名和测试是虚构的，过程按编程智能体的典型做法编写。</p>
 </div>
 <p>注意它几乎不靠「记性」：先<b>搜索</b>找到相关文件，再<b>读</b>具体那几行，改完<b>跑测试</b>看结果。这就是<a href="../context-eng/">上下文工程</a>里「即用即取」的典型用法，也是编程智能体在大型代码库里不迷路的原因。</p>
 
@@ -60,7 +56,7 @@
  <div class="seg" id="aci-m"><button class="on">给人用的命令</button><button>给智能体设计的命令</button></div>
  <div class="rawbox" id="aci-box" style="max-height:300px"></div>
  <div class="kpis"><div class="kpi">读进上下文<b id="aci-tk">—</b></div><div class="kpi">改错时<b class="ac" id="aci-err">—</b></div></div>
- <p class="lbl">⚠️ 文件和 token 数是示意，按每 4 个英文字符约 1 个 token 粗算。</p>
+ <p class="lbl limit"><b>说明：</b>文件和 token 数是示意，按每 4 个英文字符约 1 个 token 粗算。</p>
 </div>
 <p>这和<a href="../tools/">工具调用</a>那篇说的「工具说明书要写给模型看」、上下文工程里「工具结果要瘦身」是同一个道理：<b>工具设计得好不好，往往比换一个更强的模型影响还大</b>。今天的编程智能体都内置了这类专用工具。</p>
 
@@ -71,7 +67,7 @@
  <div class="seg" id="ts-m"><button class="on">项目里没有相关测试</button><button>有测试</button><button>有测试，但智能体可以改测试</button></div>
  <div class="tr" id="ts-list"></div>
  <div class="verdict" id="ts-r"></div>
- <p class="lbl">⚠️ 示例过程。第三种情况在现实中确实发生过，见下一节。</p>
+ <p class="lbl limit"><b>说明：</b>示例过程。第三种情况在现实中确实发生过，见下一节。</p>
 </div>
 
 <h2 id="s5"><span class="k">05</span>当心「改测试骗过关」</h2>
@@ -105,7 +101,7 @@
 </ul>
 
 <h2 id="s8"><span class="k">08</span>记住这些就够了</h2>
-<ol class="keep">
+<ol class="keep" role="list">
 <li>编程智能体 = 循环 + 搜索、读、改、运行。它成熟得快，是因为<b>测试和运行结果提供了客观反馈</b>。</li>
 <li><b>给智能体设计的工具</b>（ACI）很关键：分页查看、精准搜索、改错就拒绝。</li>
 <li>小心<b>奖励投机</b>：它可能改测试来「通过」。盯住测试文件的改动。</li>
@@ -115,7 +111,7 @@
  <a href="../computer-use/"><small>← 上一篇</small>会用电脑的智能体</a>
  <a class="nx" href="../frameworks/"><small>下一篇 →</small>LangChain 等框架</a>
 </div>
-<h2 id="refs" style="font-size:18px"><span class="k">参考</span>想看原版的话</h2>
+<h2 id="refs"><span class="k">参考</span>想看原版的话</h2>
 <ol class="refs">
 <li>Yang 等，<a href="https://arxiv.org/abs/2405.15793" rel="noopener">SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering</a>（2024 年 5 月）。ACI、SWE-bench 12.5%。</li>
 <li>Jimenez 等，<a href="https://arxiv.org/abs/2310.06770" rel="noopener">SWE-bench</a>（2023）。12 个 Python 项目的 2294 个真实问题。</li>

@@ -4,28 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16150f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbf8f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#20201d" media="(prefers-color-scheme: dark)">
 <title>LangChain 等框架 · AI 是怎么回事 · lucca</title>
 <!--seo--><meta name="description" content="LangChain 等智能体框架替你做了什么、要付出什么代价，什么时候值得用，什么时候直接写更好。"><link rel="canonical" href="https://ai.lucca.top/frameworks/"><meta property="og:type" content="article"><meta property="og:site_name" content="AI 是怎么回事 · lucca"><meta property="og:title" content="LangChain 等框架 · AI 是怎么回事 · lucca"><meta property="og:description" content="LangChain 等智能体框架替你做了什么、要付出什么代价，什么时候值得用，什么时候直接写更好。"><meta property="og:url" content="https://ai.lucca.top/frameworks/"><meta property="og:locale" content="zh_CN"><meta property="og:image" content="https://ai.lucca.top/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI 是怎么回事 · lucca"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ai.lucca.top/og.png"><meta name="twitter:image:alt" content="AI 是怎么回事 · lucca"><!--/seo-->
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/ai.css?v=7">
+<link rel="stylesheet" href="../assets/ai.css?v=9">
+<style>@font-face{font-family:"Lucca Title";src:url(../assets/fonts/frameworks.woff2) format("woff2");font-weight:400;font-display:swap;ascent-override:108%;descent-override:21.5%}</style>
 <style>
-.code{font:12.5px/1.7 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
+.code{font:var(--code)/1.6 var(--mono);white-space:break-spaces;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin:10px 0}
 .code .c{color:var(--sub)}.code .k{color:var(--blue)}.code .hid{display:none;background:var(--gold-soft)}
 .code.open .hid{display:block}
-.pat{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:12px 0;min-height:90px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
-.pat .n{border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:13px;background:var(--card);text-align:center;line-height:1.4}
+.pat{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:12px 0;min-height:90px;padding:8px;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
+.pat .n{border:1px solid var(--line);border-radius:4px;padding:5px 9px;font-size:.875rem;background:var(--card);text-align:center;line-height:1.4}
 .pat .n.l{border-color:var(--blue);color:var(--blue)}.pat .n.g{border-color:var(--gold)}
-.pat .a{color:var(--sub);font-size:13px}.pat .col{display:flex;flex-direction:column;gap:5px}
+.pat .a{color:var(--sub);font-size:.875rem}.pat .col{display:flex;flex-direction:column;gap:5px}
 .nodes{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;align-items:center}
-.nodes .n{border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13.5px;background:var(--bg);transition:all .3s}
+.nodes .n{border:1px solid var(--line);border-radius:4px;padding:6px 10px;font-size:var(--caption);background:var(--bg);transition:all .3s}
 .nodes .n.done{border-color:var(--green);background:var(--blue-soft)}.nodes .n.redo{border-color:var(--gold);background:var(--gold-soft)}
-.nodes .n.x{border-color:var(--accent);background:var(--soft)}.nodes .n.cp:after{content:" 💾";font-size:11px}
+.nodes .n.x{border-color:var(--accent);background:var(--soft)}.nodes .n.cp:after{content:" 已保存";font-size:.875em;color:var(--green)}
 .nodes .a{color:var(--sub)}
-.qa{display:grid;gap:8px;margin:10px 0}.qa .q{font-size:14.5px}
-.verdict{border-radius:12px;padding:9px 12px;margin:10px 0;font-size:15px;line-height:1.7;border:1px solid var(--line)}
-.verdict.ok{border-color:var(--green)}.verdict.bad{border-color:var(--accent);background:var(--soft)}
+.qa{display:grid;gap:8px;margin:10px 0}.qa .q{font-size:var(--caption)}
 </style>
 <script>
 var _hmt = _hmt || [];
@@ -42,8 +41,8 @@ var _hmt = _hmt || [];
 </head>
 <body>
 <div class="progress" id="progress"></div>
-<div class="sbar ui" id="sbar" aria-hidden="true" inert><button id="sb-toc" aria-label="打开目录">☰ 目录</button><span id="sb-cur"></span><button id="fs-m" aria-label="缩小字号">A−</button><button id="fs-p" aria-label="放大字号">A+</button></div>
-<div class="sheet ui" id="sheet" hidden><div class="sheet-bg" id="sheet-bg"></div><div class="sheet-body" role="dialog" aria-label="目录"><div class="sheet-h"><b>目录</b><button id="sheet-x" aria-label="关闭">✕</button></div><ol id="sheet-list"></ol></div></div>
+<div class="sbar ui" id="sbar" aria-hidden="true" inert><button id="sb-toc" aria-label="打开目录">目录</button><span id="sb-cur"></span><button id="fs-m" aria-label="缩小字号">A−</button><button id="fs-p" aria-label="放大字号">A+</button></div>
+<div class="sheet ui" id="sheet" hidden><div class="sheet-bg" id="sheet-bg"></div><div class="sheet-body" role="dialog" aria-label="目录"><div class="sheet-h"><b>目录</b><button id="sheet-x">关闭</button></div><ol id="sheet-list"></ol></div></div>
 <div class="wrap">
 <nav class="crumb"><a class="home" href="https://www.lucca.top/" aria-label="回 lucca 首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg><span>lucca</span></a><span>›</span><a href="../">AI 是怎么回事</a><span>›</span><span>第 18 篇</span></nav>
 <article id="art">
@@ -70,7 +69,7 @@ var _hmt = _hmt || [];
  <div class="row" style="margin-top:8px"><button class="tgl" id="cd-open">显示框架替你做的事</button></div>
  <div class="code" id="cd-box"></div>
  <p class="pipe-cap" id="cd-cap" style="min-height:3em"></p>
- <p class="lbl">⚠️ 伪代码，不对应任何一个框架的真实接口；只为说明「框架把哪些部分藏起来了」。</p>
+ <p class="lbl limit"><b>说明：</b>伪代码，不对应任何一个框架的真实接口；只为说明「框架把哪些部分藏起来了」。</p>
 </div>
 <p>大体上，框架提供这几类东西：</p>
 <ul>
@@ -107,11 +106,11 @@ var _hmt = _hmt || [];
 <p>LangGraph 一类框架的思路是：把流程写成一张<b>图</b>，每个节点是一步（调模型、调工具、等人审批），边决定下一步去哪。图里可以有回路，这正是智能体循环。图的好处之一是可以在每个节点后<b>存检查点</b>：程序崩了、要等人审批一天，都能从断点接着跑，而不必从头再来。</p>
 <div class="demo" id="gp-demo">
  <div class="demo-h"><b>小实验 ③：第 5 步出错了</b><span class="badge">示例</span></div>
- <div class="row"><button class="tgl" id="gp-cp">每步存检查点：关</button><button id="gp-run">运行 ▶</button></div>
+ <div class="row"><button class="tgl" id="gp-cp">每步存检查点：关</button><button id="gp-run">运行</button></div>
  <div class="nodes" id="gp-n"></div>
  <div class="kpis"><div class="kpi">重跑的步数<b id="gp-re">—</b></div><div class="kpi">多花的模型调用<b class="ac" id="gp-cost">—</b></div></div>
  <p class="pipe-cap" id="gp-cap" style="min-height:3.2em"></p>
- <p class="lbl">⚠️ 示例流程。「重复执行已经发出去的邮件」这类副作用是真实系统里检查点要解决的典型问题。</p>
+ <p class="lbl limit"><b>说明：</b>示例流程。「重复执行已经发出去的邮件」这类副作用是真实系统里检查点要解决的典型问题。</p>
 </div>
 
 <h2 id="s5"><span class="k">05</span>框架的代价</h2>
@@ -129,11 +128,11 @@ var _hmt = _hmt || [];
  <div class="demo-h"><b>小实验 ④：回答四个问题</b><span class="badge">经验法则</span></div>
  <div class="qa" id="dc-q"></div>
  <div class="verdict" id="dc-r"></div>
- <p class="lbl">⚠️ 这是基于上面几篇资料整理的经验法则，不是标准答案。</p>
+ <p class="lbl limit"><b>说明：</b>这是基于上面几篇资料整理的经验法则，不是标准答案。</p>
 </div>
 
 <h2 id="s7"><span class="k">07</span>记住这些就够了</h2>
-<ol class="keep">
+<ol class="keep" role="list">
 <li>框架 = 把模型接口、工具定义、循环、状态、连接器、追踪做成现成积木。它不提供新能力，只提供方便。</li>
 <li>先分清<b>工作流</b>（代码定路线）和<b>智能体</b>（模型定路线）。能用简单的就别用复杂的。</li>
 <li>图式框架的长处是流程清楚、能存检查点、方便插入人工审批。</li>
@@ -143,7 +142,7 @@ var _hmt = _hmt || [];
  <a href="../coding/"><small>← 上一篇</small>编程智能体</a>
  <a class="nx" href="../eval-safety/"><small>下一篇 →</small>评测与安全</a>
 </div>
-<h2 id="refs" style="font-size:18px"><span class="k">参考</span>想看原版的话</h2>
+<h2 id="refs"><span class="k">参考</span>想看原版的话</h2>
 <ol class="refs">
 <li>Anthropic，<a href="https://www.anthropic.com/engineering/building-effective-agents" rel="noopener">Building effective agents</a>（2024 年 12 月 19 日）。工作流与智能体、五种工作流、关于框架的建议。</li>
 <li><a href="https://github.com/langchain-ai/langchain" rel="noopener">langchain-ai/langchain（GitHub 仓库）</a>：仓库建于 2022 年 10 月 17 日；2026 年 10 月 22 日 GitHub 显示 148,269 星。作者 Harrison Chase，另见 <a href="https://en.wikipedia.org/wiki/LangChain" rel="noopener">维基百科</a>。</li>
@@ -155,7 +154,7 @@ var _hmt = _hmt || [];
 </article>
 <footer>© <span id="y"></span> lucca.top</footer>
 </div>
-<script src="../assets/common.js?v=5"></script>
+<script src="../assets/common.js?v=6"></script>
 <script src="fw.js?v=1"></script>
 </body>
 </html>

@@ -15,8 +15,8 @@ function segs(box,items,cur,cb){items.forEach(([k,n])=>{const b=el('button',k===
     svg.append(sv('text',{x:6,y:16,'font-size':11,fill:css('--sub')}).appendChild(document.createTextNode('每列 = 写一个 token 时的全部计算（4 层只是示意）')).parentNode);
     const cols=[];
     toks.forEach((t,i)=>{const g=sv('g',{});const isAns=i>=PROMPT.length;const x=x0+i*w;
-      for(let l=0;l<4;l++)g.append(sv('rect',{x:x+3,y:40+l*30,width:w-6,height:24,rx:5,fill:isAns?css('--accent'):css('--line'),opacity:isAns?.85:1}));
-      const tx=sv('text',{x:x+w/2,y:180,'text-anchor':'middle','font-size':n>10?10:12,fill:isAns?css('--accent'):css('--ink'),'font-family':'ui-monospace,monospace'});tx.textContent=t;g.append(tx);
+      for(let l=0;l<4;l++)g.append(sv('rect',{x:x+3,y:40+l*30,width:w-6,height:24,rx:4,fill:isAns?css('--accent'):css('--line'),opacity:isAns?.85:1}));
+      const tx=sv('text',{x:x+w/2,y:180,'text-anchor':'middle','font-size':n>10?10:12,fill:isAns?css('--accent'):css('--ink'),'font-family':css('--mono')});tx.textContent=t;g.append(tx);
       svg.append(g);if(isAns){cols.push(g);if(!reduce)g.style.opacity=0;}});
     if(!reduce){let k=0;timer=setInterval(()=>{if(k>=cols.length){clearInterval(timer);return;}cols[k].style.transition='opacity .35s';cols[k].style.opacity=1;k++;},mode==='one'?300:260);}
     $('#tk-cap').textContent=mode==='one'?'一口气答：读完题，只有 1 列计算（红色）可以用来得出 1081。整道乘法要在一次前向计算里「心算」完成。':'分步写：先写 23×40=920，再算 23×7=161，最后相加。红色的 9 列计算都在为这道题出力，而且每列只做一件小事。';}
@@ -40,7 +40,7 @@ function segs(box,items,cur,cb){items.forEach(([k,n])=>{const b=el('button',k===
   function once(){if(mode==='one'){let r=Math.random();for(const [w,p] of ONE){r-=p;if(r<=0)return w==='其他'?WRONG[Math.floor(Math.random()*WRONG.length)]:w;}return '1081';}
     let ok=true;for(const s of STEPS)if(Math.random()>s.p)ok=false;return ok?'1081':WRONG[Math.floor(Math.random()*WRONG.length)];}
   $('#cot-run').onclick=()=>{const v=$('#cot-vote');v.innerHTML='';let c=0;
-    for(let i=0;i<20;i++){const a=once();const ok=a==='1081';c+=ok;const s=el('span',ok?'ok':'no',ok?'✓':'✗');s.title=a;s.style.animationDelay=(i*40)+'ms';v.append(s);}
+    for(let i=0;i<20;i++){const a=once();const ok=a==='1081';c+=ok;const s=el('span',ok?'ok':'no',ok?'✓':'✗');s.title=a;v.append(s);}
     $('#cot-cap').textContent=mode==='one'?`20 遍里答对 ${c} 遍（按设定，期望约 ${Math.round(.4*20)} 遍）。每次的错答都写得同样肯定。`:`20 遍里答对 ${c} 遍（按设定，期望约 ${Math.round(pStep*20)} 遍）。每一步都简单，错的机会就少。`;};
   segs($('#cot-mode'),[['one','一口气答'],['step','分步写']],mode,k=>{mode=k;render();});
   render();
@@ -54,7 +54,7 @@ function segs(box,items,cur,cb){items.forEach(([k,n])=>{const b=el('button',k===
   const Ns=[];for(let k=0;k<=12;k++)Ns.push(2*k+1);
   function plot(p,N){const W=cv.width,H=cv.height,L=46,R=14,T=14,B=30;c.clearRect(0,0,W,H);
     const X=n=>L+(n-1)/24*(W-L-R),Y=v=>T+(1-v)*(H-T-B);
-    c.font='12px system-ui,sans-serif';c.fillStyle=css('--sub');c.strokeStyle=css('--line');c.lineWidth=1;
+    c.font='12px '+css('--sans');c.fillStyle=css('--sub');c.strokeStyle=css('--line');c.lineWidth=1;
     [0,.25,.5,.75,1].forEach(g=>{c.beginPath();c.moveTo(L,Y(g));c.lineTo(W-R,Y(g));c.stroke();c.fillText(Math.round(g*100)+'%',6,Y(g)+4);});
     [1,5,9,13,17,21,25].forEach(n=>c.fillText('N='+n,X(n)-14,H-10));
     c.strokeStyle=css('--sub');c.setLineDash([5,5]);c.beginPath();c.moveTo(L,Y(p));c.lineTo(W-R,Y(p));c.stroke();c.setLineDash([]);
@@ -68,7 +68,7 @@ function segs(box,items,cur,cb){items.forEach(([k,n])=>{const b=el('button',k===
   sp.addEventListener('input',render);sn.addEventListener('input',render);
   cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*cv.width;const n=1+(x-46)/(cv.width-60)*24;sn.value=Math.max(0,Math.min(12,Math.round((n-1)/2)));render();});
   $('#sc-run').onclick=()=>{const p=sp.value/100,N=2*sn.value+1;const v=$('#sc-vote');v.innerHTML='';let k=0;
-    for(let i=0;i<N;i++){const ok=Math.random()<p;k+=ok;const s=el('span',ok?'ok':'no',ok?'✓':'✗');s.style.animationDelay=(i*40)+'ms';v.append(s);}
+    for(let i=0;i<N;i++){const ok=Math.random()<p;k+=ok;const s=el('span',ok?'ok':'no',ok?'✓':'✗');v.append(s);}
     const win=k>N/2;$('#sc-cap').textContent=`这次 ${N} 票里 ${k} 票对、${N-k} 票错，多数投票的结果：${win?'答对 ✓':'答错 ✗'}。多点几次，答对的比例会接近上面的 ${(maj(p,N)*100).toFixed(1)}%。`;};
   render();
 })();
@@ -87,18 +87,18 @@ function segs(box,items,cur,cb){items.forEach(([k,n])=>{const b=el('button',k===
     picks.forEach((a,g)=>{const A=rw[g]-mean;for(let i=0;i<4;i++)grad[i]+=A*((i===a?1:0)-p[i])/G;});
     for(let i=0;i<4;i++)th[i]+=ETA*grad[i];
     hist.push(stat(pi()));
-    const v=$('#rl-vote');v.innerHTML='';picks.forEach((a,g)=>{const s=el('span',rw[g]?'ok':'no',String(a+1));s.title=S[a].n;s.style.animationDelay=(g*40)+'ms';v.append(s);});
+    const v=$('#rl-vote');v.innerHTML='';picks.forEach((a,g)=>{const s=el('span',rw[g]?'ok':'no',String(a+1));s.title=S[a].n;v.append(s);});
     const ok=rw.reduce((a,b)=>a+b,0);
     render(`第 ${hist.length-1} 轮：8 遍里答对 ${ok} 遍（方块里的数字是用了第几种习惯）。${mean===0||mean===1?'这 8 遍全对或全错，没有可比的，这一轮不更新。':'答对的那几遍所用的习惯被加强了。'}`);}
   function plot(){const W=cv.width,H=cv.height,L=40,R2=40,T=12,B=26;c.clearRect(0,0,W,H);
     const X=i=>L+i/MAXR*(W-L-R2),YA=v=>T+(1-v)*(H-T-B),YL=v=>T+(1-v/450)*(H-T-B);
-    c.font='12px system-ui,sans-serif';c.strokeStyle=css('--line');c.lineWidth=1;c.fillStyle=css('--sub');
+    c.font='12px '+css('--sans');c.strokeStyle=css('--line');c.lineWidth=1;c.fillStyle=css('--sub');
     [0,.5,1].forEach(g=>{c.beginPath();c.moveTo(L,YA(g));c.lineTo(W-R2,YA(g));c.stroke();c.fillText(Math.round(g*100)+'%',4,YA(g)+4);});
     c.fillText('0',W-R2+6,YL(0)+4);c.fillText('450',W-R2+4,YL(450)+10);c.fillText('第 '+MAXR+' 轮',W-R2-44,H-8);c.fillText('第 0 轮',L,H-8);
     [['acc','--green',YA],['len','--blue',YL]].forEach(([k,col,Y])=>{c.strokeStyle=css(col);c.lineWidth=3;c.beginPath();hist.forEach((h,i)=>i?c.lineTo(X(i),Y(h[k])):c.moveTo(X(i),Y(h[k])));c.stroke();});}
   function render(cap){const p=pi(),s=stat(p);
     bars($('#rl-bars'),S.map((x,i)=>({w:'①②③④'[i]+x.n,p:p[i],label:(p[i]*100).toFixed(0)+'%'})));
-    $('#rl-bars').querySelectorAll('.w').forEach((w,i)=>{w.style.fontSize='14px';w.title=`答对率 ${S[i].acc*100}%，约 ${S[i].len} token`;});
+    $('#rl-bars').querySelectorAll('.w').forEach((w,i)=>{w.title=`答对率 ${S[i].acc*100}%，约 ${S[i].len} token`;});
     $('#rl-k0').textContent=hist.length-1;$('#rl-k1').textContent=(s.acc*100).toFixed(0)+'%';$('#rl-k2').textContent=Math.round(s.len);
     if(hist.length-1>=MAXR)cap+=` 已训练 ${MAXR} 轮：奖励只看答对，回答却从平均约 ${Math.round(hist[0].len)} 个 token 变成约 ${Math.round(s.len)} 个。在这个玩具里，长是因为「验算」本身更长又更准，这和 R1-Zero 回答自己越写越长是同一个道理。`;
     $('#rl-cap').textContent=cap;plot();
