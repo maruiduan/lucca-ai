@@ -178,6 +178,29 @@ test('stamped site under production CSP', { timeout: 120000 }, async t => {
     }).map(el => el.id)`), []);
   }
 
+  async function checkLabels() {
+    for (const chart of ['rl-bars', 'rm-w']) {
+      const labels = await evaluate(`[...document.querySelectorAll('#${chart} .w')].map(el => ({
+        text: el.textContent.trim(), fits: el.clientWidth > 0 && el.clientHeight > 0 &&
+          el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1
+      }))`);
+      assert.equal(labels.length, 5);
+      for (const label of labels) assert.ok(label.text && label.fits, chart + ': ' + label.text);
+    }
+  }
+
+  for (const [width, height] of [[390, 844], [430, 932]]) {
+    await t.test(width + 'px /posttrain/ reward model labels', async () => {
+      await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: true });
+      await navigate('/posttrain/');
+      assert.equal(await evaluate('innerWidth'), width);
+      await checkLabels();
+      await experiment('posttrain');
+      await checkLabels();
+      assert.deepEqual(errors.splice(0), []);
+    });
+  }
+
   for (const width of [320, 375, 1280]) {
     await send('Emulation.setDeviceMetricsOverride', { width, height: 800, deviceScaleFactor: 1, mobile: width < 560 });
     for (const [i, path] of ['/', ...paths].entries()) {
@@ -202,6 +225,7 @@ test('stamped site under production CSP', { timeout: 120000 }, async t => {
             await click('#toc summary');
             await drawer();
           }
+          if (path === '/posttrain/') await checkLabels();
           if (width === 1280) {
             await drawer();
             await experiment(path.split('/')[1]);

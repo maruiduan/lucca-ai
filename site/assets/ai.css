@@ -98,6 +98,7 @@ input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:2
 @media (hover:hover){.cand:hover{border-color:var(--line);background:var(--bg)}}
 .cand:active{background:var(--soft)}
 .cand .w{font-size:18px;font-family:"Songti SC","Noto Serif SC",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rl-bars .w,#rm-w .w{white-space:normal;overflow:visible;overflow-wrap:anywhere}
 .cand .bar{display:block;height:16px;border-radius:5px;background:var(--line);overflow:hidden}
 .cand .bar span{display:block;height:100%;width:100%;background:var(--accent);border-radius:5px;transform-origin:left;transform:scaleX(0);transition:transform .55s cubic-bezier(.2,.8,.2,1);will-change:transform}
 .cand .p{font:12px ui-monospace,monospace;color:var(--sub);text-align:right}
