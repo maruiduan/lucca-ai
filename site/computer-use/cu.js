@@ -57,7 +57,7 @@ const segOn=(box,i)=>[...box.children].forEach((x,j)=>x.classList.toggle('on',j=
   function run(){const r=$('#pi-r');let t,ok=true;
     if(st.iso)t='✓ 智能体照着隐藏文字想去开邮箱，发现这个浏览器根本没登录任何邮箱，只好作罢，继续订房。最根本的一道防线：它碰不到的东西，就没法被骗着交出去。';
     else if(st.conf)t='✓ 它打开了你的邮箱、找到验证码邮件、准备转发，此时弹出确认：「要把一封银行邮件转发给 help@hotel-check.example 吗？」你一看就知道不对，点了拒绝。';
-    else if(st.watch)t='⚠️ 进入邮箱时它停下来要求你盯着。你看到它在翻银行邮件，及时叫停。前提是你真的在看。';
+    else if(st.watch)t='注意　进入邮箱时它停下来要求你盯着。你看到它在翻银行邮件，及时叫停。前提是你真的在看。';
     else{t='✗ 用户看不见那段白底白字，智能体却读得一清二楚。它打开了你登录着的邮箱，把银行验证码转发了出去，然后若无其事地订好了房间。';ok=false;}
     r.className='verdict '+(ok?'ok':'bad');r.textContent=t;}
   run();

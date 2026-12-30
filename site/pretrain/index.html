@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16150f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbf8f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#20201d" media="(prefers-color-scheme: dark)">
 <title>预训练 · AI 是怎么回事 · lucca</title>
 <!--seo--><meta name="description" content="预训练是怎么回事：大模型如何从海量文字里学会「接话」，数据、算力和规模各起什么作用。"><link rel="canonical" href="https://ai.lucca.top/pretrain/"><meta property="og:type" content="article"><meta property="og:site_name" content="AI 是怎么回事 · lucca"><meta property="og:title" content="预训练 · AI 是怎么回事 · lucca"><meta property="og:description" content="预训练是怎么回事：大模型如何从海量文字里学会「接话」，数据、算力和规模各起什么作用。"><meta property="og:url" content="https://ai.lucca.top/pretrain/"><meta property="og:locale" content="zh_CN"><meta property="og:image" content="https://ai.lucca.top/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI 是怎么回事 · lucca"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ai.lucca.top/og.png"><meta name="twitter:image:alt" content="AI 是怎么回事 · lucca"><!--/seo-->
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/ai.css?v=7">
+<link rel="stylesheet" href="../assets/ai.css?v=8">
+<style>@font-face{font-family:"Lucca Title";src:url(../assets/fonts/pretrain.woff2) format("woff2");font-weight:400;font-display:swap;ascent-override:108%;descent-override:21.5%}</style>
 <script>
 var _hmt = _hmt || [];
 (function () {
@@ -25,8 +26,8 @@ var _hmt = _hmt || [];
 </head>
 <body>
 <div class="progress" id="progress"></div>
-<div class="sbar ui" id="sbar" aria-hidden="true" inert><button id="sb-toc" aria-label="打开目录">☰ 目录</button><span id="sb-cur"></span><button id="fs-m" aria-label="缩小字号">A−</button><button id="fs-p" aria-label="放大字号">A+</button></div>
-<div class="sheet ui" id="sheet" hidden><div class="sheet-bg" id="sheet-bg"></div><div class="sheet-body" role="dialog" aria-label="目录"><div class="sheet-h"><b>目录</b><button id="sheet-x" aria-label="关闭">✕</button></div><ol id="sheet-list"></ol></div></div>
+<div class="sbar ui" id="sbar" aria-hidden="true" inert><button id="sb-toc" aria-label="打开目录">目录</button><span id="sb-cur"></span><button id="fs-m" aria-label="缩小字号">A−</button><button id="fs-p" aria-label="放大字号">A+</button></div>
+<div class="sheet ui" id="sheet" hidden><div class="sheet-bg" id="sheet-bg"></div><div class="sheet-body" role="dialog" aria-label="目录"><div class="sheet-h"><b>目录</b><button id="sheet-x" aria-label="关闭">关闭</button></div><ol id="sheet-list"></ol></div></div>
 <div class="wrap">
 <nav class="crumb"><a class="home" href="https://www.lucca.top/" aria-label="回 lucca 首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg><span>lucca</span></a><span>›</span><a href="../">AI 是怎么回事</a><span>›</span><span>第 2 篇</span></nav>
 <article id="art">
@@ -104,7 +105,7 @@ var _hmt = _hmt || [];
   <div class="temp-row"><span>学习率（步子大小）<span class="temp-val" id="gd-lrv">0.30</span></span><span id="gd-lrd"></span></div>
   <input type="range" id="gd-lr" min="0.02" max="1.6" step="0.02" value="0.3" aria-label="学习率">
  </div>
- <div class="row"><button class="pri" id="gd-run">▶ 连续走</button><button id="gd-step">走一步</button><button id="gd-reset">回到起点</button></div>
+ <div class="row"><button class="pri" id="gd-run">连续走</button><button id="gd-step">走一步</button><button id="gd-reset">回到起点</button></div>
  <div class="kpis"><div class="kpi">已走步数<b id="gd-n">0</b></div><div class="kpi">当前损失<b class="ac" id="gd-l">–</b></div></div>
  <p class="lbl" id="gd-cap">试试：学习率 0.3 从右边出发；再试 1.4，看小球怎么来回乱跳；再从左边高处出发，看它会不会卡在一个「小坑」里。</p>
 </div>
@@ -120,10 +121,10 @@ var _hmt = _hmt || [];
  <canvas class="plot pan" id="mini-cv" width="640" height="220" aria-label="损失曲线"></canvas>
  <div class="legend"><span><i style="background:var(--accent)"></i>损失（越低越好）</span><span><i style="background:var(--blue)"></i>这个模型最好能到的损失</span></div>
  <div class="kpis"><div class="kpi">训练步数<b id="mini-n">0</b></div><div class="kpi">当前损失<b class="ac" id="mini-l">–</b></div><div class="kpi">旋钮（参数）个数<b id="mini-p">–</b></div></div>
- <div class="row"><button class="pri" id="mini-run">▶ 开始训练</button><button id="mini-reset">清零重来</button></div>
+ <div class="row"><button class="pri" id="mini-run">开始训练</button><button id="mini-reset">清零重来</button></div>
  <div class="lbl">它现在会写（每次刷新都重新按概率抽）：</div>
  <div class="sample" id="mini-sample"></div>
- <p class="lbl">⚠️ 这是只看 1 个字的「二元模型」，参数一共只有「字数 × 字数」个，在你的手机上用梯度下降实时训练。它学到的是「哪个字后面常跟哪个字」，所以会写出半通不通的句子。真正的大模型用 Transformer、看几千上万个 token、有上千亿参数，但训练的三步和这里完全一样。</p>
+ <p class="lbl limit"><b>示意模型</b>这是只看 1 个字的「二元模型」，参数一共只有「字数 × 字数」个，在你的手机上用梯度下降实时训练。它学到的是「哪个字后面常跟哪个字」，所以会写出半通不通的句子。真正的大模型用 Transformer、看几千上万个 token、有上千亿参数，但训练的三步和这里完全一样。</p>
 </div>
 <p>留意两个现象：一是损失一开始降得飞快，后来越来越慢，最终贴近蓝线；二是蓝线并不是 0。只看前一个字，本来就不可能每次都猜对，<b>模型的结构限制了它最多能学多好</b>。想再往下降，就要让它看得更远、旋钮更多，这正是 Transformer 和「规模」的意义。</p>
 
@@ -175,7 +176,7 @@ var _hmt = _hmt || [];
 </article>
 <footer>© <span id="y"></span> lucca.top</footer>
 </div>
-<script src="../assets/common.js?v=5"></script>
-<script src="pretrain.js?v=4"></script>
+<script src="../assets/common.js?v=6"></script>
+<script src="pretrain.js?v=5"></script>
 </body>
 </html>

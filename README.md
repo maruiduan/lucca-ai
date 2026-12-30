@@ -31,6 +31,32 @@ Both builders accept `--out DIR` instead of the default `site/`. The drift check
 builds both parts in a temporary directory and fails on missing pages or any
 byte difference. PR and deployment workflows run it before stamping.
 
+## Title fonts
+
+The site ships OFL-licensed Noto Serif SC at weight 400, renamed Lucca Title.
+Each page requests one local WOFF2. The home subset covers its masthead,
+part headings and short article titles. Each article subset covers its full
+headline. Body text uses installed fonts. See
+[`OFL.txt`](site/assets/fonts/licenses/noto-serif-sc/OFL.txt) and
+[`NOTICE.txt`](site/assets/fonts/licenses/noto-serif-sc/NOTICE.txt).
+
+After changing titles, rebuild the HTML first. Install the font tools in a
+separate virtual environment. Download the original variable TTF once using
+the URL from `scripts/fonts.lock.json`, or supply an existing copy.
+
+```bash
+python3 -m pip install -r scripts/requirements-fonts.txt
+url=$(python3 -c 'import json; lock=json.load(open("scripts/fonts.lock.json")); print(lock["source"] + lock["file"])')
+curl --fail --location "$url" --output /tmp/NotoSerifSC.ttf
+python3 scripts/build_fonts.py --source /tmp/NotoSerifSC.ttf
+python3 scripts/build_fonts.py --check
+```
+
+The builder verifies the input and license hashes. The offline check compares
+the saved Unicode maps with the page headings and enforces a 40 KiB limit per
+page. Check in the subsets under `site/assets/fonts/`. Normal builds and CI
+use them directly. The stamp step rewrites their URLs in the HTML.
+
 ## Tests and deployment
 
 ```bash
@@ -44,8 +70,8 @@ The E2E suite uses Chrome DevTools Protocol over a pipe. Install Google Chrome
 on PATH as `google-chrome` or set `CHROME_PATH` to its executable. It serves
 `dist/` on loopback with the upload script's HTML CSP and stubs Baidu analytics
 in Chrome. It checks all pages at 320, 375 and 1280 px, navigation, keyboard
-focus, interactive examples, graphics and browser errors. The home page
-creates its article links with JavaScript, so the suite requires it enabled.
+focus, interactive examples, graphics, title fonts and browser errors.
+The home page contains all 19 article links in its HTML.
 
 The master workflow stamps static assets and uploads to OSS in Hong Kong.
 For manual deployment in a Python 3.12 virtual environment, use

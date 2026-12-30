@@ -1,4 +1,4 @@
-/* 各篇文章共用：进度条、吸顶目录、字号、时间线渐显，以及几个小工具 */
+/* 各篇文章共用：进度条、吸顶目录、字号，以及几个小工具 */
 (function(){
 "use strict";
 const $=s=>document.querySelector(s);
@@ -29,12 +29,22 @@ if(prog){let pt=false;addEventListener('scroll',()=>{if(pt)return;pt=true;reques
 // Storage is optional (private browsing / disabled storage must not break the page).
 const art=$('#art');let storedFs=null;
 try{storedFs=localStorage.getItem('ai-fs');}catch(e){}
-let fs=Number(storedFs);if(!storedFs||!Number.isFinite(fs))fs=17;
-fs=Math.max(14,Math.min(22,fs));
-const setFs=v=>{fs=Math.max(14,Math.min(22,v));if(art)art.style.fontSize=fs+'px';try{localStorage.setItem('ai-fs',String(fs));}catch(e){}};
-if(art&&storedFs!==null)art.style.fontSize=fs+'px';
-if($('#fs-m'))$('#fs-m').onclick=()=>setFs(fs-1);
-if($('#fs-p'))$('#fs-p').onclick=()=>setFs(fs+1);
+if(art){
+  const clamp=v=>Math.max(14,Math.min(22,v));
+  // 未选字号时跟随 CSS 的窄屏/宽屏排版。保留原来以 16px 为基准的存储值。
+  let fs=Number(storedFs);
+  fs=storedFs&&Number.isFinite(fs)?clamp(fs):null;
+  function applySize(){art.style.fontSize=fs/16+'rem';}
+  if(fs!==null)applySize();
+  function resize(delta){
+    const current=fs??(matchMedia('(min-width:720px)').matches?19:18);
+    fs=clamp(current+delta);
+    applySize();
+    try{localStorage.setItem('ai-fs',String(fs));}catch(e){}
+  }
+  if($('#fs-m'))$('#fs-m').onclick=()=>resize(-1);
+  if($('#fs-p'))$('#fs-p').onclick=()=>resize(1);
+}
 
 (function(){
   const toc=$('#toc'),bar=$('#sbar'),cur=$('#sb-cur'),sheet=$('#sheet'),list=$('#sheet-list');
@@ -58,7 +68,7 @@ if($('#fs-p'))$('#fs-p').onclick=()=>setFs(fs+1);
     isOpen=false;cancelAnimationFrame(showFrame);sheet.classList.remove('show');
     document.body.style.overflow=previousOverflow;syncFocus();
     if(previousFocus&&previousFocus.isConnected)previousFocus.focus({preventScroll:true});
-    hideTimer=setTimeout(()=>{if(!isOpen)sheet.hidden=true;},reduce?0:220);
+    hideTimer=setTimeout(()=>{if(!isOpen)sheet.hidden=true;},reduce?0:180);
   };
   $('#sb-toc').onclick=open;$('#sheet-x').onclick=close;$('#sheet-bg').onclick=close;
   addEventListener('keydown',e=>{
@@ -79,14 +89,4 @@ if($('#fs-p'))$('#fs-p').onclick=()=>setFs(fs+1);
   }
   addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(upd);}},{passive:true});upd();
 })();
-const evs=document.querySelectorAll('.ev');
-if(evs.length&&!reduce&&typeof IntersectionObserver==='function'){
-  // 脚本晚到时，已在视口内的正文保持可见，只给下方条目做一次入场动画。
-  const io=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
-    if(!isIntersecting)return;
-    io.unobserve(target);
-    target.classList.add('in');
-  }));
-  evs.forEach(e=>{if(e.getBoundingClientRect().top>=innerHeight)io.observe(e);});
-}
 })();

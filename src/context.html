@@ -1,7 +1,7 @@
 <!--title: 上下文与提示词：模型到底「看到」了什么-->
 <!--short: 上下文与提示词-->
 <!--description: 上下文与提示词：模型到底「看到」了什么，上下文窗口、系统提示和 token 是怎么回事，怎样写好提示词。-->
-<!--version: 3-->
+<!--version: 4-->
 <!--meta: <span>第一部分 · 大模型本身</span><span>第 4 篇</span><span>约 13 分钟</span><span>3 个小实验</span>-->
 <!--lead: 模型每次回答前，看到的只是<strong>一长串 token</strong>：系统提示、你们之前的全部对话、你刚说的话，按固定格式拼在一起。除此之外它什么都不记得。这串东西能有多长，叫<strong>上下文窗口</strong>；写好提示词，本质上就是把这串东西喂好。-->
 
@@ -13,7 +13,7 @@
  <div class="lbl">系统提示（由做产品的人设定，用户一般看不到）：</div>
  <div class="row seg" id="cd-sys"></div>
  <div class="chat" id="cd-chat"></div>
- <div class="row"><button class="pri" id="cd-next">下一轮 ▶</button><button id="cd-reset">重来</button><button class="tgl" id="cd-forget">不把历史发过去（关）</button></div>
+ <div class="row"><button class="pri" id="cd-next">下一轮</button><button id="cd-reset">重来</button><button class="tgl" id="cd-forget">不把历史发过去（关）</button></div>
  <div class="lbl">这一轮真正送进模型的整串文字（约 <b id="cd-n">0</b> 个 token，按每字约 1 个粗算）：</div>
  <div class="rawbox" id="cd-raw"></div>
  <p class="lbl">回答都是我们手写的示意。注意每一轮这串文字都从头开始、越来越长；打开「不把历史发过去」，看模型为什么突然听不懂「它」。</p>

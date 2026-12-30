@@ -18,8 +18,8 @@ const K=v=>v>=1000?(v/1000).toFixed(v>=10000?1:2).replace(/\.?0+$/,'')+'M':(v>=1
     r.seg.forEach((v,i)=>{const s=el('i');s.style.background=COL[i];s.style.width=Math.min(100,v/W*100)+'%';bar.append(s);});
     if(cmp){const l=el('span','lim');l.style.left='80%';bar.append(l);}
     const pct=r.cur/W*100;$('#bud-pct').textContent='占窗口 '+(pct>100?'100%+':pct.toFixed(0)+'%');
-    $('#bud-cur').textContent=K(Math.min(r.cur,W))+(r.cur>W?' ⚠️':'');$('#bud-tot').textContent=K(r.tot);
-    let c;if(r.over)c='⚠️ 撞上限了：已经超过 200K 窗口，后面的内容放不进去，任务只能中断或硬截断（最容易丢掉开头的任务要求）。';
+    $('#bud-cur').textContent=K(Math.min(r.cur,W))+(r.cur>W?' 超限':'');$('#bud-tot').textContent=K(r.tot);
+    let c;if(r.over)c='撞上限了：已经超过 200K 窗口，后面的内容放不进去，任务只能中断或硬截断（最容易丢掉开头的任务要求）。';
     else if(r.comp)c='已经自动压缩 '+r.comp+' 次：每次把旧的对话和工具结果压成约 8K 的摘要（紫色），所以能一直转下去。';
     else c='红色的工具结果是大头。注意「累计读过」：每一圈都要把整段重读一遍，所以它涨得比上下文本身快得多。';
     $('#bud-cap').textContent=c;}
@@ -64,9 +64,9 @@ const K=v=>v>=1000?(v/1000).toFixed(v>=10000?1:2).replace(/\.?0+$/,'')+'M':(v>=1
    {t:'想法：最省事的办法是给 export_excel() 加一个 tz 参数……',k:.2,g:'想法'}];
   const M=[
    {n:'不压缩',f:()=>IT.map(i=>({...i})),v:['ok','能做对，但上下文已经 25K 了。照这样再干几十步就会撞上限，而且旧的原始输出会干扰判断。']},
-   {n:'只清旧的工具结果',f:()=>IT.map(i=>i.raw?{...i,gone:1}:{...i}),v:['ok','✅ 改对了：在第 88 行格式化时带上时区，只动 2 处，不碰 API 参数。四段原始输出都清掉了，需要时可以重新读取。这是最轻、最安全的压缩。']},
-   {n:'保守摘要',f:()=>[{t:'摘要：目标是修导出 Excel 的日期乱码。约束：不能改公开 API 的参数。根因：export/date.py 第 88 行格式化时丢了时区。试过统一改 UTC，导致 3 个测试失败（本地时间被改），已撤回。format_date 有 40 处，只有 2 处要改。',k:.9,g:'摘要',sum:1}],v:['ok','✅ 改对了：摘要保留了约束和失败的尝试，它没有去改 API，也没有重蹈 UTC 的覆辙。只用 0.9K。']},
-   {n:'激进摘要',f:()=>[{t:'摘要：修日期乱码，问题在 date.py 第 88 行。打算给 export_excel() 加 tz 参数。',k:.15,g:'摘要',sum:1}],v:['bad','❌ 出事了：摘要丢了「不能改公开 API 参数」这条约束，它给 export_excel() 加了参数，别的系统一调用就报错。摘要里也没写 UTC 方案试过不行，它可能再试一遍。']}];
+   {n:'只清旧的工具结果',f:()=>IT.map(i=>i.raw?{...i,gone:1}:{...i}),v:['ok','改对了：在第 88 行格式化时带上时区，只动 2 处，不碰 API 参数。四段原始输出都清掉了，需要时可以重新读取。这是最轻、最安全的压缩。']},
+   {n:'保守摘要',f:()=>[{t:'摘要：目标是修导出 Excel 的日期乱码。约束：不能改公开 API 的参数。根因：export/date.py 第 88 行格式化时丢了时区。试过统一改 UTC，导致 3 个测试失败（本地时间被改），已撤回。format_date 有 40 处，只有 2 处要改。',k:.9,g:'摘要',sum:1}],v:['ok','改对了：摘要保留了约束和失败的尝试，它没有去改 API，也没有重蹈 UTC 的覆辙。只用 0.9K。']},
+   {n:'激进摘要',f:()=>[{t:'摘要：修日期乱码，问题在 date.py 第 88 行。打算给 export_excel() 加 tz 参数。',k:.15,g:'摘要',sum:1}],v:['bad','出事了：摘要丢了「不能改公开 API 参数」这条约束，它给 export_excel() 加了参数，别的系统一调用就报错。摘要里也没写 UTC 方案试过不行，它可能再试一遍。']}];
   const tot=IT.reduce((a,b)=>a+b.k,0);let m=1;
   M.forEach((o,i)=>{const b=el('button',null,o.n);b.onclick=()=>{m=i;run();};$('#cmp-mode').append(b);});
   function run(){[...$('#cmp-mode').children].forEach((b,i)=>b.classList.toggle('on',i===m));const o=M[m];const its=o.f();

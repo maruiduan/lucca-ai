@@ -1,19 +1,19 @@
 {"n":18,"short":"LangChain 等框架","js":"fw.js","description":"LangChain 等智能体框架替你做了什么、要付出什么代价，什么时候值得用，什么时候直接写更好。","version":1}
 <style>
-.code{font:12.5px/1.7 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
+.code{font:.9375rem/1.6 var(--mono);white-space:break-spaces;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin:10px 0}
 .code .c{color:var(--sub)}.code .k{color:var(--blue)}.code .hid{display:none;background:var(--gold-soft)}
 .code.open .hid{display:block}
-.pat{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:12px 0;min-height:90px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
-.pat .n{border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:13px;background:var(--card);text-align:center;line-height:1.4}
+.pat{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:12px 0;min-height:90px;padding:8px;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
+.pat .n{border:1px solid var(--line);border-radius:4px;padding:5px 9px;font-size:13px;background:var(--card);text-align:center;line-height:1.4}
 .pat .n.l{border-color:var(--blue);color:var(--blue)}.pat .n.g{border-color:var(--gold)}
 .pat .a{color:var(--sub);font-size:13px}.pat .col{display:flex;flex-direction:column;gap:5px}
 .nodes{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;align-items:center}
-.nodes .n{border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13.5px;background:var(--bg);transition:all .3s}
+.nodes .n{border:1px solid var(--line);border-radius:4px;padding:6px 10px;font-size:13.5px;background:var(--bg);transition:all .3s}
 .nodes .n.done{border-color:var(--green);background:var(--blue-soft)}.nodes .n.redo{border-color:var(--gold);background:var(--gold-soft)}
-.nodes .n.x{border-color:var(--accent);background:var(--soft)}.nodes .n.cp:after{content:" 💾";font-size:11px}
+.nodes .n.x{border-color:var(--accent);background:var(--soft)}.nodes .n.cp:after{content:" 已保存";font-size:.875rem;color:var(--green)}
 .nodes .a{color:var(--sub)}
 .qa{display:grid;gap:8px;margin:10px 0}.qa .q{font-size:14.5px}
-.verdict{border-radius:12px;padding:9px 12px;margin:10px 0;font-size:15px;line-height:1.7;border:1px solid var(--line)}
+.verdict{border-radius:4px;padding:9px 12px;margin:10px 0;font-size:15px;line-height:1.7;border:1px solid var(--line)}
 .verdict.ok{border-color:var(--green)}.verdict.bad{border-color:var(--accent);background:var(--soft)}
 </style>
 <h1>LangChain 等框架：搭智能体的现成积木</h1>
@@ -39,7 +39,7 @@
  <div class="row" style="margin-top:8px"><button class="tgl" id="cd-open">显示框架替你做的事</button></div>
  <div class="code" id="cd-box"></div>
  <p class="pipe-cap" id="cd-cap" style="min-height:3em"></p>
- <p class="lbl">⚠️ 伪代码，不对应任何一个框架的真实接口；只为说明「框架把哪些部分藏起来了」。</p>
+ <p class="lbl limit"><b>说明</b>伪代码，不对应任何一个框架的真实接口；只为说明「框架把哪些部分藏起来了」。</p>
 </div>
 <p>大体上，框架提供这几类东西：</p>
 <ul>
@@ -76,11 +76,11 @@
 <p>LangGraph 一类框架的思路是：把流程写成一张<b>图</b>，每个节点是一步（调模型、调工具、等人审批），边决定下一步去哪。图里可以有回路，这正是智能体循环。图的好处之一是可以在每个节点后<b>存检查点</b>：程序崩了、要等人审批一天，都能从断点接着跑，而不必从头再来。</p>
 <div class="demo" id="gp-demo">
  <div class="demo-h"><b>小实验 ③：第 5 步出错了</b><span class="badge">示例</span></div>
- <div class="row"><button class="tgl" id="gp-cp">每步存检查点：关</button><button id="gp-run">运行 ▶</button></div>
+ <div class="row"><button class="tgl" id="gp-cp">每步存检查点：关</button><button id="gp-run">运行</button></div>
  <div class="nodes" id="gp-n"></div>
  <div class="kpis"><div class="kpi">重跑的步数<b id="gp-re">—</b></div><div class="kpi">多花的模型调用<b class="ac" id="gp-cost">—</b></div></div>
  <p class="pipe-cap" id="gp-cap" style="min-height:3.2em"></p>
- <p class="lbl">⚠️ 示例流程。「重复执行已经发出去的邮件」这类副作用是真实系统里检查点要解决的典型问题。</p>
+ <p class="lbl limit"><b>说明</b>示例流程。「重复执行已经发出去的邮件」这类副作用是真实系统里检查点要解决的典型问题。</p>
 </div>
 
 <h2 id="s5"><span class="k">05</span>框架的代价</h2>
@@ -98,7 +98,7 @@
  <div class="demo-h"><b>小实验 ④：回答四个问题</b><span class="badge">经验法则</span></div>
  <div class="qa" id="dc-q"></div>
  <div class="verdict" id="dc-r"></div>
- <p class="lbl">⚠️ 这是基于上面几篇资料整理的经验法则，不是标准答案。</p>
+ <p class="lbl limit"><b>说明</b>这是基于上面几篇资料整理的经验法则，不是标准答案。</p>
 </div>
 
 <h2 id="s7"><span class="k">07</span>记住这些就够了</h2>

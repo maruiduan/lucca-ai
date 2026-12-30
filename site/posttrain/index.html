@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16150f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbf8f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#20201d" media="(prefers-color-scheme: dark)">
 <title>后训练 · AI 是怎么回事 · lucca</title>
 <!--seo--><meta name="description" content="后训练是怎么回事：指令微调和人类反馈强化学习（RLHF）如何把只会接话的模型变成会回答问题的助手。"><link rel="canonical" href="https://ai.lucca.top/posttrain/"><meta property="og:type" content="article"><meta property="og:site_name" content="AI 是怎么回事 · lucca"><meta property="og:title" content="后训练 · AI 是怎么回事 · lucca"><meta property="og:description" content="后训练是怎么回事：指令微调和人类反馈强化学习（RLHF）如何把只会接话的模型变成会回答问题的助手。"><meta property="og:url" content="https://ai.lucca.top/posttrain/"><meta property="og:locale" content="zh_CN"><meta property="og:image" content="https://ai.lucca.top/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI 是怎么回事 · lucca"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ai.lucca.top/og.png"><meta name="twitter:image:alt" content="AI 是怎么回事 · lucca"><!--/seo-->
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/ai.css?v=7">
+<link rel="stylesheet" href="../assets/ai.css?v=8">
+<style>@font-face{font-family:"Lucca Title";src:url(../assets/fonts/posttrain.woff2) format("woff2");font-weight:400;font-display:swap;ascent-override:108%;descent-override:21.5%}</style>
 <script>
 var _hmt = _hmt || [];
 (function () {
@@ -25,8 +26,8 @@ var _hmt = _hmt || [];
 </head>
 <body>
 <div class="progress" id="progress"></div>
-<div class="sbar ui" id="sbar" aria-hidden="true" inert><button id="sb-toc" aria-label="打开目录">☰ 目录</button><span id="sb-cur"></span><button id="fs-m" aria-label="缩小字号">A−</button><button id="fs-p" aria-label="放大字号">A+</button></div>
-<div class="sheet ui" id="sheet" hidden><div class="sheet-bg" id="sheet-bg"></div><div class="sheet-body" role="dialog" aria-label="目录"><div class="sheet-h"><b>目录</b><button id="sheet-x" aria-label="关闭">✕</button></div><ol id="sheet-list"></ol></div></div>
+<div class="sbar ui" id="sbar" aria-hidden="true" inert><button id="sb-toc" aria-label="打开目录">目录</button><span id="sb-cur"></span><button id="fs-m" aria-label="缩小字号">A−</button><button id="fs-p" aria-label="放大字号">A+</button></div>
+<div class="sheet ui" id="sheet" hidden><div class="sheet-bg" id="sheet-bg"></div><div class="sheet-body" role="dialog" aria-label="目录"><div class="sheet-h"><b>目录</b><button id="sheet-x" aria-label="关闭">关闭</button></div><ol id="sheet-list"></ol></div></div>
 <div class="wrap">
 <nav class="crumb"><a class="home" href="https://www.lucca.top/" aria-label="回 lucca 首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg><span>lucca</span></a><span>›</span><a href="../">AI 是怎么回事</a><span>›</span><span>第 3 篇</span></nav>
 <article id="art">
@@ -84,7 +85,7 @@ var _hmt = _hmt || [];
  <div class="lbl" style="margin-top:6px">奖励模型从你的选择里学到的「口味」（每个特点加分还是减分）：</div>
  <div class="cands" id="rm-w"></div>
  <div class="row"><button id="rm-skip">跳过，用一套「典型标注员」的选择</button><button id="rm-reset">重新标注</button></div>
- <p class="lbl">⚠️ 玩具：这个奖励模型只认 5 个我们预先标好的特点，用你的每次选择做一次梯度更新（Bradley–Terry 模型）。真实奖励模型本身就是一个大语言模型，直接读整段回答来打分，用的是几万到几十万次人类比较。</p>
+ <p class="lbl limit"><b>示意模型</b>玩具：这个奖励模型只认 5 个我们预先标好的特点，用你的每次选择做一次梯度更新（Bradley–Terry 模型）。真实奖励模型本身就是一个大语言模型，直接读整段回答来打分，用的是几万到几十万次人类比较。</p>
 </div>
 
 <h2 id="s4"><span class="k">04</span>第三步：强化学习，以及「钻空子」</h2>
@@ -148,7 +149,7 @@ var _hmt = _hmt || [];
 </article>
 <footer>© <span id="y"></span> lucca.top</footer>
 </div>
-<script src="../assets/common.js?v=5"></script>
-<script src="posttrain.js?v=3"></script>
+<script src="../assets/common.js?v=6"></script>
+<script src="posttrain.js?v=4"></script>
 </body>
 </html>

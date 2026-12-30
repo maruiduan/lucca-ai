@@ -97,9 +97,9 @@ function dragOn(cv,fn){
   function step(){if(dead)return false;const g=df(x);const nx=x-lr*g;trail.push(nx);x=nx;n++;
     if(Math.abs(x)>6||!isFinite(x)){dead=true;$('#gd-cap').textContent='步子太大，小球越跳越高，直接飞出了画面：这就是学习率太大导致训练「发散」。调小学习率再试。';draw();return false;}
     draw();if(Math.abs(g)<1e-3){$('#gd-cap').textContent=f(x)<0?'停在了最低点附近：坡度几乎为 0，再走也不动了。':'停在了右边的「小坑」里：这里坡度也是 0，小球不知道左边还有更低的地方。真实模型的地形有无数个这样的坑，不过在超高维空间里，这通常没有想象中那么糟。';return false;}return true;}
-  function stop(){clearInterval(timer);timer=null;$('#gd-run').textContent='▶ 连续走';}
+  function stop(){clearInterval(timer);timer=null;$('#gd-run').textContent='连续走';}
   function reset(nx){stop();x0=nx!=null?nx:x0;x=x0;trail=[x];n=0;dead=false;draw();}
-  $('#gd-run').onclick=()=>{if(timer){stop();return;}if(dead)reset();$('#gd-run').textContent='❚❚ 暂停';timer=setInterval(()=>{if(!step()||n>=120)stop();},reduce?30:260);};
+  $('#gd-run').onclick=()=>{if(timer){stop();return;}if(dead)reset();$('#gd-run').textContent='暂停';timer=setInterval(()=>{if(!step()||n>=120)stop();},reduce?30:260);};
   $('#gd-step').onclick=()=>{stop();step();};$('#gd-reset').onclick=()=>reset();
   const sl=$('#gd-lr');const setLr=()=>{lr=+sl.value;$('#gd-lrv').textContent=lr.toFixed(2);$('#gd-lrd').textContent=lr<.1?'很小：走得很慢':lr<=.8?'适中':'很大：可能乱跳';};sl.addEventListener('input',setLr);setLr();
   dragOn(cv,pt=>reset(Math.max(-4,Math.min(4,IX(pt.x)))));
@@ -163,9 +163,9 @@ function dragOn(cv,fn){
     c.strokeStyle=css('--blue');c.setLineDash([6,5]);c.lineWidth=2;c.beginPath();c.moveTo(L,Y(opt));c.lineTo(W-R,Y(opt));c.stroke();c.setLineDash([]);
     c.strokeStyle=css('--accent');c.lineWidth=3;c.beginPath();hist.forEach((v,i)=>i?c.lineTo(X(i),Y(v)):c.moveTo(X(i),Y(v)));c.stroke();
   }
-  function stop(){cancelAnimationFrame(timer);timer=null;$('#mini-run').textContent=steps?'▶ 继续训练':'▶ 开始训练';}
+  function stop(){cancelAnimationFrame(timer);timer=null;$('#mini-run').textContent=steps?'继续训练':'开始训练';}
   function run(){let k=0;const loop=()=>{for(let i=0;i<(reduce?10:1);i++)train();k++;upd();draw();if(k%15===0)sample();
-      if(hist[hist.length-1]-opt<.01||steps>=600){stop();sample();return;}timer=requestAnimationFrame(loop);};timer=requestAnimationFrame(loop);$('#mini-run').textContent='❚❚ 暂停';}
+      if(hist[hist.length-1]-opt<.01||steps>=600){stop();sample();return;}timer=requestAnimationFrame(loop);};timer=requestAnimationFrame(loop);$('#mini-run').textContent='暂停';}
   runBtn.onclick=()=>timer?stop():run();
   function resetModel(){clearModel();setup(name==='自己写'?ta.value:C[name]);}
   $('#mini-reset').onclick=resetModel;

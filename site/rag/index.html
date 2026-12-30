@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16150f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbf8f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#20201d" media="(prefers-color-scheme: dark)">
 <title>RAG · AI 是怎么回事 · lucca</title>
 <!--seo--><meta name="description" content="RAG（检索增强生成）是什么：让模型先查资料再回答，切块、向量检索和引用是怎么配合的。"><link rel="canonical" href="https://ai.lucca.top/rag/"><meta property="og:type" content="article"><meta property="og:site_name" content="AI 是怎么回事 · lucca"><meta property="og:title" content="RAG · AI 是怎么回事 · lucca"><meta property="og:description" content="RAG（检索增强生成）是什么：让模型先查资料再回答，切块、向量检索和引用是怎么配合的。"><meta property="og:url" content="https://ai.lucca.top/rag/"><meta property="og:locale" content="zh_CN"><meta property="og:image" content="https://ai.lucca.top/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI 是怎么回事 · lucca"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ai.lucca.top/og.png"><meta name="twitter:image:alt" content="AI 是怎么回事 · lucca"><!--/seo-->
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/ai.css?v=7">
+<link rel="stylesheet" href="../assets/ai.css?v=8">
+<style>@font-face{font-family:"Lucca Title";src:url(../assets/fonts/rag.woff2) format("woff2");font-weight:400;font-display:swap;ascent-override:108%;descent-override:21.5%}</style>
 <script>
 var _hmt = _hmt || [];
 (function () {
@@ -25,8 +26,8 @@ var _hmt = _hmt || [];
 </head>
 <body>
 <div class="progress" id="progress"></div>
-<div class="sbar ui" id="sbar" aria-hidden="true" inert><button id="sb-toc" aria-label="打开目录">☰ 目录</button><span id="sb-cur"></span><button id="fs-m" aria-label="缩小字号">A−</button><button id="fs-p" aria-label="放大字号">A+</button></div>
-<div class="sheet ui" id="sheet" hidden><div class="sheet-bg" id="sheet-bg"></div><div class="sheet-body" role="dialog" aria-label="目录"><div class="sheet-h"><b>目录</b><button id="sheet-x" aria-label="关闭">✕</button></div><ol id="sheet-list"></ol></div></div>
+<div class="sbar ui" id="sbar" aria-hidden="true" inert><button id="sb-toc" aria-label="打开目录">目录</button><span id="sb-cur"></span><button id="fs-m" aria-label="缩小字号">A−</button><button id="fs-p" aria-label="放大字号">A+</button></div>
+<div class="sheet ui" id="sheet" hidden><div class="sheet-bg" id="sheet-bg"></div><div class="sheet-body" role="dialog" aria-label="目录"><div class="sheet-h"><b>目录</b><button id="sheet-x" aria-label="关闭">关闭</button></div><ol id="sheet-list"></ol></div></div>
 <div class="wrap">
 <nav class="crumb"><a class="home" href="https://www.lucca.top/" aria-label="回 lucca 首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg><span>lucca</span></a><span>›</span><a href="../">AI 是怎么回事</a><span>›</span><span>第 6 篇</span></nav>
 <article id="art">
@@ -55,7 +56,7 @@ var _hmt = _hmt || [];
  <svg id="flow" viewBox="0 0 360 430" role="img" aria-label="RAG 流程图" style="max-width:520px;margin:0 auto"></svg>
  <div class="dots" id="flow-dots"></div>
  <p class="pipe-cap" id="flow-cap"></p>
- <div class="row"><button class="pri" id="flow-play">▶ 播放</button><button id="flow-next">下一步</button></div>
+ <div class="row"><button class="pri" id="flow-play">播放</button><button id="flow-next">下一步</button></div>
 </div>
 
 <h2 id="s3"><span class="k">03</span>切块：资料要切成多大</h2>
@@ -88,7 +89,7 @@ var _hmt = _hmt || [];
  <div class="lbl" id="rg-plbl">拼好送进模型的提示词：</div>
  <div class="rawbox" id="rg-prompt"></div>
  <div class="msg b" id="rg-ans" style="max-width:100%"></div>
- <p class="lbl">⚠️ 玩具：检索按「问题和资料共享多少个相邻两字」算相似度（相当于简化的关键词搜索）；打开「懂意思」会先用一张小同义词表把「狗」换成「宠物」等，模拟向量检索懂得近义词的效果。回答由程序从命中的资料里摘取，用来示意「照着资料答」；关掉 RAG 时的回答是我们手写的典型幻觉。</p>
+ <p class="lbl limit"><b>示意模型</b>玩具：检索按「问题和资料共享多少个相邻两字」算相似度（相当于简化的关键词搜索）；打开「懂意思」会先用一张小同义词表把「狗」换成「宠物」等，模拟向量检索懂得近义词的效果。回答由程序从命中的资料里摘取，用来示意「照着资料答」；关掉 RAG 时的回答是我们手写的典型幻觉。</p>
 </div>
 
 <h2 id="s5"><span class="k">05</span>RAG 还是微调？</h2>
@@ -133,7 +134,7 @@ var _hmt = _hmt || [];
 </article>
 <footer>© <span id="y"></span> lucca.top</footer>
 </div>
-<script src="../assets/common.js?v=5"></script>
-<script src="rag.js?v=4"></script>
+<script src="../assets/common.js?v=6"></script>
+<script src="rag.js?v=5"></script>
 </body>
 </html>

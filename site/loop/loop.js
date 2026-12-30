@@ -6,7 +6,7 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 /* ① 循环动画 */
 (function(){
   const svg=$('#cyc');
-  const N=[[180,48,'💭 想','下一步做什么'],[300,165,'🔧 做','调用一个工具'],[180,282,'👀 看','读工具结果'],[60,165,'✅ 做完了？','检查目标']];
+  const N=[[180,48,'想','下一步做什么'],[300,165,'做','调用一个工具'],[180,282,'看','读工具结果'],[60,165,'做完了？','检查目标']];
   const CAP=['① 想：模型读完整段上下文（任务、计划、之前所有结果），决定下一步做什么。','② 做：它输出一张工具调用申请单，程序替它执行（上一篇讲的就是这一步）。','③ 看：程序把工具结果贴回上下文。这就是「观察」，智能体对世界的了解全靠它。','④ 检查：任务完成了吗？没完成就回到「想」，再转一圈；完成了就跳出循环。','⑤ 跳出：模型不再调用工具，而是直接写出最终回答交给你。也可能因为步数用完、卡住而被叫停。'];
   let h=`<defs><marker id="ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>`;
   const arcs=[['M232 62 Q300 80 304 128'],['M300 202 Q296 262 236 274'],['M124 274 Q64 262 60 202'],['M60 128 Q64 80 126 62']];
@@ -21,9 +21,9 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
     for(let i=0;i<4;i++)$('#ce'+i).style.opacity=(k<4&&i===k)?1:.25;
     $('#ce4').style.opacity=k===4?1:.25;$('#cex').setAttribute('fill',k===4?'var(--green)':'var(--sub)');$('#cround').textContent='第 '+round+' 圈';
     dots.forEach((d,i)=>d.classList.toggle('on',i===k));$('#cyc-cap').textContent=CAP[k];}
-  function stop(){if(timer){clearInterval(timer);timer=null;}$('#cyc-play').textContent='▶ 播放';}
+  function stop(){if(timer){clearInterval(timer);timer=null;}$('#cyc-play').textContent='播放';}
   let seq=[0,1,2,3,0,1,2,3,4],si=0;
-  $('#cyc-play').onclick=()=>{if(timer){stop();return;}si=0;round=1;show(0);$('#cyc-play').textContent='❚❚ 暂停';
+  $('#cyc-play').onclick=()=>{if(timer){stop();return;}si=0;round=1;show(0);$('#cyc-play').textContent='暂停';
     timer=setInterval(()=>{si++;if(si>=seq.length){stop();return;}if(seq[si]===0)round++;show(seq[si]);},1900);};
   $('#cyc-next').onclick=()=>{stop();show((s+1)%CAP.length);};
   svg.onclick=()=>{stop();show((s+1)%CAP.length);};
@@ -66,10 +66,10 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
       ev.push({...e,n:++used});
     }}
   let plan=[],st=[],facts=[],used=0;
-  function pad(){const p=$('#ag-pad');let h='<h4>📋 草稿本 · 计划</h4><ul>'+(plan.length?plan.map((t,i)=>'<li class="'+(st[i]||'')+'">'+esc(t)+'</li>').join(''):'<li>（还没列）</li>')+'</ul>';
-    h+='<h4 style="margin-top:8px">📌 已知事实</h4><ul class="facts">'+(facts.length?facts.map(t=>'<li>'+esc(t)+'</li>').join(''):'<li>（暂无）</li>')+'</ul>';
-    h+='<h4 style="margin-top:8px">🔢 步数 '+used+' / '+B+'</h4><div class="meter">'+Array.from({length:B},(_,i)=>'<i class="'+(i<used?'u':'')+'"></i>').join('')+'</div>';p.innerHTML=h;}
-  const LB={th:'💭 想法',act:'🔧 行动',obs:'👀 观察',err:'⚠️ 观察：出错',end:'✅ 做完了：最终回答',stop:'⏹ 停下'};
+  function pad(){const p=$('#ag-pad');let h='<h4>草稿本 · 计划</h4><ul>'+(plan.length?plan.map((t,i)=>'<li class="'+(st[i]||'')+'">'+esc(t)+'</li>').join(''):'<li>（还没列）</li>')+'</ul>';
+    h+='<h4 style="margin-top:8px">已知事实</h4><ul class="facts">'+(facts.length?facts.map(t=>'<li>'+esc(t)+'</li>').join(''):'<li>（暂无）</li>')+'</ul>';
+    h+='<h4 style="margin-top:8px">步数 '+used+' / '+B+'</h4><div class="meter">'+Array.from({length:B},(_,i)=>'<i class="'+(i<used?'u':'')+'"></i>').join('')+'</div>';p.innerHTML=h;}
+  const LB={th:'想法',act:'行动',obs:'观察',err:'观察：出错',end:'做完了：最终回答',stop:'停下'};
   function next(scroll){if(step>=ev.length)return;const e=ev[step++];
     if(e.plan){plan=e.plan;st=[];}if(e.replan){plan=e.replan;st=st.slice(0,1);}if(e.mark)st[e.mark[0]]=e.mark[1];
     if(e.fact)facts.push(e.fact);if(e.unfact)facts=facts.filter(x=>x!==e.unfact);if(e.n)used=e.n;
@@ -78,7 +78,7 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
     const log=$('#ag-log');log.append(d);log.scrollTop=log.scrollHeight;pad();upd();}
   function upd(){const done=step>=ev.length;$('#ag-next').textContent=done?'完成 ✓':'下一步';$('#ag-next').disabled=done;$('#ag-all').disabled=done;}
   function reset(){[...$('#ag-f').children].forEach(b=>b.classList.toggle('on',b.dataset.k===f));$('#ag-log').innerHTML='';plan=[];st=[];facts=[];used=0;step=0;build();
-    const d=el('div','sc');d.innerHTML='<small>🙋 任务</small>这周六我想下午去南山塔看日落，帮我算一下几点从公司出发，别淋雨。';$('#ag-log').append(d);pad();upd();}
+    const d=el('div','sc');d.innerHTML='<small>任务</small>这周六我想下午去南山塔看日落，帮我算一下几点从公司出发，别淋雨。';$('#ag-log').append(d);pad();upd();}
   $('#ag-b').oninput=e=>{B=+e.target.value;$('#ag-bv').textContent=B;reset();};
   $('#ag-next').onclick=()=>next(true);$('#ag-all').onclick=()=>{while(step<ev.length)next(false);};$('#ag-reset').onclick=reset;
   reset();
@@ -98,7 +98,7 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
     <text x="330" y="124" text-anchor="end" font-size="10" fill="var(--sub)">100 步</text><text x="32" y="124" font-size="10" fill="var(--sub)">1</text>
     <path d="${b}" fill="none" stroke="var(--blue)" stroke-width="1.6" stroke-dasharray="4 3"/><path d="${a}" fill="none" stroke="var(--accent)" stroke-width="2"/>
     <line x1="${X(n)}" y1="14" x2="${X(n)}" y2="110" stroke="var(--sub)" stroke-dasharray="2 3"/><circle cx="${X(n)}" cy="${Y(Math.pow(p,n))}" r="4.5" fill="var(--accent)"/>
-    <text x="200" y="28" font-size="10.5" fill="var(--accent)">— 不会自己改错</text><text x="200" y="42" font-size="10.5" fill="var(--blue)">- - 能改正一半的错</text>`;}
+    <text x="200" y="24" font-size="10.5" fill="var(--accent)">— 不会自己改错</text><text x="200" y="44" font-size="10.5" fill="var(--blue)">- - 能改正一半的错</text>`;}
   P.oninput=run;Nn.oninput=run;run();
 })();
 
@@ -122,7 +122,7 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
   const fill=(box,arr,bad)=>{box.innerHTML='';arr.forEach((x,i)=>{if(x==='→'||x==='/'){box.append(el('em',null,x));return;}const s=el('span',(bad!=null&&i===bad)?'bad':'',x);box.append(s);});};
   function run(){[...$('#wf-t').children].forEach((b,i)=>b.classList.toggle('on',i===k));const o=T[k];
     fill($('#wf-a'),o.a,o.bad);fill($('#wf-b'),o.b);
-    $('#wf-tab').innerHTML='<tr><th></th><th>工作流'+(o.w===0?' 👍':'')+'</th><th>智能体'+(o.w===1?' 👍':'')+'</th></tr>'+o.r.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('');
+    $('#wf-tab').innerHTML='<tr><th></th><th>工作流'+(o.w===0?'（更适合）':'')+'</th><th>智能体'+(o.w===1?'（更适合）':'')+'</th></tr>'+o.r.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('');
     $('#wf-cap').innerHTML='<b>'+(o.w===0?'更适合：工作流。':'更适合：智能体。')+'</b>'+esc(o.cap);}
   run();
 })();

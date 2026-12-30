@@ -12,7 +12,7 @@ async function serve(t) {
   const csp = execFileSync('python3', ['-B', '-c', 'from scripts.upload_oss import CSP; print(CSP)'],
     { cwd: resolve(__dirname, '../..'), encoding: 'utf8' }).trim();
   const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript',
-    '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.png': 'image/png' };
+    '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.png': 'image/png', '.woff2': 'font/woff2' };
   const server = createServer(async (req, res) => {
     const path = new URL(req.url, 'http://localhost').pathname;
     const file = resolve(root, '.' + path + (path.endsWith('/') ? 'index.html' : ''));
@@ -58,7 +58,8 @@ const graphics = {
   llm: ['pipe', 'emb'], pretrain: ['loss-cv', 'gd-cv', 'mini-cv'],
   hallucination: ['exam-cv'], rag: ['flow'], reasoning: ['tk-fig', 'sc-cv', 'rl-cv'],
   small: ['q-cv', 'mem-fig'], tools: ['flow'], loop: ['cyc', 'cp-svg'],
-  'context-eng': ['lim-svg'], mcp: ['mx-a', 'mx-b'],
+  'context-eng': ['lim-svg', 'method-write', 'method-select', 'method-compress', 'method-isolate'],
+  mcp: ['mx-a', 'mx-b'],
 };
 const paths = Object.keys(controls).map(slug => '/' + slug + '/');
 
@@ -208,11 +209,20 @@ test('stamped site under production CSP', { timeout: 120000 }, async t => {
         await navigate(path);
         assert.equal(await evaluate('innerWidth'), width);
         assert.ok(await evaluate("document.querySelector('link[rel=stylesheet]').href.match(/\\.[a-f0-9]{8}\\.css$/) !== null"));
+        const fonts = await evaluate("performance.getEntriesByType('resource').filter(r => r.name.endsWith('.woff2')).map(r => r.name)");
+        assert.equal(fonts.length, 1);
+        const slug = path.split('/')[1] || 'index';
+        assert.equal(new URL(fonts[0]).origin, origin);
+        assert.match(new URL(fonts[0]).pathname, new RegExp('^/assets/fonts/' + slug + '\\.[a-f0-9]{8}\\.woff2$'));
+        assert.ok(await evaluate("[...document.fonts].some(f => f.family.replaceAll('\"', '') === 'Lucca Title' && f.status === 'loaded' && f.display === 'swap')"));
         if (!i) {
           assert.deepEqual(await evaluate("[...document.querySelectorAll('.list a')].map(a => a.href)"),
             paths.map(p => origin + p));
+          assert.deepEqual(await evaluate("[...document.querySelectorAll('.list')].map(ol => [ol.start, ol.children.length])"), [[1, 8], [9, 11]]);
+          assert.ok(await evaluate("[...document.querySelectorAll('.item p')].every(p => p.textContent.endsWith('？') && p.clientHeight <= parseFloat(getComputedStyle(p).lineHeight) + 1)"));
         } else {
           assert.ok(await evaluate("document.querySelector('article h1').textContent.trim()"));
+          assert.equal(await evaluate("getComputedStyle(document.querySelector('#art')).fontSize"), width < 720 ? '18px' : '19px');
           const scripts = await evaluate("[...document.querySelectorAll('script[src]')].map(s => s.src).filter(url => url.startsWith(location.origin + '/'))");
           assert.ok(scripts.length);
           for (const url of scripts) assert.match(url, /\.[a-f0-9]{8}\.js$/);
@@ -237,6 +247,20 @@ test('stamped site under production CSP', { timeout: 120000 }, async t => {
       });
     }
   }
+  await navigate('/');
+  await navigate('/llm/#nt-demo', '.preview');
+  assert.equal(await evaluate("document.querySelector('#nt-in').value"), '我想吃');
+  assert.deepEqual(await evaluate("[...document.querySelectorAll('#nt-cands button')].map(b => b.textContent)"),
+    ['火锅50%', '面条25%', '苹果25%']);
+  await evaluate("document.querySelector('#nt-t').focus()");
+  await key('ArrowLeft', 37);
+  assert.equal(await evaluate("document.querySelector('#nt-tv').textContent"), '0.9');
+  assert.notEqual(await evaluate("document.querySelector('#nt-cands .p').textContent"), '50%');
+  await click('#att-sent .att-tok:nth-child(11)');
+  assert.ok(await evaluate("document.querySelector('#att-sent .pct') && document.querySelector('#att-cap').textContent.includes('箱子')"));
+  const tokens = await evaluate("document.querySelector('#tok-out').textContent");
+  await click('#tok-presets button:nth-child(2)');
+  assert.notEqual(await evaluate("document.querySelector('#tok-out').textContent"), tokens);
   await navigate('/');
   await navigate('/llm/', '#p1 a');
   await navigate('/pretrain/', '.pn a.nx');

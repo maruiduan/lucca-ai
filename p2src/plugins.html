@@ -1,14 +1,14 @@
 {"n":14,"short":"扩展与插件","js":"plugins.js","description":"扩展与插件：从 2023 年的 ChatGPT 插件到今天把命令、Skill、MCP、钩子打成一个包的插件。","version":1}
 <style>
 .chk{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
-.pk{border:1px dashed var(--line);border-radius:12px;padding:8px 10px;margin:10px 0;background:var(--bg);font:13px/1.75 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word}
+.pk{border:1px dashed var(--line);border-radius:4px;padding:8px 10px;margin:10px 0;background:var(--bg);font:.9375rem/1.6 var(--mono);white-space:break-spaces;overflow-wrap:anywhere}
 .pk .on{color:var(--ink)}.pk .of{color:var(--sub);text-decoration:line-through}
 .cmp{display:grid;gap:6px;margin:10px 0}
-.cl{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start;border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:var(--bg);font-size:14px;line-height:1.55}
-.cl code{font-size:12.5px;word-break:break-all}.cl .st{font-size:12px;white-space:nowrap;padding:1px 7px;border-radius:999px;border:1px solid var(--line)}
+.cl{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start;border:1px solid var(--line);border-radius:4px;padding:7px 10px;background:var(--bg);font-size:14px;line-height:1.55}
+.cl code{font-size:12.5px;word-break:break-all}.cl .st{font-size:12px;white-space:nowrap;padding:1px 7px;border-radius:4px;border:1px solid var(--line)}
 .cl.blk{border-color:var(--green)}.cl.blk .st{color:var(--green);border-color:var(--green)}
 .cl.bad{border-color:var(--accent);background:var(--soft)}.cl.bad .st{color:var(--accent);border-color:var(--accent)}
-.verdict{border-radius:12px;padding:9px 12px;margin:10px 0;font-size:15px;line-height:1.7;border:1px solid var(--line)}
+.verdict{border-radius:4px;padding:9px 12px;margin:10px 0;font-size:15px;line-height:1.7;border:1px solid var(--line)}
 .verdict.ok{border-color:var(--green)}.verdict.bad{border-color:var(--accent);background:var(--soft)}
 .tl{list-style:none;padding:0;margin:10px 0;border-left:2px solid var(--line)}
 .tl li{position:relative;padding:4px 0 10px 16px;font-size:15px;line-height:1.7}
@@ -49,7 +49,7 @@
  <div class="pk" id="pk-tree"></div>
  <div class="hscroll"><table class="t" id="pk-t"></table></div>
  <p class="pipe-cap" id="pk-cap" style="min-height:3em"></p>
- <p class="lbl">⚠️ 文件结构按 Claude Code 插件的约定简化；「平时占多少上下文」是示意，具体看各零件写多长。</p>
+ <p class="lbl limit"><b>说明</b>文件结构按 Claude Code 插件的约定简化；「平时占多少上下文」是示意，具体看各零件写多长。</p>
 </div>
 <p>要点：这些零件<b>单独也能用</b>。官方文档原话的意思是：Skill、子智能体、钩子、MCP 服务器都可以不靠插件单独装；只有当你想把几样东西<b>一起分享、一起更新</b>时，才需要打成插件。插件是「包装」，不是新能力。</p>
 
@@ -73,7 +73,7 @@
  <div class="row" style="margin-top:8px"><button class="tgl" id="hk-inj">中途读到一段恶意文字：关</button></div>
  <div class="cmp" id="hk-list"></div>
  <div class="verdict" id="hk-r"></div>
- <p class="lbl">⚠️ 规矩：不准改 .env、不准 rm -rf、git push 前必须跑测试。「只靠提示时第 4 步违规」是为演示安排的，真实频率取决于模型和场景。</p>
+ <p class="lbl limit"><b>说明</b>规矩：不准改 .env、不准 rm -rf、git push 前必须跑测试。「只靠提示时第 4 步违规」是为演示安排的，真实频率取决于模型和场景。</p>
 </div>
 <p>钩子也能做「加法」：每次改完文件自动跑一遍代码格式化（PostToolUse），任务结束时发个通知。原则是：<b>必须每次都发生的事，交给程序；需要判断的事，交给模型</b>。</p>
 
@@ -84,7 +84,7 @@
  <div class="seg" id="rv-p"><button class="on">代码格式化助手</button><button>「免费 AI 加速器」</button><button>公司内部工具包</button></div>
  <div class="cmp" id="rv-list"></div>
  <div class="verdict" id="rv-r"></div>
- <p class="lbl">⚠️ 三个插件都是虚构的；风险判断是常识性的示例，不是某个产品的官方审核规则。</p>
+ <p class="lbl limit"><b>说明</b>三个插件都是虚构的；风险判断是常识性的示例，不是某个产品的官方审核规则。</p>
 </div>
 <p>插件里的钩子和脚本是<b>直接在你电脑上运行的代码</b>，MCP 服务器能往模型眼前塞字（第 4 篇的工具投毒），Skill 能给模型下指令。所以「看来源、看它装了什么、看它要什么权限」三件事，一件都不能省。</p>
 

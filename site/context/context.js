@@ -25,7 +25,7 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
       if(i<n-1){raw+=`<span class="sp">&lt;|assistant|&gt;</span>${esc(T[i][1][sys])}<span class="sp">&lt;|end|&gt;</span>\n`;len+=T[i][1][sys].length+6;}}
     raw+=`<span class="sp">&lt;|assistant|&gt;</span><b style="color:var(--accent)">← 模型从这里开始往下写</b>`;
     $('#cd-raw').innerHTML=raw;$('#cd-n').textContent=len;
-    $('#cd-next').disabled=n>=T.length;$('#cd-next').textContent=n>=T.length?'聊完了':'下一轮 ▶';
+    $('#cd-next').disabled=n>=T.length;$('#cd-next').textContent=n>=T.length?'聊完了':'下一轮';
   }
   $('#cd-next').onclick=()=>{if(n<T.length){n++;render();}};
   $('#cd-reset').onclick=()=>{n=1;render();};

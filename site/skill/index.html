@@ -4,29 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16150f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbf8f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#20201d" media="(prefers-color-scheme: dark)">
 <title>Skill · AI 是怎么回事 · lucca</title>
 <!--seo--><meta name="description" content="Agent Skill 是什么：一个带说明文件的文件夹，内容分三层、用到才读，让智能体省上下文地掌握新本事。"><link rel="canonical" href="https://ai.lucca.top/skill/"><meta property="og:type" content="article"><meta property="og:site_name" content="AI 是怎么回事 · lucca"><meta property="og:title" content="Skill · AI 是怎么回事 · lucca"><meta property="og:description" content="Agent Skill 是什么：一个带说明文件的文件夹，内容分三层、用到才读，让智能体省上下文地掌握新本事。"><meta property="og:url" content="https://ai.lucca.top/skill/"><meta property="og:locale" content="zh_CN"><meta property="og:image" content="https://ai.lucca.top/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI 是怎么回事 · lucca"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ai.lucca.top/og.png"><meta name="twitter:image:alt" content="AI 是怎么回事 · lucca"><!--/seo-->
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/ai.css?v=7">
+<link rel="stylesheet" href="../assets/ai.css?v=8">
+<style>@font-face{font-family:"Lucca Title";src:url(../assets/fonts/skill.woff2) format("woff2");font-weight:400;font-display:swap;ascent-override:108%;descent-override:21.5%}</style>
 <style>
-.stack{display:flex;height:30px;border-radius:9px;overflow:hidden;border:1px solid var(--line);background:var(--bg);margin:6px 0 2px}
+.stack{display:flex;height:30px;border-radius:4px;overflow:hidden;border:1px solid var(--line);background:var(--bg);margin:6px 0 2px}
 .stack i{display:block;height:100%;transition:width .45s ease;min-width:0}
 .blbl{font-size:13px;color:var(--sub);margin-top:8px}
 .lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--sub);margin:4px 0}
 .lg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;background:var(--c)}
 .k1{--c:#8a8476}.k2{--c:#2f6f8f}.k3{--c:#b0812a}.k4{--c:#a33a2b}
 .sk{display:grid;gap:6px;margin:10px 0}
-.ski{border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:var(--bg);font-size:14px;line-height:1.55;transition:all .3s}
+.ski{border:1px solid var(--line);border-radius:4px;padding:7px 10px;background:var(--bg);font-size:14px;line-height:1.55;transition:all .3s}
 .ski code{font-weight:600}.ski small{display:block;color:var(--sub)}
 .ski.hit{border-color:var(--green);background:var(--blue-soft)}
 .ski.wrong{border-color:var(--accent);background:var(--soft)}
 .fld{display:block;font-size:13px;color:var(--sub);margin:8px 0 3px}
-.fld input,.fld textarea{display:block;width:100%;box-sizing:border-box;margin-top:3px;font:14px/1.5 ui-monospace,Menlo,monospace;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.fld input,.fld textarea{display:block;width:100%;box-sizing:border-box;margin-top:3px;font:1rem/1.5 var(--mono)}
 .rules{list-style:none;padding:0;margin:8px 0;font-size:14px;line-height:1.7}
 .rules li.bad{color:var(--accent)}
-.verdict{border-radius:12px;padding:9px 12px;margin:10px 0;font-size:15px;line-height:1.7;border:1px solid var(--line)}
+.verdict{border-radius:4px;padding:9px 12px;margin:10px 0;font-size:15px;line-height:1.7;border:1px solid var(--line)}
 .verdict.ok{border-color:var(--green)}.verdict.bad{border-color:var(--accent);background:var(--soft)}
 </style>
 <script>
@@ -44,8 +45,8 @@ var _hmt = _hmt || [];
 </head>
 <body>
 <div class="progress" id="progress"></div>
-<div class="sbar ui" id="sbar" aria-hidden="true" inert><button id="sb-toc" aria-label="打开目录">☰ 目录</button><span id="sb-cur"></span><button id="fs-m" aria-label="缩小字号">A−</button><button id="fs-p" aria-label="放大字号">A+</button></div>
-<div class="sheet ui" id="sheet" hidden><div class="sheet-bg" id="sheet-bg"></div><div class="sheet-body" role="dialog" aria-label="目录"><div class="sheet-h"><b>目录</b><button id="sheet-x" aria-label="关闭">✕</button></div><ol id="sheet-list"></ol></div></div>
+<div class="sbar ui" id="sbar" aria-hidden="true" inert><button id="sb-toc" aria-label="打开目录">目录</button><span id="sb-cur"></span><button id="fs-m" aria-label="缩小字号">A−</button><button id="fs-p" aria-label="放大字号">A+</button></div>
+<div class="sheet ui" id="sheet" hidden><div class="sheet-bg" id="sheet-bg"></div><div class="sheet-body" role="dialog" aria-label="目录"><div class="sheet-h"><b>目录</b><button id="sheet-x" aria-label="关闭">关闭</button></div><ol id="sheet-list"></ol></div></div>
 <div class="wrap">
 <nav class="crumb"><a class="home" href="https://www.lucca.top/" aria-label="回 lucca 首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg><span>lucca</span></a><span>›</span><a href="../">AI 是怎么回事</a><span>›</span><span>第 13 篇</span></nav>
 <article id="art">
@@ -118,7 +119,7 @@ description: 按市场部格式撰写周报。用户提到"周报"、
  <div class="lg"><span class="k1">其他上下文</span><span class="k2">Skill 封面</span><span class="k3">Skill 正文</span><span class="k4">附件</span></div>
  <div class="kpis"><div class="kpi">全部塞进去<b id="pd-x">—</b></div><div class="kpi">渐进披露<b class="ac" id="pd-y">—</b></div></div>
  <p class="pipe-cap" id="pd-cap" style="min-height:3em"></p>
- <p class="lbl">⚠️ 示意数字：每个封面按规范说的约 100 token，正文按 3000 token、参考资料按 4000 token 估，其他上下文按 20K、窗口按 200K。</p>
+ <p class="lbl limit"><b>说明</b>示意数字：每个封面按规范说的约 100 token，正文按 3000 token、参考资料按 4000 token 估，其他上下文按 20K、窗口按 200K。</p>
 </div>
 <p>这意味着 Skill 可以装很多而几乎不占地方，单个 Skill 也可以带很多资料，因为没用到的部分不花钱。Anthropic 原文举的例子是 PDF 技能：<code>SKILL.md</code> 讲常用操作，填表这种少见的需求单独放在 <code>forms.md</code>，只有用户要填表时才读。</p>
 
@@ -130,7 +131,7 @@ description: 按市场部格式撰写周报。用户提到"周报"、
  <div class="row" style="margin-top:8px"><button class="tgl" id="tr-vague">description 写得含糊：关</button></div>
  <div class="sk" id="tr-list"></div>
  <div class="verdict" id="tr-r"></div>
- <p class="lbl">⚠️ 这里用「请求和描述有没有共同的关键词」来模拟模型的判断，真实模型理解得更灵活，但「描述含糊就容易选错或不选」这一点是一样的。</p>
+ <p class="lbl limit"><b>说明</b>这里用「请求和描述有没有共同的关键词」来模拟模型的判断，真实模型理解得更灵活，但「描述含糊就容易选错或不选」这一点是一样的。</p>
 </div>
 <p>规范给的建议正是如此：description 要同时写「做什么」和「什么时候用」，并带上用户可能说的关键词。</p>
 
@@ -138,14 +139,14 @@ description: 按市场部格式撰写周报。用户提到"周报"、
 <p>下面是一个按规范检查封面的小工具，改改看哪些写法不合格：</p>
 <div class="demo" id="ed-demo">
  <div class="demo-h"><b>小实验 ③：检查 SKILL.md 的封面</b><span class="badge">按规范校验</span></div>
- <label class="fld">name<input id="ed-name" value="Weekly_Report" autocomplete="off" spellcheck="false"></label>
+ <label class="fld">name<input type="text" id="ed-name" value="Weekly_Report" autocomplete="off" spellcheck="false"></label>
  <label class="fld">description<textarea id="ed-desc" rows="3">写周报</textarea></label>
  <div class="seg" id="ed-pre"><button>试试合格的</button><button>连字符开头</button><button>两个连字符</button></div>
  <ul class="rules" id="ed-rules"></ul>
  <div class="verdict" id="ed-r"></div>
 </div>
 <p>规范还要求 name 和文件夹名一致。写正文时的经验：只写模型<b>不知道</b>的东西（你们的规矩、具体步骤、容易出错的地方），别教它「什么是周报」；长的参考资料拆到单独文件里，正文里写清楚「什么情况下去读哪个文件」。</p>
-<p class="lbl">⚠️ Skill 里可以放脚本，装一个来路不明的 Skill 等于让智能体运行别人的代码、听别人的指令。和 MCP 服务器一样，只装可信来源的。</p>
+<p class="lbl limit"><b>注意</b>Skill 里可以放脚本，装一个来路不明的 Skill 等于让智能体运行别人的代码、听别人的指令。和 MCP 服务器一样，只装可信来源的。</p>
 
 <h2 id="s6"><span class="k">06</span>Skill、MCP、提示词、子智能体怎么选</h2>
 <p>它们经常一起出现，但解决的问题不同：</p>
@@ -185,7 +186,7 @@ description: 按市场部格式撰写周报。用户提到"周报"、
 </article>
 <footer>© <span id="y"></span> lucca.top</footer>
 </div>
-<script src="../assets/common.js?v=5"></script>
-<script src="skill.js?v=1"></script>
+<script src="../assets/common.js?v=6"></script>
+<script src="skill.js?v=2"></script>
 </body>
 </html>

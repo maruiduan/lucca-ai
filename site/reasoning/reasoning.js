@@ -40,7 +40,7 @@ function segs(box,items,cur,cb){items.forEach(([k,n])=>{const b=el('button',k===
   function once(){if(mode==='one'){let r=Math.random();for(const [w,p] of ONE){r-=p;if(r<=0)return w==='其他'?WRONG[Math.floor(Math.random()*WRONG.length)]:w;}return '1081';}
     let ok=true;for(const s of STEPS)if(Math.random()>s.p)ok=false;return ok?'1081':WRONG[Math.floor(Math.random()*WRONG.length)];}
   $('#cot-run').onclick=()=>{const v=$('#cot-vote');v.innerHTML='';let c=0;
-    for(let i=0;i<20;i++){const a=once();const ok=a==='1081';c+=ok;const s=el('span',ok?'ok':'no',ok?'✓':'✗');s.title=a;s.style.animationDelay=(i*40)+'ms';v.append(s);}
+    for(let i=0;i<20;i++){const a=once();const ok=a==='1081';c+=ok;const s=el('span',ok?'ok':'no',ok?'✓':'✗');s.title=a;v.append(s);}
     $('#cot-cap').textContent=mode==='one'?`20 遍里答对 ${c} 遍（按设定，期望约 ${Math.round(.4*20)} 遍）。每次的错答都写得同样肯定。`:`20 遍里答对 ${c} 遍（按设定，期望约 ${Math.round(pStep*20)} 遍）。每一步都简单，错的机会就少。`;};
   segs($('#cot-mode'),[['one','一口气答'],['step','分步写']],mode,k=>{mode=k;render();});
   render();
@@ -68,7 +68,7 @@ function segs(box,items,cur,cb){items.forEach(([k,n])=>{const b=el('button',k===
   sp.addEventListener('input',render);sn.addEventListener('input',render);
   cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*cv.width;const n=1+(x-46)/(cv.width-60)*24;sn.value=Math.max(0,Math.min(12,Math.round((n-1)/2)));render();});
   $('#sc-run').onclick=()=>{const p=sp.value/100,N=2*sn.value+1;const v=$('#sc-vote');v.innerHTML='';let k=0;
-    for(let i=0;i<N;i++){const ok=Math.random()<p;k+=ok;const s=el('span',ok?'ok':'no',ok?'✓':'✗');s.style.animationDelay=(i*40)+'ms';v.append(s);}
+    for(let i=0;i<N;i++){const ok=Math.random()<p;k+=ok;const s=el('span',ok?'ok':'no',ok?'✓':'✗');v.append(s);}
     const win=k>N/2;$('#sc-cap').textContent=`这次 ${N} 票里 ${k} 票对、${N-k} 票错，多数投票的结果：${win?'答对 ✓':'答错 ✗'}。多点几次，答对的比例会接近上面的 ${(maj(p,N)*100).toFixed(1)}%。`;};
   render();
 })();
@@ -87,7 +87,7 @@ function segs(box,items,cur,cb){items.forEach(([k,n])=>{const b=el('button',k===
     picks.forEach((a,g)=>{const A=rw[g]-mean;for(let i=0;i<4;i++)grad[i]+=A*((i===a?1:0)-p[i])/G;});
     for(let i=0;i<4;i++)th[i]+=ETA*grad[i];
     hist.push(stat(pi()));
-    const v=$('#rl-vote');v.innerHTML='';picks.forEach((a,g)=>{const s=el('span',rw[g]?'ok':'no',String(a+1));s.title=S[a].n;s.style.animationDelay=(g*40)+'ms';v.append(s);});
+    const v=$('#rl-vote');v.innerHTML='';picks.forEach((a,g)=>{const s=el('span',rw[g]?'ok':'no',String(a+1));s.title=S[a].n;v.append(s);});
     const ok=rw.reduce((a,b)=>a+b,0);
     render(`第 ${hist.length-1} 轮：8 遍里答对 ${ok} 遍（方块里的数字是用了第几种习惯）。${mean===0||mean===1?'这 8 遍全对或全错，没有可比的，这一轮不更新。':'答对的那几遍所用的习惯被加强了。'}`);}
   function plot(){const W=cv.width,H=cv.height,L=40,R2=40,T=12,B=26;c.clearRect(0,0,W,H);

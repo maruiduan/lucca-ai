@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16150f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbf8f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#20201d" media="(prefers-color-scheme: dark)">
 <title>什么是 LLM · AI 是怎么回事 · lucca</title>
 <!--seo--><meta name="description" content="什么是大语言模型（LLM）？用互动小实验讲清楚它为什么本质上是一台很会「猜下一个字」的机器。"><link rel="canonical" href="https://ai.lucca.top/llm/"><meta property="og:type" content="article"><meta property="og:site_name" content="AI 是怎么回事 · lucca"><meta property="og:title" content="什么是 LLM · AI 是怎么回事 · lucca"><meta property="og:description" content="什么是大语言模型（LLM）？用互动小实验讲清楚它为什么本质上是一台很会「猜下一个字」的机器。"><meta property="og:url" content="https://ai.lucca.top/llm/"><meta property="og:locale" content="zh_CN"><meta property="og:image" content="https://ai.lucca.top/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI 是怎么回事 · lucca"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ai.lucca.top/og.png"><meta name="twitter:image:alt" content="AI 是怎么回事 · lucca"><!--/seo-->
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/ai.css?v=7">
+<link rel="stylesheet" href="../assets/ai.css?v=8">
+<style>@font-face{font-family:"Lucca Title";src:url(../assets/fonts/llm.woff2) format("woff2");font-weight:400;font-display:swap;ascent-override:108%;descent-override:21.5%}</style>
 <script>
 var _hmt = _hmt || [];
 (function () {
@@ -25,8 +26,8 @@ var _hmt = _hmt || [];
 </head>
 <body>
 <div class="progress" id="progress"></div>
-<div class="sbar ui" id="sbar" aria-hidden="true" inert><button id="sb-toc" aria-label="打开目录">☰ 目录</button><span id="sb-cur"></span><button id="fs-m" aria-label="缩小字号">A−</button><button id="fs-p" aria-label="放大字号">A+</button></div>
-<div class="sheet ui" id="sheet" hidden><div class="sheet-bg" id="sheet-bg"></div><div class="sheet-body" role="dialog" aria-label="目录"><div class="sheet-h"><b>目录</b><button id="sheet-x" aria-label="关闭">✕</button></div><ol id="sheet-list"></ol></div></div>
+<div class="sbar ui" id="sbar" aria-hidden="true" inert><button id="sb-toc" aria-label="打开目录">目录</button><span id="sb-cur"></span><button id="fs-m" aria-label="缩小字号">A−</button><button id="fs-p" aria-label="放大字号">A+</button></div>
+<div class="sheet ui" id="sheet" hidden><div class="sheet-bg" id="sheet-bg"></div><div class="sheet-body" role="dialog" aria-label="目录"><div class="sheet-h"><b>目录</b><button id="sheet-x" aria-label="关闭">关闭</button></div><ol id="sheet-list"></ol></div></div>
 <div class="wrap">
 <nav class="crumb"><a class="home" href="https://www.lucca.top/" aria-label="回 lucca 首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg><span>lucca</span></a><span>›</span><a href="../">AI 是怎么回事</a><span>›</span><span>第 1 篇</span></nav>
 
@@ -90,7 +91,7 @@ var _hmt = _hmt || [];
  <svg id="pipe" viewBox="0 0 640 330" role="img" aria-label="token 流经模型的示意动画"></svg>
  <div class="dots" id="pipe-dots"></div>
  <p id="pipe-cap" class="pipe-cap"></p>
- <div class="row"><button class="pri" id="pipe-play">▶ 播放</button><button id="pipe-step">下一步</button></div>
+ <div class="row"><button class="pri" id="pipe-play">播放</button><button id="pipe-step">下一步</button></div>
  <p class="lbl">点图或左右滑动也能切换步骤。图中的数字和概率是为了演示而编的。</p>
 </div>
 <p>下面我们按顺序把每一步拆开，每一步都配一个能动手的小实验。</p>
@@ -100,7 +101,7 @@ var _hmt = _hmt || [];
 <p>为什么不按字或按词切？按字母切太碎，句子会变得特别长；按整词切，词表又会无穷大，碰到新词就傻眼。所以真实模型用一种叫 <b>BPE</b> 的方法，从大量文字里统计出最常一起出现的片段作为 token：常见的词整块保留，罕见的词拆成几块。比如 3Blue1Brown 的例子里，英文 cleverest 被切成了 cle / ve / rest 三块。</p>
 <div class="demo" id="tok-demo">
  <div class="demo-h"><b>小实验 ①：看看一句话被切成几块</b><span class="badge">玩具切分器</span></div>
- <textarea id="tok-in" rows="2">今天天气很好，我们去公园散步吧。</textarea>
+ <textarea aria-label="要切分的句子" id="tok-in" rows="2">今天天气很好，我们去公园散步吧。</textarea>
  <div class="row" id="tok-presets"></div>
  <div class="chips" id="tok-out"></div>
  <div class="stat" id="tok-stat"></div>
@@ -159,18 +160,18 @@ var _hmt = _hmt || [];
  <div class="demo-h"><b>小实验 ④：亲手当一回大模型</b><span class="badge">玩具模型</span></div>
  <p class="lbl" style="margin-bottom:8px">选一个开头，或者自己输入。下面会列出候选的下一个词和概率，<b>点一个就接上去</b>，接着再猜。</p>
  <div class="row" id="nt-presets"></div>
- <input type="text" id="nt-in" placeholder="自己输入半句话，比如：我想吃" autocomplete="off">
+ <input type="text" id="nt-in" aria-label="句子开头" placeholder="自己输入半句话，比如：我想吃" autocomplete="off">
  <div class="ctx" id="nt-ctx" aria-live="polite"></div>
  <div class="lbl" id="nt-info" style="margin-top:6px"></div>
  <div class="cands" id="nt-cands"></div>
- <div class="row"><button class="pri" id="nt-sample">🎲 按概率抽一个</button><button id="nt-auto">自动写到句号</button><button id="nt-undo">退一步</button></div>
+ <div class="row"><button class="pri" id="nt-sample">按概率抽一个</button><button id="nt-auto">自动写到句号</button><button id="nt-undo">退一步</button></div>
  <div class="temp-wrap">
   <div class="temp-row"><span>温度 <span class="temp-val" id="nt-tv">1.0</span></span><span id="nt-tdesc">正常</span></div>
   <input type="range" id="nt-t" min="0.1" max="2" step="0.1" value="1" aria-label="温度">
   <div class="temp-row"><span>0.1 稳重</span><span>2.0 放飞</span></div>
   <div class="row" id="nt-tq"><span class="lbl">快速设：</span><button data-t="0.2">0.2</button><button data-t="1">1.0</button><button data-t="1.8">1.8</button></div>
  </div>
- <p class="lbl" style="margin-top:10px">⚠️ 这是一个<b>玩具模型</b>：它只在约 70 句我们手写的短句上「数次数」（三元语法 n-gram），最多只看前 2 个词（黄色高亮的部分），分数就是出现次数的对数。真实的大模型用的是前面讲的 Transformer，词表有几万个 token，能看前面成千上万个 token，但「出概率、按温度抽一个、接上再猜」这个流程是一样的。</p>
+ <p class="lbl limit"><b>示意模型</b>这是一个<b>玩具模型</b>：它只在约 70 句我们手写的短句上「数次数」（三元语法 n-gram），最多只看前 2 个词（黄色高亮的部分），分数就是出现次数的对数。真实的大模型用的是前面讲的 Transformer，词表有几万个 token，能看前面成千上万个 token，但「出概率、按温度抽一个、接上再猜」这个流程是一样的。</p>
 </div>
 <p>多玩几次，你大概会发现：</p>
 <ul>
@@ -228,6 +229,7 @@ var _hmt = _hmt || [];
 </article>
 <footer>© <span id="y"></span> lucca.top</footer>
 </div>
-<script src="llm.js?v=5"></script>
+<script src="../assets/common.js?v=6"></script>
+<script src="llm.js?v=6"></script>
 </body>
 </html>

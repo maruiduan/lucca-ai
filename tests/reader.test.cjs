@@ -5,25 +5,44 @@ const path=require('node:path');
 const {JSDOM}=require('jsdom');
 const root=path.resolve(__dirname,'..');
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-function page(slug,storage,reducedMotion=false){
+function page(slug,storage,reducedMotion=false,wide=false){
   const dom=new JSDOM(fs.readFileSync(path.join(root,'site',slug,'index.html'),'utf8'),{url:'https://ai.lucca.top/'+slug+'/',runScripts:'outside-only',pretendToBeVisual:true});
   const w=dom.window;
-  w.matchMedia=()=>({matches:reducedMotion});
+  w.matchMedia=query=>({matches:query.includes('min-width')?wide:reducedMotion});
   if(storage==='denied')Object.defineProperty(w,'localStorage',{get(){throw new Error('Storage disabled');}});
   else if(storage!=null)w.localStorage.setItem('ai-fs',storage);
-  const scripts=slug==='llm'?['llm/llm.js']:['assets/common.js'];
+  const scripts=['assets/common.js'];
+  if(slug==='llm')scripts.push('llm/llm.js');
   for(const script of scripts)w.eval(fs.readFileSync(path.join(root,'site',script),'utf8'));
   return dom;
 }
 for(const slug of ['pretrain','llm']){
  test(slug+': disabled storage preserves reader controls',async()=>{
    const dom=page(slug,'denied');try{
-    const d=dom.window.document;d.querySelector('#fs-p').click();assert.equal(d.querySelector('#art').style.fontSize,'18px');
+    const d=dom.window.document;d.querySelector('#fs-p').click();assert.equal(d.querySelector('#art').style.fontSize,'1.1875rem');
     d.querySelector('#sb-toc').click();await wait(30);assert.equal(d.querySelector('#sheet').hidden,false);
    }finally{dom.window.close();}
  });
  test(slug+': invalid font preferences recover, bounded size remains usable',()=>{
-   const dom=page(slug,'garbage');try{const d=dom.window.document;assert.equal(d.querySelector('#art').style.fontSize,'17px');d.querySelector('#fs-p').click();assert.equal(d.querySelector('#art').style.fontSize,'18px');for(let i=0;i<10;i++)d.querySelector('#fs-p').click();assert.equal(d.querySelector('#art').style.fontSize,'22px');}finally{dom.window.close();}
+   const dom=page(slug,'garbage',false,true);try{
+    const d=dom.window.document, article=d.querySelector('#art');
+    assert.equal(article.style.fontSize,''); // Keep the responsive CSS default.
+    d.querySelector('#fs-p').click();
+    assert.equal(article.style.fontSize,'1.25rem');
+    for(let i=0;i<10;i++)d.querySelector('#fs-p').click();
+    assert.equal(article.style.fontSize,'1.375rem');
+    assert.equal(dom.window.localStorage.getItem('ai-fs'),'22');
+    for(let i=0;i<10;i++)d.querySelector('#fs-m').click();
+    assert.equal(article.style.fontSize,'0.875rem');
+   }finally{dom.window.close();}
+ });
+ test(slug+': existing reader sizes survive the switch to rem',()=>{
+   const dom=page(slug,'17');try{
+    const d=dom.window.document;
+    assert.equal(d.querySelector('#art').style.fontSize,'1.0625rem');
+    d.querySelector('#fs-p').click();
+    assert.equal(dom.window.localStorage.getItem('ai-fs'),'18');
+   }finally{dom.window.close();}
  });
  test(slug+': reopened drawer survives old close timer; Escape restores overflow/focus',async()=>{
    const dom=page(slug);try{
