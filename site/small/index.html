@@ -27,7 +27,7 @@ var _hmt = _hmt || [];
 <body>
 <div class="progress" id="progress"></div>
 <div class="sbar ui" id="sbar" aria-hidden="true" inert><button id="sb-toc" aria-label="打开目录">目录</button><span id="sb-cur"></span><button id="fs-m" aria-label="缩小字号">A−</button><button id="fs-p" aria-label="放大字号">A+</button></div>
-<div class="sheet ui" id="sheet" hidden><div class="sheet-bg" id="sheet-bg"></div><div class="sheet-body" role="dialog" aria-label="目录"><div class="sheet-h"><b>目录</b><button id="sheet-x" aria-label="关闭">关闭</button></div><ol id="sheet-list"></ol></div></div>
+<div class="sheet ui" id="sheet" hidden><div class="sheet-bg" id="sheet-bg"></div><div class="sheet-body" role="dialog" aria-label="目录"><div class="sheet-h"><b>目录</b><button id="sheet-x">关闭</button></div><ol id="sheet-list"></ol></div></div>
 <div class="wrap">
 <nav class="crumb"><a class="home" href="https://www.lucca.top/" aria-label="回 lucca 首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg><span>lucca</span></a><span>›</span><a href="../">AI 是怎么回事</a><span>›</span><span>第 8 篇</span></nav>
 <article id="art">
@@ -127,7 +127,7 @@ var _hmt = _hmt || [];
 
 <h2 id="s6"><span class="k">06</span>第一部分回顾</h2>
 <p>到这里，「大模型本身」就讲完了。一张地图串起来：</p>
-<ol class="steps">
+<ol class="steps" role="list">
 <li><a href="../llm/">什么是 LLM</a>：一个预测下一个 token 的函数。</li>
 <li><a href="../pretrain/">预训练</a>：读海量文字，学会「像人那样写」。</li>
 <li><a href="../posttrain/">后训练</a>：用示范和偏好，把它变成乐于助人的助手。</li>
@@ -140,7 +140,7 @@ var _hmt = _hmt || [];
 <p>第二部分会从「模型」走向「智能体」：让模型调用工具、自己规划多步任务，以及 MCP、Skill 这些把它接入真实世界的方式。</p>
 
 <h2 id="s7"><span class="k">07</span>记住这些就够了</h2>
-<ol class="keep">
+<ol class="keep" role="list">
 <li><b>蒸馏</b>：让大模型当老师，用它的概率表或它生成的回答来训练小模型。小模型能学到大部分本事，但通常不是全部。</li>
 <li><b>量化</b>：参数个数不变，每个参数用更少的位存。8 位几乎无损，4 位是常见折中，内存需求就是「参数个数 × 每个参数的字节数」再加点余量。</li>
 <li><b>开放权重</b>的模型可以下载到本机运行、改造，但「开放权重」不等于「开源」，用之前要看许可证。</li>

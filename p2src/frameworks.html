@@ -1,6 +1,6 @@
 {"n":18,"short":"LangChain 等框架","js":"fw.js","description":"LangChain 等智能体框架替你做了什么、要付出什么代价，什么时候值得用，什么时候直接写更好。","version":1}
 <style>
-.code{font:.9375rem/1.6 var(--mono);white-space:break-spaces;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin:10px 0}
+.code{font:var(--code)/1.6 var(--mono);white-space:break-spaces;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin:10px 0}
 .code .c{color:var(--sub)}.code .k{color:var(--blue)}.code .hid{display:none;background:var(--gold-soft)}
 .code.open .hid{display:block}
 .pat{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:12px 0;min-height:90px;padding:8px;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
@@ -8,9 +8,9 @@
 .pat .n.l{border-color:var(--blue);color:var(--blue)}.pat .n.g{border-color:var(--gold)}
 .pat .a{color:var(--sub);font-size:13px}.pat .col{display:flex;flex-direction:column;gap:5px}
 .nodes{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;align-items:center}
-.nodes .n{border:1px solid var(--line);border-radius:4px;padding:6px 10px;font-size:13.5px;background:var(--bg);transition:all .3s}
+.nodes .n{border:1px solid var(--line);border-radius:4px;padding:6px 10px;font-size:var(--caption);background:var(--bg);transition:all .3s}
 .nodes .n.done{border-color:var(--green);background:var(--blue-soft)}.nodes .n.redo{border-color:var(--gold);background:var(--gold-soft)}
-.nodes .n.x{border-color:var(--accent);background:var(--soft)}.nodes .n.cp:after{content:" 已保存";font-size:.875rem;color:var(--green)}
+.nodes .n.x{border-color:var(--accent);background:var(--soft)}.nodes .n.cp:after{content:" 已保存";font-size:.875em;color:var(--green)}
 .nodes .a{color:var(--sub)}
 .qa{display:grid;gap:8px;margin:10px 0}.qa .q{font-size:14.5px}
 .verdict{border-radius:4px;padding:9px 12px;margin:10px 0;font-size:15px;line-height:1.7;border:1px solid var(--line)}
@@ -39,7 +39,7 @@
  <div class="row" style="margin-top:8px"><button class="tgl" id="cd-open">显示框架替你做的事</button></div>
  <div class="code" id="cd-box"></div>
  <p class="pipe-cap" id="cd-cap" style="min-height:3em"></p>
- <p class="lbl limit"><b>说明</b>伪代码，不对应任何一个框架的真实接口；只为说明「框架把哪些部分藏起来了」。</p>
+ <p class="lbl limit"><b>说明：</b>伪代码，不对应任何一个框架的真实接口；只为说明「框架把哪些部分藏起来了」。</p>
 </div>
 <p>大体上，框架提供这几类东西：</p>
 <ul>
@@ -80,7 +80,7 @@
  <div class="nodes" id="gp-n"></div>
  <div class="kpis"><div class="kpi">重跑的步数<b id="gp-re">—</b></div><div class="kpi">多花的模型调用<b class="ac" id="gp-cost">—</b></div></div>
  <p class="pipe-cap" id="gp-cap" style="min-height:3.2em"></p>
- <p class="lbl limit"><b>说明</b>示例流程。「重复执行已经发出去的邮件」这类副作用是真实系统里检查点要解决的典型问题。</p>
+ <p class="lbl limit"><b>说明：</b>示例流程。「重复执行已经发出去的邮件」这类副作用是真实系统里检查点要解决的典型问题。</p>
 </div>
 
 <h2 id="s5"><span class="k">05</span>框架的代价</h2>
@@ -98,11 +98,11 @@
  <div class="demo-h"><b>小实验 ④：回答四个问题</b><span class="badge">经验法则</span></div>
  <div class="qa" id="dc-q"></div>
  <div class="verdict" id="dc-r"></div>
- <p class="lbl limit"><b>说明</b>这是基于上面几篇资料整理的经验法则，不是标准答案。</p>
+ <p class="lbl limit"><b>说明：</b>这是基于上面几篇资料整理的经验法则，不是标准答案。</p>
 </div>
 
 <h2 id="s7"><span class="k">07</span>记住这些就够了</h2>
-<ol class="keep">
+<ol class="keep" role="list">
 <li>框架 = 把模型接口、工具定义、循环、状态、连接器、追踪做成现成积木。它不提供新能力，只提供方便。</li>
 <li>先分清<b>工作流</b>（代码定路线）和<b>智能体</b>（模型定路线）。能用简单的就别用复杂的。</li>
 <li>图式框架的长处是流程清楚、能存检查点、方便插入人工审批。</li>

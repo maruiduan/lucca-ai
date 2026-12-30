@@ -30,7 +30,7 @@ const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim
   function plot(t){const W=cv.width,H=cv.height,L=44,R=14,T=14,B=30;c.clearRect(0,0,W,H);
     const ts=[];for(let v=0;v<=95;v+=1)ts.push(v/100);const S=ts.map(stat);
     const lo=Math.min(-10,...S.map(s=>s.s2)),hi=80;const X=v=>L+v/.95*(W-L-R),Y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
-    c.font='12px system-ui,sans-serif';c.fillStyle=css('--sub');c.strokeStyle=css('--line');
+    c.font='12px '+css('--sans');c.fillStyle=css('--sub');c.strokeStyle=css('--line');
     [hi,40,0,lo].forEach(g=>{c.beginPath();c.moveTo(L,Y(g));c.lineTo(W-R,Y(g));c.stroke();c.fillText(Math.round(g),6,Y(g)+4);});
     [0,.25,.5,.75,.95].forEach(v=>c.fillText(Math.round(v*100)+'%',X(v)-12,H-10));
     [['s1','--blue'],['s2','--accent']].forEach(([k,col])=>{c.strokeStyle=css(col);c.lineWidth=3;c.beginPath();S.forEach((s,i)=>i?c.lineTo(X(ts[i]),Y(s[k])):c.moveTo(X(ts[i]),Y(s[k])));c.stroke();});

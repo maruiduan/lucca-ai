@@ -139,6 +139,7 @@ test('stamped site under production CSP', { timeout: 120000 }, async t => {
       clearTimeout(timer);
     }
     assert.equal(await evaluate('location.href'), origin + path);
+    // Wait for swap and the resulting layout before checking fonts or measuring text.
     await evaluate('document.fonts.ready.then(() => new Promise(r => requestAnimationFrame(() => r(true))))');
     assert.deepEqual(errors.splice(0), []);
   }
@@ -190,6 +191,25 @@ test('stamped site under production CSP', { timeout: 120000 }, async t => {
     }
   }
 
+  for (const width of [832, 1440]) {
+    await t.test(width + 'px home preview stays inside its link at 100% and 200%', async () => {
+      for (const zoom of [1, 2]) {
+        await send('Emulation.setDeviceMetricsOverride', {
+          width: width / zoom, height: 900 / zoom, deviceScaleFactor: zoom, mobile: false,
+        });
+        await navigate('/');
+        assert.ok(await evaluate(`(() => {
+          const rect = selector => document.querySelector(selector).getBoundingClientRect();
+          const brand = rect('.brand'), figure = rect('.preview-figure'), link = rect('.preview');
+          return (brand.right <= figure.left || brand.bottom <= figure.top) &&
+            rect('.crumb').bottom <= link.top && link.bottom <= rect('.parts').top &&
+            link.top <= figure.top && link.bottom >= figure.bottom &&
+            link.left <= figure.left && link.right >= figure.right;
+        })()`), 'preview bounds at ' + zoom + 'x');
+      }
+    });
+  }
+
   for (const [width, height] of [[390, 844], [430, 932]]) {
     await t.test(width + 'px /posttrain/ reward model labels', async () => {
       await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: true });
@@ -219,7 +239,10 @@ test('stamped site under production CSP', { timeout: 120000 }, async t => {
           assert.deepEqual(await evaluate("[...document.querySelectorAll('.list a')].map(a => a.href)"),
             paths.map(p => origin + p));
           assert.deepEqual(await evaluate("[...document.querySelectorAll('.list')].map(ol => [ol.start, ol.children.length])"), [[1, 8], [9, 11]]);
-          assert.ok(await evaluate("[...document.querySelectorAll('.item p')].every(p => p.textContent.endsWith('？') && p.clientHeight <= parseFloat(getComputedStyle(p).lineHeight) + 1)"));
+          assert.ok(await evaluate(`[...document.querySelectorAll('.item p')].every(p =>
+            p.textContent.endsWith('？') && p.clientHeight > 0 &&
+            p.clientHeight <= parseFloat(getComputedStyle(p).lineHeight) + 1 &&
+            p.scrollWidth <= p.clientWidth + 1)`));
         } else {
           assert.ok(await evaluate("document.querySelector('article h1').textContent.trim()"));
           assert.equal(await evaluate("getComputedStyle(document.querySelector('#art')).fontSize"), width < 720 ? '18px' : '19px');
@@ -229,9 +252,13 @@ test('stamped site under production CSP', { timeout: 120000 }, async t => {
           assert.equal(await evaluate("document.querySelector('#toc').open"), width >= 560);
           assert.ok(await evaluate(`[...document.querySelectorAll('#toc a')].length > 1 &&
             [...document.querySelectorAll('#toc a')].every(a => document.getElementById(a.hash.slice(1)))`));
-          assert.deepEqual(await evaluate("[...document.querySelectorAll('.pn a')].map(a => a.href)"),
+          assert.deepEqual(await evaluate("[...document.querySelector('.pn').children].map(a => a.href)"),
             [origin + (paths[i-2] || '/'), origin + (paths[i] || '/')]);
+          assert.ok(await evaluate(`[...document.querySelectorAll('.limit')].every(p =>
+            /^(说明|示意模型|注意)：(?!玩具)/.test(p.textContent.trim()))`));
           if (width === 320 && path === '/pretrain/') {
+            assert.equal(await evaluate("getComputedStyle(document.querySelector('#mini-text')).fontFamily"),
+              await evaluate("getComputedStyle(document.querySelector('#mini-run')).fontFamily"));
             await click('#toc summary');
             await drawer();
           }
@@ -265,5 +292,30 @@ test('stamped site under production CSP', { timeout: 120000 }, async t => {
   await navigate('/llm/', '#p1 a');
   await navigate('/pretrain/', '.pn a.nx');
   await navigate('/llm/', '.pn a:first-child');
+
+  await t.test('320px experiments with a 32px default font', async () => {
+    await send('Emulation.setDeviceMetricsOverride', { width: 320, height: 844, deviceScaleFactor: 1, mobile: true });
+    await send('Page.setFontSizes', { fontSizes: { standard: 32 } });
+    await navigate('/llm/');
+    await click('#att-sent .att-tok:nth-child(11)');
+    const gaps = await evaluate(`[...document.querySelectorAll('.att-tok .pct')].map(p =>
+      p.parentElement.getBoundingClientRect().top - p.getBoundingClientRect().bottom)`);
+    assert.ok(gaps.length && gaps.every(gap => gap > 0), 'percentages clear the tokens');
+    for (const [path, demo] of [['/mcp/', '#seq-demo'], ['/plugins/', '#hk-demo']]) {
+      await navigate(path);
+      if (path === '/mcp/') {
+        // Reveal all the messages, including the long list_issues call.
+        await evaluate("document.querySelectorAll('#seq .sq.off').forEach(() => document.querySelector('#seq-next').click())");
+        assert.ok(await evaluate("document.querySelector('#seq-next').disabled"));
+      } else {
+        await click('#hk-m button:nth-child(2)');
+      }
+      const fits = await evaluate(`(() => {
+        const el = document.querySelector('${demo}');
+        return el.scrollWidth <= el.clientWidth + 1 && document.documentElement.scrollWidth <= 320;
+      })()`);
+      assert.ok(fits, path + ' experiment fits the viewport');
+    }
+  });
   assert.deepEqual(errors, []);
 });

@@ -16,27 +16,27 @@
 .lane{text-align:center;font-size:1rem;padding:7px 2px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--sub);transition:all .25s}
 .lane.on{border-color:var(--accent);background:var(--soft);color:var(--ink);font-weight:600}
 .slog{display:flex;flex-direction:column;gap:8px;margin:10px 0;min-height:120px}
-.sc{border:1px solid var(--line);border-radius:4px;background:var(--bg);padding:8px 11px;font-size:14.5px;line-height:1.7}
-.sc small{display:block;font-size:11.5px;color:var(--sub);margin-bottom:2px}
+.sc{border:1px solid var(--line);border-radius:4px;background:var(--bg);padding:8px 11px;font-size:var(--caption);line-height:1.7}
+.sc small{display:block;font-size:.875rem;color:var(--sub);margin-bottom:2px}
 .sc.call{border-color:var(--accent)}.sc.res{border-color:var(--blue)}.sc.err{border-color:var(--accent);background:var(--soft)}
-.sc pre{margin:4px 0 0;font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:break-spaces;overflow-wrap:anywhere}
+.sc pre{margin:4px 0 0;font:var(--code)/1.6 var(--mono);white-space:break-spaces;overflow-wrap:anywhere}
 .sc .why{display:block;margin-top:4px;font-size:13px;color:var(--sub)}
 .ann{list-style:none;padding:0!important;margin:6px 0}
-.ann li{font-size:14.5px;margin:6px 0;padding-left:30px;position:relative}
-.ann li i{position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--on-fill);font:600 12px/22px system-ui;text-align:center;font-style:normal}
-.rawbox .n{display:inline-block;width:17px;height:17px;border-radius:50%;background:var(--accent);color:var(--on-fill);font:600 11px/17px system-ui;text-align:center;margin-left:4px}
+.ann li{font-size:var(--caption);margin:6px 0;padding-left:2rem;position:relative}
+.ann li i{position:absolute;left:0;top:2px;width:1.375rem;height:1.375rem;border-radius:50%;background:var(--accent);color:var(--on-fill);font:600 .875rem/1.375rem var(--mono);text-align:center;font-style:normal}
+.rawbox .n{display:inline-block;width:1.25rem;height:1.25rem;border-radius:50%;background:var(--accent);color:var(--on-fill);font:600 .875rem/1.25rem var(--mono);text-align:center;margin-left:4px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
 .sch{border:1px solid var(--line);border-radius:4px;padding:8px 10px;margin:8px 0;background:var(--bg)}
-.sch .nm{font:600 14px ui-monospace,monospace;color:var(--blue)}
-.sch textarea{width:100%;min-height:80px;margin-top:6px;font-size:15px;resize:vertical}
+.sch .nm{font:600 var(--code) var(--mono);color:var(--blue)}
+.sch textarea{min-height:5rem;margin-top:6px}
 .par{display:grid;gap:6px;margin:10px 0}
 .par .r{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:8px;font-size:13px;color:var(--sub)}
 .par .tr{position:relative;height:26px;background:var(--bg);border:1px solid var(--line);border-radius:4px;overflow:hidden}
 .par .tr span{position:absolute;top:3px;bottom:3px;border-radius:4px;font-size:11.5px;color:var(--on-fill);display:flex;align-items:center;justify-content:center;transform-origin:left;transform:scaleX(0);transition:transform .7s ease}
 .par.go .tr span{transform:scaleX(1)}
 .par .m{background:var(--accent)}.par .t{background:var(--blue)}
-#sch-bars .cand{grid-template-columns:112px 1fr 48px;gap:8px}
-#sch-bars .cand .w{font:13px ui-monospace,SFMono-Regular,Menlo,monospace}
+#sch-bars .cand{grid-template-columns:min(7rem,46%) 1fr 3.5rem;gap:8px}
+#sch-bars .cand .w{font:var(--code)/1.4 var(--mono)}
 @media (min-width:900px){.sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}}
 </style>
 <script>
@@ -55,7 +55,7 @@ var _hmt = _hmt || [];
 <body>
 <div class="progress" id="progress"></div>
 <div class="sbar ui" id="sbar" aria-hidden="true" inert><button id="sb-toc" aria-label="打开目录">目录</button><span id="sb-cur"></span><button id="fs-m" aria-label="缩小字号">A−</button><button id="fs-p" aria-label="放大字号">A+</button></div>
-<div class="sheet ui" id="sheet" hidden><div class="sheet-bg" id="sheet-bg"></div><div class="sheet-body" role="dialog" aria-label="目录"><div class="sheet-h"><b>目录</b><button id="sheet-x" aria-label="关闭">关闭</button></div><ol id="sheet-list"></ol></div></div>
+<div class="sheet ui" id="sheet" hidden><div class="sheet-bg" id="sheet-bg"></div><div class="sheet-body" role="dialog" aria-label="目录"><div class="sheet-h"><b>目录</b><button id="sheet-x">关闭</button></div><ol id="sheet-list"></ol></div></div>
 <div class="wrap">
 <nav class="crumb"><a class="home" href="https://www.lucca.top/" aria-label="回 lucca 首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg><span>lucca</span></a><span>›</span><a href="../">AI 是怎么回事</a><span>›</span><span>第 9 篇</span></nav>
 <article id="art">
@@ -113,7 +113,7 @@ var _hmt = _hmt || [];
     "required": ["city"]
   }
 }</div>
-<ol class="ann">
+<ol class="ann" role="list">
 <li><i>1</i><b>名字</b>：程序靠它知道该运行哪段代码。</li>
 <li><i>2</i><b>说明</b>：写给<b>模型</b>看的。模型完全靠这句话判断「这个问题该不该用它」，第 5 节的实验会让你亲眼看到它有多重要。</li>
 <li><i>3</i><b>参数格式</b>（JSON Schema）：规定要填哪些参数、每个是什么类型、哪些必填。<code>enum</code> 表示只能从几个值里选。</li>
@@ -145,7 +145,7 @@ var _hmt = _hmt || [];
  <div class="lanes" id="sim-lanes"></div>
  <div class="slog" id="sim-log" aria-live="polite"></div>
  <div class="row"><button class="pri" id="sim-next">下一步</button><button id="sim-all">直接看完</button><button id="sim-reset">重来</button></div>
- <p class="lbl limit"><b>说明</b>这是演示，不连网也不连真模型。每一步的内容是我们按真实接口的格式预先写好的；天气数据是虚构的，计算结果由你的浏览器真的算出来。</p>
+ <p class="lbl limit"><b>说明：</b>这是演示，不连网也不连真模型。每一步的内容是我们按真实接口的格式预先写好的；天气数据是虚构的，计算结果由你的浏览器真的算出来。</p>
 </div>
 <p>多试几个你会发现：</p>
 <ul>
@@ -164,10 +164,10 @@ var _hmt = _hmt || [];
  <div class="row seg" id="sch-q"></div>
  <div class="cands" id="sch-bars"></div>
  <p class="pipe-cap" id="sch-cap" style="min-height:3em"></p>
- <p class="lbl limit"><b>示意模型</b>玩具：真模型是「读懂」说明来判断的；这里用「问题和说明共享多少词（含一张小同义词表）」来打分，再换算成概率，只用来示意「说明写得越贴切，越容易被选中」。分数都很低时，它会选择不用工具。</p>
+ <p class="lbl limit"><b>示意模型：</b>真模型是「读懂」说明来判断的；这里用「问题和说明共享多少词（含一张小同义词表）」来打分，再换算成概率，只用来示意「说明写得越贴切，越容易被选中」。分数都很低时，它会选择不用工具。</p>
 </div>
 <p>几条实用的经验（来自 OpenAI 和 Anthropic 的官方指南）：</p>
-<ol class="steps">
+<ol class="steps" role="list">
 <li><b>说清楚何时用、何时不用</b>：「用户问天气、温度时使用；不要用来查历史气候。」</li>
 <li><b>名字和参数要一看就懂</b>：<code>city</code> 比 <code>q</code> 好；能用 <code>enum</code> 限定的就别让它自由发挥。</li>
 <li><b>工具不要太多、彼此别重叠</b>：两个工具说明差不多，模型就会犹豫甚至选错。OpenAI 建议一次给的工具最好控制在二十个以内。</li>
@@ -210,7 +210,7 @@ var _hmt = _hmt || [];
 <p>再往前走一步：如果允许模型<b>反复</b>「调用工具 → 看结果 → 再决定下一步」，直到任务完成，它就不再是一问一答的聊天机器人，而成了一个会自己干活的<b>智能体</b>（agent）。2022 年的 <b>ReAct</b> 论文最早把这种「想一步、做一步」的方式讲清楚。这就是下一篇的主题。</p>
 
 <h2 id="s8"><span class="k">08</span>记住这些就够了</h2>
-<ol class="keep">
+<ol class="keep" role="list">
 <li>模型只会输出文字。工具调用 = 让它输出一张<b>格式固定的申请单</b>（工具名 + 参数），由<b>程序</b>去执行，再把结果交回给模型写回答。</li>
 <li>模型只能看到工具的<b>名字和说明</b>，说明写得清楚，它才选得对、填得对。</li>
 <li>互不依赖的调用可以<b>并行</b>；出错时把错误写清楚交回去，模型常能自己改正；危险操作要<b>先让人确认</b>。</li>

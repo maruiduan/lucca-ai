@@ -70,7 +70,7 @@ description: 按市场部格式撰写周报。用户提到"周报"、
 
 <h2 id="s3"><span class="k">03</span>三层渐进披露：省下上下文的关键</h2>
 <p>规范把这叫做「渐进披露」（progressive disclosure），分三层：</p>
-<ol class="steps">
+<ol class="steps" role="list">
 <li><b>第一层：封面</b>。启动时，所有已安装 Skill 的 name 和 description 进入上下文，每个约 <b>100 token</b>。</li>
 <li><b>第二层：正文</b>。智能体判断某个 Skill 用得上时，才读整份 <code>SKILL.md</code>。规范建议正文<b>不超过 5000 token</b>、500 行以内。</li>
 <li><b>第三层：附件</b>。正文里提到的参考资料、脚本、模板，<b>真要用时</b>才读或运行。</li>
@@ -87,7 +87,7 @@ description: 按市场部格式撰写周报。用户提到"周报"、
  <div class="lg"><span class="k1">其他上下文</span><span class="k2">Skill 封面</span><span class="k3">Skill 正文</span><span class="k4">附件</span></div>
  <div class="kpis"><div class="kpi">全部塞进去<b id="pd-x">—</b></div><div class="kpi">渐进披露<b class="ac" id="pd-y">—</b></div></div>
  <p class="pipe-cap" id="pd-cap" style="min-height:3em"></p>
- <p class="lbl limit"><b>说明</b>示意数字：每个封面按规范说的约 100 token，正文按 3000 token、参考资料按 4000 token 估，其他上下文按 20K、窗口按 200K。</p>
+ <p class="lbl limit"><b>说明：</b>数字仅作示意。每个封面按规范说的约 100 token，正文按 3000 token、参考资料按 4000 token 估，其他上下文按 20K、窗口按 200K。</p>
 </div>
 <p>这意味着 Skill 可以装很多而几乎不占地方，单个 Skill 也可以带很多资料，因为没用到的部分不花钱。Anthropic 原文举的例子是 PDF 技能：<code>SKILL.md</code> 讲常用操作，填表这种少见的需求单独放在 <code>forms.md</code>，只有用户要填表时才读。</p>
 
@@ -99,7 +99,7 @@ description: 按市场部格式撰写周报。用户提到"周报"、
  <div class="row" style="margin-top:8px"><button class="tgl" id="tr-vague">description 写得含糊：关</button></div>
  <div class="sk" id="tr-list"></div>
  <div class="verdict" id="tr-r"></div>
- <p class="lbl limit"><b>说明</b>这里用「请求和描述有没有共同的关键词」来模拟模型的判断，真实模型理解得更灵活，但「描述含糊就容易选错或不选」这一点是一样的。</p>
+ <p class="lbl limit"><b>说明：</b>这里用「请求和描述有没有共同的关键词」来模拟模型的判断，真实模型理解得更灵活，但「描述含糊就容易选错或不选」这一点是一样的。</p>
 </div>
 <p>规范给的建议正是如此：description 要同时写「做什么」和「什么时候用」，并带上用户可能说的关键词。</p>
 
@@ -110,11 +110,11 @@ description: 按市场部格式撰写周报。用户提到"周报"、
  <label class="fld">name<input type="text" id="ed-name" value="Weekly_Report" autocomplete="off" spellcheck="false"></label>
  <label class="fld">description<textarea id="ed-desc" rows="3">写周报</textarea></label>
  <div class="seg" id="ed-pre"><button>试试合格的</button><button>连字符开头</button><button>两个连字符</button></div>
- <ul class="rules" id="ed-rules"></ul>
+ <ul class="rules" role="list" id="ed-rules"></ul>
  <div class="verdict" id="ed-r"></div>
 </div>
 <p>规范还要求 name 和文件夹名一致。写正文时的经验：只写模型<b>不知道</b>的东西（你们的规矩、具体步骤、容易出错的地方），别教它「什么是周报」；长的参考资料拆到单独文件里，正文里写清楚「什么情况下去读哪个文件」。</p>
-<p class="lbl limit"><b>注意</b>Skill 里可以放脚本，装一个来路不明的 Skill 等于让智能体运行别人的代码、听别人的指令。和 MCP 服务器一样，只装可信来源的。</p>
+<p class="lbl limit"><b>注意：</b>Skill 里可以放脚本，装一个来路不明的 Skill 等于让智能体运行别人的代码、听别人的指令。和 MCP 服务器一样，只装可信来源的。</p>
 
 <h2 id="s6"><span class="k">06</span>Skill、MCP、提示词、子智能体怎么选</h2>
 <p>它们经常一起出现，但解决的问题不同：</p>
@@ -133,7 +133,7 @@ description: 按市场部格式撰写周报。用户提到"周报"、
 <p>下一篇讲怎么把这些东西<b>打包</b>：一个插件里可以同时装着 Skill、MCP 服务器、命令和钩子，一键装进软件。</p>
 
 <h2 id="s7"><span class="k">07</span>记住这些就够了</h2>
-<ol class="keep">
+<ol class="keep" role="list">
 <li>Skill = 一个带 <code>SKILL.md</code> 的文件夹，可附带脚本、参考资料、模板。2025 年 10 月由 Anthropic 提出，12 月成为开放标准。</li>
 <li>核心是<b>渐进披露</b>：封面（约 100 token）常驻，正文用时才读，附件要用时才读。装很多也不撑爆上下文。</li>
 <li>智能体靠 <b>description</b> 决定翻哪本，所以要写清「做什么 + 什么时候用」。</li>

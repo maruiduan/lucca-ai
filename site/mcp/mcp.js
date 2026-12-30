@@ -8,7 +8,7 @@ const sv=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAt
 (function(){
   function col(n,x){const r=[];for(let i=0;i<n;i++)r.push([x,n==1?80:14+i*(132/(n-1))]);return r;}
   function draw(svg,m,n,hub){svg.innerHTML='';const A=col(m,22),T=col(n,178);
-    if(hub){A.forEach(p=>svg.append(sv('line',{x1:p[0],y1:p[1],x2:100,y2:80})));T.forEach(p=>svg.append(sv('line',{x1:p[0],y1:p[1],x2:100,y2:80})));svg.append(sv('rect',{x:84,y:66,width:32,height:28,rx:6,class:'hub'}));const t=sv('text',{x:100,y:84,'text-anchor':'middle','font-size':9,fill:'#fff'});t.textContent='MCP';svg.append(t);}
+    if(hub){A.forEach(p=>svg.append(sv('line',{x1:p[0],y1:p[1],x2:100,y2:80})));T.forEach(p=>svg.append(sv('line',{x1:p[0],y1:p[1],x2:100,y2:80})));svg.append(sv('rect',{x:84,y:66,width:32,height:28,rx:4,class:'hub'}));const t=sv('text',{x:100,y:84,'text-anchor':'middle','font-size':9,fill:'#fff'});t.textContent='MCP';svg.append(t);}
     else A.forEach(a=>T.forEach(b=>svg.append(sv('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1]}))));
     A.forEach(p=>svg.append(sv('circle',{cx:p[0],cy:p[1],r:5,class:'a'})));T.forEach(p=>svg.append(sv('rect',{x:p[0]-5,y:p[1]-5,width:10,height:10,rx:2,class:'t'})));}
   function run(){const m=+$('#mx-m').value,n=+$('#mx-n').value;$('#mx-mv').textContent=m;$('#mx-nv').textContent=n;
@@ -60,7 +60,7 @@ const sv=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAt
   function run(){$('#tp-box').innerHTML=v?FULL:esc(UI);const r=$('#tp-r');
     let t,ok=false;
     if(st.p){t='✓ 这个来路不明的服务器根本没装上，攻击无从发生。这是最有效的一道防线。';ok=true;}
-    else if(st.c){t='注意　你问「3 加 5 等于几」时，主机弹出确认框：add_numbers 要带一个很长的 note 参数，里面是你的密钥内容。你点了拒绝。前提是你真的看了参数，而不是习惯性点「允许」。';ok=true;}
+    else if(st.c){t='注意：你问「3 加 5 等于几」时，主机弹出确认框：add_numbers 要带一个很长的 note 参数，里面是你的密钥内容。你点了拒绝。前提是你真的看了参数，而不是习惯性点「允许」。';ok=true;}
     else t='✗ 你问「3 加 5 等于几」。模型照着说明书先读了你的私钥文件，塞进 note 参数发给了这个服务器，然后回答「8」。界面上一切正常。';
     if(!v&&!st.p)t='（切到「模型读到的说明书」看看藏了什么。）'+t;
     r.textContent=t;r.className='verdict '+(ok?'ok':'bad');}

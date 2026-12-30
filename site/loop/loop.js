@@ -13,7 +13,7 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
   arcs.forEach((a,i)=>{h+=`<path id="ce${i}" d="${a[0]}" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#ca)" opacity=".25" style="transition:opacity .4s"/>`;});
   h+=`<path id="ce4" d="M60 202 L60 300 L20 300" fill="none" stroke="var(--green)" stroke-width="2" stroke-dasharray="4 3" opacity=".25" style="transition:opacity .4s"/><text x="64" y="318" font-size="12" fill="var(--sub)" id="cex">→ 交给你</text>
   <text x="180" y="170" text-anchor="middle" font-size="13" fill="var(--sub)">直到做完</text><text x="180" y="188" text-anchor="middle" font-size="12" fill="var(--sub)" id="cround">第 1 圈</text>`;
-  N.forEach((n,i)=>{h+=`<g><rect id="cn${i}" x="${n[0]-54}" y="${n[1]-26}" width="108" height="52" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="1.6" style="transition:all .3s"/><text x="${n[0]}" y="${n[1]-3}" text-anchor="middle" font-size="15" fill="var(--ink)">${n[2]}</text><text x="${n[0]}" y="${n[1]+15}" text-anchor="middle" font-size="11" fill="var(--sub)">${n[3]}</text></g>`;});
+  N.forEach((n,i)=>{h+=`<g><rect id="cn${i}" x="${n[0]-54}" y="${n[1]-26}" width="108" height="52" rx="4" fill="var(--card)" stroke="var(--line)" stroke-width="1.6" style="transition:all .3s"/><text x="${n[0]}" y="${n[1]-3}" text-anchor="middle" font-size="15" fill="var(--ink)">${n[2]}</text><text x="${n[0]}" y="${n[1]+15}" text-anchor="middle" font-size="11" fill="var(--sub)">${n[3]}</text></g>`;});
   svg.innerHTML=h;
   let s=0,timer=null,round=1;
   const dots=CAP.map((_,i)=>{const b=el('button',null,String(i+1));b.onclick=()=>{stop();show(i);};$('#cyc-dots').append(b);return b;});
@@ -66,8 +66,8 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
       ev.push({...e,n:++used});
     }}
   let plan=[],st=[],facts=[],used=0;
-  function pad(){const p=$('#ag-pad');let h='<h4>草稿本 · 计划</h4><ul>'+(plan.length?plan.map((t,i)=>'<li class="'+(st[i]||'')+'">'+esc(t)+'</li>').join(''):'<li>（还没列）</li>')+'</ul>';
-    h+='<h4 style="margin-top:8px">已知事实</h4><ul class="facts">'+(facts.length?facts.map(t=>'<li>'+esc(t)+'</li>').join(''):'<li>（暂无）</li>')+'</ul>';
+  function pad(){const p=$('#ag-pad');let h='<h4>草稿本 · 计划</h4><ul role="list">'+(plan.length?plan.map((t,i)=>'<li class="'+(st[i]||'')+'">'+esc(t)+'</li>').join(''):'<li>（还没列）</li>')+'</ul>';
+    h+='<h4 style="margin-top:8px">已知事实</h4><ul class="facts" role="list">'+(facts.length?facts.map(t=>'<li>'+esc(t)+'</li>').join(''):'<li>（暂无）</li>')+'</ul>';
     h+='<h4 style="margin-top:8px">步数 '+used+' / '+B+'</h4><div class="meter">'+Array.from({length:B},(_,i)=>'<i class="'+(i<used?'u':'')+'"></i>').join('')+'</div>';p.innerHTML=h;}
   const LB={th:'想法',act:'行动',obs:'观察',err:'观察：出错',end:'做完了：最终回答',stop:'停下'};
   function next(scroll){if(step>=ev.length)return;const e=ev[step++];

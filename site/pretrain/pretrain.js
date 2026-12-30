@@ -62,7 +62,7 @@ function dragOn(cv,fn){
   const X=p=>L+(p-0)/(1)*(W-L-R),Y=v=>T+(1-v/4.8)*(H-T-B);
   function draw(){
     const p=sl.value/100,v=-Math.log(p);
-    c.clearRect(0,0,W,H);c.font='13px system-ui,sans-serif';c.fillStyle=css('--sub');c.strokeStyle=css('--line');c.lineWidth=1;
+    c.clearRect(0,0,W,H);c.font='13px '+css('--sans');c.fillStyle=css('--sub');c.strokeStyle=css('--line');c.lineWidth=1;
     for(let g=0;g<=4;g++){c.beginPath();c.moveTo(L,Y(g));c.lineTo(W-R,Y(g));c.stroke();c.fillText(g,L-18,Y(g)+4);}
     [0,25,50,75,100].forEach(q=>c.fillText(q+'%',X(q/100)-12,H-14));
     c.fillText('罚分',6,T+8);
@@ -87,7 +87,7 @@ function dragOn(cv,fn){
     c.clearRect(0,0,W,H);
     c.fillStyle=css('--blue-soft');c.beginPath();c.moveTo(X(-4.2),H-B);for(let i=0;i<=200;i++){const xx=-4.2+8.4*i/200;c.lineTo(X(xx),Y(f(xx)));}c.lineTo(X(4.2),H-B);c.fill();
     c.strokeStyle=css('--blue');c.lineWidth=3;c.beginPath();for(let i=0;i<=200;i++){const xx=-4.2+8.4*i/200;i?c.lineTo(X(xx),Y(f(xx))):c.moveTo(X(xx),Y(f(xx)));}c.stroke();
-    c.font='13px system-ui,sans-serif';c.fillStyle=css('--sub');c.fillText('最低点',X(-2.57)-20,Y(f(-2.57))+24);c.fillText('小坑',X(2.33)-14,Y(f(2.33))+24);c.fillText('旋钮位置 →',W-R-80,H-8);
+    c.font='13px '+css('--sans');c.fillStyle=css('--sub');c.fillText('最低点',X(-2.57)-20,Y(f(-2.57))+24);c.fillText('小坑',X(2.33)-14,Y(f(2.33))+24);c.fillText('旋钮位置 →',W-R-80,H-8);
     c.strokeStyle=css('--accent');c.lineWidth=1.5;c.setLineDash([3,3]);c.beginPath();trail.forEach((t,i)=>{const tx=Math.max(-4.2,Math.min(4.2,t));i?c.lineTo(X(tx),Y(Math.min(8.5,f(tx)))):c.moveTo(X(tx),Y(Math.min(8.5,f(tx))));});c.stroke();c.setLineDash([]);
     trail.slice(0,-1).forEach(t=>{if(Math.abs(t)<=4.2){c.fillStyle=css('--accent');c.globalAlpha=.3;c.beginPath();c.arc(X(t),Y(f(t)),4,0,7);c.fill();c.globalAlpha=1;}});
     if(Math.abs(x)<=4.2){c.fillStyle=css('--accent');c.beginPath();c.arc(X(x),Y(f(x))-2,11,0,7);c.fill();c.strokeStyle='#fff';c.lineWidth=2;c.stroke();
@@ -157,7 +157,7 @@ function dragOn(cv,fn){
     const W=cv.width,H=cv.height,L=40,R=12,T=14,B=26;c.clearRect(0,0,W,H);
     const ymax=Math.log(V.length)*1.02,xmax=Math.max(60,hist.length-1);
     const X=i=>L+i/xmax*(W-L-R),Y=v=>T+(1-v/ymax)*(H-T-B);
-    c.font='12px system-ui,sans-serif';c.fillStyle=css('--sub');c.strokeStyle=css('--line');c.lineWidth=1;
+    c.font='12px '+css('--sans');c.fillStyle=css('--sub');c.strokeStyle=css('--line');c.lineWidth=1;
     for(let g=0;g<=4;g++){const v=ymax*g/4;c.beginPath();c.moveTo(L,Y(v));c.lineTo(W-R,Y(v));c.stroke();c.fillText(v.toFixed(1),4,Y(v)+4);}
     c.fillText('训练步数 →',W-R-74,H-6);
     c.strokeStyle=css('--blue');c.setLineDash([6,5]);c.lineWidth=2;c.beginPath();c.moveTo(L,Y(opt));c.lineTo(W-R,Y(opt));c.stroke();c.setLineDash([]);

@@ -22,7 +22,7 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
   E.forEach(([a,b],i)=>{const A=N[a],B=N[b];let [x1,y1]=c(...A),[x2,y2]=c(...B);
     if(Math.abs(y1-y2)<5){x1=A[0]+A[2];x2=B[0];}else if(y2>y1){y1=A[1]+A[3];y2=B[1];}
     h+=`<path id="fe${i}" d="M${x1} ${y1}L${x2-(Math.abs(y1-y2)<5?4:0)} ${y2-(y2>y1?4:0)}" stroke="var(--sub)" stroke-width="1.6" fill="none" marker-end="url(#fa)" opacity=".5"/>`;});
-  N.forEach((n,i)=>{h+=`<g id="fn${i}" style="transition:opacity .4s"><rect x="${n[0]}" y="${n[1]}" width="${n[2]}" height="${n[3]}" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/><text x="${n[0]+n[2]/2}" y="${n[1]+n[3]/2+5}" text-anchor="middle" font-size="13.5" fill="var(--ink)">${n[4]}</text></g>`;});
+  N.forEach((n,i)=>{h+=`<g id="fn${i}" style="transition:opacity .4s"><rect x="${n[0]}" y="${n[1]}" width="${n[2]}" height="${n[3]}" rx="4" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/><text x="${n[0]+n[2]/2}" y="${n[1]+n[3]/2+5}" text-anchor="middle" font-size="13.5" fill="var(--ink)">${n[4]}</text></g>`;});
   svg.innerHTML=h;
   let s=0,timer=null;const dots=CAP.map((_,i)=>{const b=el('button',null,String(i+1));b.onclick=()=>{stop();show(i);};$('#flow-dots').append(b);return b;});
   function show(k){s=k;const act=new Set(STEP[k]);const done=new Set(STEP.slice(0,k).flat());

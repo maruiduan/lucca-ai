@@ -143,34 +143,34 @@ renderTok();
     [['① 切 token',50],['② 变向量',160],['③ 注意力 × 很多层',315],['④ 概率',490],['⑤ 抽一个',600]].forEach(([t,x],i)=>h+=`<text class="lab st g${i+1}" x="${x}" y="22" text-anchor="middle">${t}</text>`);
     h+=`<g class="g0 raw"><text class="tx" x="20" y="300">「今天天气很 ___」</text></g>`;
     const Y=[70,130,190];
-    toks.forEach((t,i)=>{h+=`<g class="st g1"><rect class="bx" x="16" y="${Y[i]-18}" width="68" height="34" rx="8"/><text class="tx" x="50" y="${Y[i]+6}" text-anchor="middle">${t}</text></g>`;});
+    toks.forEach((t,i)=>{h+=`<g class="st g1"><rect class="bx" x="16" y="${Y[i]-18}" width="68" height="34" rx="4"/><text class="tx" x="50" y="${Y[i]+6}" text-anchor="middle">${t}</text></g>`;});
     toks.forEach((t,i)=>{h+=`<g class="st g2">`;vec(i+1).forEach((v,j)=>h+=`<rect x="${112+j*16}" y="${Y[i]-10}" width="14" height="20" rx="3" fill="${pal[(i+j)%6]}" opacity="${op(v)}"/>`);h+=`<path d="M86 ${Y[i]}H108" stroke="var(--line)" stroke-width="2"/></g>`;});
-    h+=`<g class="st g3"><rect x="222" y="40" width="190" height="186" rx="16" fill="var(--blue-soft)" stroke="var(--blue)" stroke-opacity=".4"/><text class="lab" x="317" y="246" text-anchor="middle">× 几十到上百层</text>`;
+    h+=`<g class="st g3"><rect x="222" y="40" width="190" height="186" rx="4" fill="var(--blue-soft)" stroke="var(--blue)" stroke-opacity=".4"/><text class="lab" x="317" y="246" text-anchor="middle">× 几十到上百层</text>`;
     [[0,1],[0,2],[1,2]].forEach(([a,b])=>h+=`<path class="flow" d="M264 ${Y[a]} C ${b-a>1?232:244} ${Y[a]}, ${b-a>1?232:244} ${Y[b]}, 264 ${Y[b]}" fill="none" stroke="var(--blue)" stroke-width="${b-a>1?1.2:2.4}"/>`);
     toks.forEach((t,i)=>vec(i+1,i*1.7+2).forEach((v,j)=>h+=`<rect x="${270+j*20}" y="${Y[i]-10}" width="17" height="20" rx="3" fill="${pal[(j+2*i+1)%6]}" opacity="${op(v)}"/>`));
     h+=`</g><g class="st g4"><path d="M412 ${Y[2]}H436" stroke="var(--accent)" stroke-width="2" marker-end="url(#ar)"/>`;
     cands.forEach(([w,p],i)=>{const y=66+i*36;h+=`<text class="tx" x="452" y="${y+6}" font-size="16">${w}</text><rect x="490" y="${y-8}" width="${p*120}" height="16" rx="4" fill="var(--accent)" opacity="${i?0.45:0.95}" class="pbar"/><text class="lab" x="${494+p*120}" y="${y+5}">${Math.round(p*100)}%</text>`;});
-    h+=`</g><g class="st g5"><rect x="580" y="52" width="52" height="30" rx="8" fill="var(--accent)"/><text x="606" y="73" text-anchor="middle" fill="var(--on-fill)" font-size="16">好</text>
+    h+=`</g><g class="st g5"><rect x="580" y="52" width="52" height="30" rx="4" fill="var(--accent)"/><text x="606" y="73" text-anchor="middle" fill="var(--on-fill)" font-size="16">好</text>
     <path class="flow" d="M606 86 C 606 300, 120 300, 70 ${Y[2]+40}" fill="none" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#ar)"/>
-    <rect x="16" y="${Y[2]+42}" width="68" height="30" rx="8" fill="var(--soft)" stroke="var(--accent)"/><text class="tx" x="50" y="${Y[2]+63}" text-anchor="middle">好</text></g>`;
+    <rect x="16" y="${Y[2]+42}" width="68" height="30" rx="4" fill="var(--soft)" stroke="var(--accent)"/><text class="tx" x="50" y="${Y[2]+63}" text-anchor="middle">好</text></g>`;
     return ['0 0 640 330',h];
   }
   function tall(){
     let h=defs;const X=[52,138,224],NX=314;
     h+=`<g class="g0 raw"><text class="tx" x="180" y="26" text-anchor="middle" font-size="18">「今天天气很 ___」</text></g>`;
     h+=`<text class="lab st g1" x="10" y="56">① 切成 token</text>`;
-    toks.forEach((t,i)=>{h+=`<g class="st g1"><rect class="bx" x="${X[i]-38}" y="64" width="76" height="38" rx="9"/><text class="tx" x="${X[i]}" y="89" text-anchor="middle">${t}</text></g>`;});
+    toks.forEach((t,i)=>{h+=`<g class="st g1"><rect class="bx" x="${X[i]-38}" y="64" width="76" height="38" rx="4"/><text class="tx" x="${X[i]}" y="89" text-anchor="middle">${t}</text></g>`;});
     h+=`<text class="lab st g2" x="10" y="128">② 每块变成一串数字（向量）</text>`;
     toks.forEach((t,i)=>{h+=`<g class="st g2"><path d="M${X[i]} 103V134" stroke="var(--line)" stroke-width="2"/>`;vec(i+1).forEach((v,j)=>h+=`<rect x="${X[i]-37+j*12.6}" y="136" width="11" height="22" rx="2.5" fill="${pal[(i+j)%6]}" opacity="${op(v)}"/>`);h+=`</g>`;});
-    h+=`<g class="st g3"><rect x="8" y="174" width="344" height="134" rx="16" fill="var(--blue-soft)" stroke="var(--blue)" stroke-opacity=".4"/><text class="lab" x="20" y="196" style="fill:var(--blue)">③ 注意力：互相看一眼，交换信息</text>`;
+    h+=`<g class="st g3"><rect x="8" y="174" width="344" height="134" rx="4" fill="var(--blue-soft)" stroke="var(--blue)" stroke-opacity=".4"/><text class="lab" x="20" y="196" style="fill:var(--blue)">③ 注意力：互相看一眼，交换信息</text>`;
     [[0,1],[1,2],[0,2]].forEach(([a,b])=>{const hgt=b-a>1?52:30;h+=`<path class="flow" d="M${X[a]} 252 C ${X[a]} ${252-hgt}, ${X[b]} ${252-hgt}, ${X[b]} 252" fill="none" stroke="var(--blue)" stroke-width="${b-a>1?1.4:2.4}"/>`;});
     toks.forEach((t,i)=>vec(i+1,i*1.7+2).forEach((v,j)=>h+=`<rect x="${X[i]-37+j*12.6}" y="254" width="11" height="22" rx="2.5" fill="${pal[(j+2*i+1)%6]}" opacity="${op(v)}"/>`));
     h+=`<text class="lab" x="340" y="298" text-anchor="end">× 几十到上百层</text></g>`;
     h+=`<g class="st g4"><path d="M${X[2]} 309V330" stroke="var(--accent)" stroke-width="2" marker-end="url(#ar)"/><text class="lab" x="10" y="334">④ 每个候选的概率</text>`;
     cands.forEach(([w,p],i)=>{const y=358+i*32;h+=`<text class="tx" x="14" y="${y+6}" font-size="16">${w}</text><rect x="62" y="${y-8}" width="${p*300}" height="16" rx="4" fill="var(--accent)" opacity="${i?0.45:0.95}" class="pbar"/><text class="lab" x="${67+p*300}" y="${y+5}">${Math.round(p*100)}%</text>`;});
-    h+=`</g><g class="st g5"><text class="lab" x="300" y="334" text-anchor="middle">⑤ 抽一个</text><rect x="288" y="344" width="56" height="30" rx="8" fill="var(--accent)"/><text x="316" y="365" text-anchor="middle" fill="var(--on-fill)" font-size="16">好</text>
+    h+=`</g><g class="st g5"><text class="lab" x="300" y="334" text-anchor="middle">⑤ 抽一个</text><rect x="288" y="344" width="56" height="30" rx="4" fill="var(--accent)"/><text x="316" y="365" text-anchor="middle" fill="var(--on-fill)" font-size="16">好</text>
     <path class="flow" d="M346 352 C 372 280, 372 140, ${NX+24} 104" fill="none" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#ar)"/>
-    <rect x="${NX-22}" y="64" width="44" height="38" rx="9" fill="var(--soft)" stroke="var(--accent)"/><text class="tx" x="${NX}" y="89" text-anchor="middle">好</text></g>`;
+    <rect x="${NX-22}" y="64" width="44" height="38" rx="4" fill="var(--soft)" stroke="var(--accent)"/><text class="tx" x="${NX}" y="89" text-anchor="middle">好</text></g>`;
     return ['0 0 360 516',h];
   }
   const caps=['一句没写完的话：「今天天气很」。模型要猜下一个字。',
@@ -214,7 +214,7 @@ renderTok();
    ['开心',40,30,'心情'],['高兴',50,32,'心情'],['难过',36,40,'心情']];
   const X=x=>x*3.6+20,Y=y=>y*2.8+14;
   let h=`<defs><marker id="ea" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker><marker id="eb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--gold)"/></marker></defs>`;
-  h+=`<rect x="1" y="1" width="398" height="298" rx="12" fill="none" stroke="var(--line)"/>`;
+  h+=`<rect x="1" y="1" width="398" height="298" rx="4" fill="none" stroke="var(--line)"/>`;
   [['动物',12,6],['水果',74,2],['交通',20,95],['人物',70,96],['心情',43,22]].forEach(([g,x,y])=>h+=`<text class="grp" x="${X(x)}" y="${Y(y)}" text-anchor="middle">${g}</text>`);
   h+=`<g id="emb-lines"></g>`;
   P.forEach(([w,x,y],i)=>h+=`<g class="pt" data-i="${i}" tabindex="0" role="button" aria-label="${w}"><circle cx="${X(x)}" cy="${Y(y)}" r="5" fill="var(--blue)"/><circle cx="${X(x)}" cy="${Y(y)}" r="20" fill="transparent"/><rect x="${X(x)+4}" y="${Y(y)-14}" width="${w.length*14+10}" height="28" fill="transparent"/><text x="${X(x)+8}" y="${Y(y)+5}">${w}</text></g>`);

@@ -15,7 +15,7 @@ const roles=['你','程序','模型','工具'];
   const STEP=[[0],[1],[2],[3,4],[5,6],[7]];
   const CAP=['① 你提问。问题先到程序（聊天 App 的后台），不是直接到模型。','② 程序把问题，连同「有哪些工具、怎么用」的说明书，一起放进上下文交给模型。','③ 模型判断：这个问题要查实时数据。它不直接回答，而是输出一张格式固定的「申请单」：要用 get_weather，参数 city=首尔。','④ 程序看懂申请单，替模型去调用真正的天气服务，拿到结果。模型自己从不执行任何东西。','⑤ 程序把结果贴回上下文，再叫模型一次。这回模型看到了真实数据，写出回答。','⑥ 程序把回答显示给你。你只看到最后一句话，中间的来回都在后台。'];
   let h=`<defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>`;
-  X.forEach((x,i)=>{h+=`<rect x="${x-42}" y="14" width="84" height="40" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="1.5" id="fa${i}"/><text x="${x}" y="39" text-anchor="middle" font-size="14" fill="var(--ink)">${roles[i]}</text><line x1="${x}" y1="56" x2="${x}" y2="352" stroke="var(--line)" stroke-dasharray="3 4"/>`;});
+  X.forEach((x,i)=>{h+=`<rect x="${x-42}" y="14" width="84" height="40" rx="4" fill="var(--card)" stroke="var(--line)" stroke-width="1.5" id="fa${i}"/><text x="${x}" y="39" text-anchor="middle" font-size="14" fill="var(--ink)">${roles[i]}</text><line x1="${x}" y1="56" x2="${x}" y2="352" stroke="var(--line)" stroke-dasharray="3 4"/>`;});
   M.forEach((m,i)=>{const a=X[m[0]],b=X[m[1]],d=b>a?1:-1;
     h+=`<g id="fm${i}" style="transition:opacity .4s"><line x1="${a+d*4}" y1="${m[2]}" x2="${b-d*6}" y2="${m[2]}" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#fa)"/><text x="${(a+b)/2}" y="${m[2]-6}" text-anchor="middle" font-size="11.5" fill="var(--ink)">${esc(m[3])}</text></g>`;});
   svg.innerHTML=h;

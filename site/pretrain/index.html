@@ -27,7 +27,7 @@ var _hmt = _hmt || [];
 <body>
 <div class="progress" id="progress"></div>
 <div class="sbar ui" id="sbar" aria-hidden="true" inert><button id="sb-toc" aria-label="打开目录">目录</button><span id="sb-cur"></span><button id="fs-m" aria-label="缩小字号">A−</button><button id="fs-p" aria-label="放大字号">A+</button></div>
-<div class="sheet ui" id="sheet" hidden><div class="sheet-bg" id="sheet-bg"></div><div class="sheet-body" role="dialog" aria-label="目录"><div class="sheet-h"><b>目录</b><button id="sheet-x" aria-label="关闭">关闭</button></div><ol id="sheet-list"></ol></div></div>
+<div class="sheet ui" id="sheet" hidden><div class="sheet-bg" id="sheet-bg"></div><div class="sheet-body" role="dialog" aria-label="目录"><div class="sheet-h"><b>目录</b><button id="sheet-x">关闭</button></div><ol id="sheet-list"></ol></div></div>
 <div class="wrap">
 <nav class="crumb"><a class="home" href="https://www.lucca.top/" aria-label="回 lucca 首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg><span>lucca</span></a><span>›</span><a href="../">AI 是怎么回事</a><span>›</span><span>第 2 篇</span></nav>
 <article id="art">
@@ -124,7 +124,7 @@ var _hmt = _hmt || [];
  <div class="row"><button class="pri" id="mini-run">开始训练</button><button id="mini-reset">清零重来</button></div>
  <div class="lbl">它现在会写（每次刷新都重新按概率抽）：</div>
  <div class="sample" id="mini-sample"></div>
- <p class="lbl limit"><b>示意模型</b>这是只看 1 个字的「二元模型」，参数一共只有「字数 × 字数」个，在你的手机上用梯度下降实时训练。它学到的是「哪个字后面常跟哪个字」，所以会写出半通不通的句子。真正的大模型用 Transformer、看几千上万个 token、有上千亿参数，但训练的三步和这里完全一样。</p>
+ <p class="lbl limit"><b>示意模型：</b>这是只看 1 个字的「二元模型」，参数一共只有「字数 × 字数」个，在你的手机上用梯度下降实时训练。它学到的是「哪个字后面常跟哪个字」，所以会写出半通不通的句子。真正的大模型用 Transformer、看几千上万个 token、有上千亿参数，但训练的三步和这里完全一样。</p>
 </div>
 <p>留意两个现象：一是损失一开始降得飞快，后来越来越慢，最终贴近蓝线；二是蓝线并不是 0。只看前一个字，本来就不可能每次都猜对，<b>模型的结构限制了它最多能学多好</b>。想再往下降，就要让它看得更远、旋钮更多，这正是 Transformer 和「规模」的意义。</p>
 
@@ -153,7 +153,7 @@ var _hmt = _hmt || [];
 </ul>
 
 <h2 id="s8"><span class="k">08</span>记住这些就够了</h2>
-<ol class="keep">
+<ol class="keep" role="list">
 <li>预训练 = 在海量清洗过的文字上反复<b>猜下一个 token</b>。文字本身就是题目和答案，不需要人工标注。</li>
 <li>打分用<b>损失</b>（给正确答案的概率越低罚得越重），改进靠<b>梯度下降</b>：每个旋钮朝让损失变小的方向挪一小步，学习率决定步子大小。</li>
 <li>结果是<b>基础模型</b>：知识丰富、很会续写，但还不会好好回答问题；它的知识停在教材收集的那天。</li>

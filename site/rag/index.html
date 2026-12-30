@@ -27,7 +27,7 @@ var _hmt = _hmt || [];
 <body>
 <div class="progress" id="progress"></div>
 <div class="sbar ui" id="sbar" aria-hidden="true" inert><button id="sb-toc" aria-label="打开目录">目录</button><span id="sb-cur"></span><button id="fs-m" aria-label="缩小字号">A−</button><button id="fs-p" aria-label="放大字号">A+</button></div>
-<div class="sheet ui" id="sheet" hidden><div class="sheet-bg" id="sheet-bg"></div><div class="sheet-body" role="dialog" aria-label="目录"><div class="sheet-h"><b>目录</b><button id="sheet-x" aria-label="关闭">关闭</button></div><ol id="sheet-list"></ol></div></div>
+<div class="sheet ui" id="sheet" hidden><div class="sheet-bg" id="sheet-bg"></div><div class="sheet-body" role="dialog" aria-label="目录"><div class="sheet-h"><b>目录</b><button id="sheet-x">关闭</button></div><ol id="sheet-list"></ol></div></div>
 <div class="wrap">
 <nav class="crumb"><a class="home" href="https://www.lucca.top/" aria-label="回 lucca 首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg><span>lucca</span></a><span>›</span><a href="../">AI 是怎么回事</a><span>›</span><span>第 6 篇</span></nav>
 <article id="art">
@@ -89,7 +89,7 @@ var _hmt = _hmt || [];
  <div class="lbl" id="rg-plbl">拼好送进模型的提示词：</div>
  <div class="rawbox" id="rg-prompt"></div>
  <div class="msg b" id="rg-ans" style="max-width:100%"></div>
- <p class="lbl limit"><b>示意模型</b>玩具：检索按「问题和资料共享多少个相邻两字」算相似度（相当于简化的关键词搜索）；打开「懂意思」会先用一张小同义词表把「狗」换成「宠物」等，模拟向量检索懂得近义词的效果。回答由程序从命中的资料里摘取，用来示意「照着资料答」；关掉 RAG 时的回答是我们手写的典型幻觉。</p>
+ <p class="lbl limit"><b>示意模型：</b>检索按「问题和资料共享多少个相邻两字」算相似度（相当于简化的关键词搜索）；打开「懂意思」会先用一张小同义词表把「狗」换成「宠物」等，模拟向量检索懂得近义词的效果。回答由程序从命中的资料里摘取，用来示意「照着资料答」；关掉 RAG 时的回答是我们手写的典型幻觉。</p>
 </div>
 
 <h2 id="s5"><span class="k">05</span>RAG 还是微调？</h2>
@@ -113,7 +113,7 @@ var _hmt = _hmt || [];
 </ul>
 
 <h2 id="s7"><span class="k">07</span>记住这些就够了</h2>
-<ol class="keep">
+<ol class="keep" role="list">
 <li>RAG = <b>先检索、再生成</b>：资料切块、变成向量存好；提问时找出最相关的几块，贴进提示，让模型照着答。</li>
 <li>它让模型用上<b>最新、私有</b>的知识，能<b>给出处</b>，不用重新训练；要改语气和行为，才考虑微调。</li>
 <li>检索质量决定答案质量。好的 RAG 会要求模型<b>只按资料回答、没有就说不知道</b>。</li>

@@ -15,8 +15,8 @@ function segs(box,items,cur,cb){items.forEach(([k,n])=>{const b=el('button',k===
     svg.append(sv('text',{x:6,y:16,'font-size':11,fill:css('--sub')}).appendChild(document.createTextNode('每列 = 写一个 token 时的全部计算（4 层只是示意）')).parentNode);
     const cols=[];
     toks.forEach((t,i)=>{const g=sv('g',{});const isAns=i>=PROMPT.length;const x=x0+i*w;
-      for(let l=0;l<4;l++)g.append(sv('rect',{x:x+3,y:40+l*30,width:w-6,height:24,rx:5,fill:isAns?css('--accent'):css('--line'),opacity:isAns?.85:1}));
-      const tx=sv('text',{x:x+w/2,y:180,'text-anchor':'middle','font-size':n>10?10:12,fill:isAns?css('--accent'):css('--ink'),'font-family':'ui-monospace,monospace'});tx.textContent=t;g.append(tx);
+      for(let l=0;l<4;l++)g.append(sv('rect',{x:x+3,y:40+l*30,width:w-6,height:24,rx:4,fill:isAns?css('--accent'):css('--line'),opacity:isAns?.85:1}));
+      const tx=sv('text',{x:x+w/2,y:180,'text-anchor':'middle','font-size':n>10?10:12,fill:isAns?css('--accent'):css('--ink'),'font-family':css('--mono')});tx.textContent=t;g.append(tx);
       svg.append(g);if(isAns){cols.push(g);if(!reduce)g.style.opacity=0;}});
     if(!reduce){let k=0;timer=setInterval(()=>{if(k>=cols.length){clearInterval(timer);return;}cols[k].style.transition='opacity .35s';cols[k].style.opacity=1;k++;},mode==='one'?300:260);}
     $('#tk-cap').textContent=mode==='one'?'一口气答：读完题，只有 1 列计算（红色）可以用来得出 1081。整道乘法要在一次前向计算里「心算」完成。':'分步写：先写 23×40=920，再算 23×7=161，最后相加。红色的 9 列计算都在为这道题出力，而且每列只做一件小事。';}
@@ -54,7 +54,7 @@ function segs(box,items,cur,cb){items.forEach(([k,n])=>{const b=el('button',k===
   const Ns=[];for(let k=0;k<=12;k++)Ns.push(2*k+1);
   function plot(p,N){const W=cv.width,H=cv.height,L=46,R=14,T=14,B=30;c.clearRect(0,0,W,H);
     const X=n=>L+(n-1)/24*(W-L-R),Y=v=>T+(1-v)*(H-T-B);
-    c.font='12px system-ui,sans-serif';c.fillStyle=css('--sub');c.strokeStyle=css('--line');c.lineWidth=1;
+    c.font='12px '+css('--sans');c.fillStyle=css('--sub');c.strokeStyle=css('--line');c.lineWidth=1;
     [0,.25,.5,.75,1].forEach(g=>{c.beginPath();c.moveTo(L,Y(g));c.lineTo(W-R,Y(g));c.stroke();c.fillText(Math.round(g*100)+'%',6,Y(g)+4);});
     [1,5,9,13,17,21,25].forEach(n=>c.fillText('N='+n,X(n)-14,H-10));
     c.strokeStyle=css('--sub');c.setLineDash([5,5]);c.beginPath();c.moveTo(L,Y(p));c.lineTo(W-R,Y(p));c.stroke();c.setLineDash([]);
@@ -92,7 +92,7 @@ function segs(box,items,cur,cb){items.forEach(([k,n])=>{const b=el('button',k===
     render(`第 ${hist.length-1} 轮：8 遍里答对 ${ok} 遍（方块里的数字是用了第几种习惯）。${mean===0||mean===1?'这 8 遍全对或全错，没有可比的，这一轮不更新。':'答对的那几遍所用的习惯被加强了。'}`);}
   function plot(){const W=cv.width,H=cv.height,L=40,R2=40,T=12,B=26;c.clearRect(0,0,W,H);
     const X=i=>L+i/MAXR*(W-L-R2),YA=v=>T+(1-v)*(H-T-B),YL=v=>T+(1-v/450)*(H-T-B);
-    c.font='12px system-ui,sans-serif';c.strokeStyle=css('--line');c.lineWidth=1;c.fillStyle=css('--sub');
+    c.font='12px '+css('--sans');c.strokeStyle=css('--line');c.lineWidth=1;c.fillStyle=css('--sub');
     [0,.5,1].forEach(g=>{c.beginPath();c.moveTo(L,YA(g));c.lineTo(W-R2,YA(g));c.stroke();c.fillText(Math.round(g*100)+'%',4,YA(g)+4);});
     c.fillText('0',W-R2+6,YL(0)+4);c.fillText('450',W-R2+4,YL(450)+10);c.fillText('第 '+MAXR+' 轮',W-R2-44,H-8);c.fillText('第 0 轮',L,H-8);
     [['acc','--green',YA],['len','--blue',YL]].forEach(([k,col,Y])=>{c.strokeStyle=css(col);c.lineWidth=3;c.beginPath();hist.forEach((h,i)=>i?c.lineTo(X(i),Y(h[k])):c.moveTo(X(i),Y(h[k])));c.stroke();});}

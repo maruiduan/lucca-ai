@@ -52,10 +52,12 @@ python3 scripts/build_fonts.py --source /tmp/NotoSerifSC.ttf
 python3 scripts/build_fonts.py --check
 ```
 
-The builder verifies the input and license hashes. The offline check compares
-the saved Unicode maps with the page headings and enforces a 40 KiB limit per
-page. Check in the subsets under `site/assets/fonts/`. Normal builds and CI
-use them directly. The stamp step rewrites their URLs in the HTML.
+The builder verifies the input TTF hash. Both modes check the hashes of
+`OFL.txt` and `NOTICE.txt`. The offline check flags missing or orphaned subsets,
+compares each Unicode map with the page headings and checks font names,
+weight and the 40 KiB limit per page. Check in the subsets under
+`site/assets/fonts/`. Normal builds and CI use them directly. The stamp step
+rewrites their URLs in the HTML.
 
 ## Tests and deployment
 
@@ -70,7 +72,9 @@ The E2E suite uses Chrome DevTools Protocol over a pipe. Install Google Chrome
 on PATH as `google-chrome` or set `CHROME_PATH` to its executable. It serves
 `dist/` on loopback with the upload script's HTML CSP and stubs Baidu analytics
 in Chrome. It checks all pages at 320, 375 and 1280 px, navigation, keyboard
-focus, interactive examples, graphics, title fonts and browser errors.
+focus, interactive examples, graphics, title fonts and browser errors. It also
+checks the home preview at 832 and 1440 px with 1× and 2× scaling and tests
+experiment labels and code with a 32 px browser default.
 The home page contains all 19 article links in its HTML.
 
 The master workflow stamps static assets and uploads to OSS in Hong Kong.

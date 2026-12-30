@@ -51,7 +51,7 @@ var _hmt = _hmt || [];
 <body>
 <div class="progress" id="progress"></div>
 <div class="sbar ui" id="sbar" aria-hidden="true" inert><button id="sb-toc" aria-label="打开目录">目录</button><span id="sb-cur"></span><button id="fs-m" aria-label="缩小字号">A−</button><button id="fs-p" aria-label="放大字号">A+</button></div>
-<div class="sheet ui" id="sheet" hidden><div class="sheet-bg" id="sheet-bg"></div><div class="sheet-body" role="dialog" aria-label="目录"><div class="sheet-h"><b>目录</b><button id="sheet-x" aria-label="关闭">关闭</button></div><ol id="sheet-list"></ol></div></div>
+<div class="sheet ui" id="sheet" hidden><div class="sheet-bg" id="sheet-bg"></div><div class="sheet-body" role="dialog" aria-label="目录"><div class="sheet-h"><b>目录</b><button id="sheet-x">关闭</button></div><ol id="sheet-list"></ol></div></div>
 <div class="wrap">
 <nav class="crumb"><a class="home" href="https://www.lucca.top/" aria-label="回 lucca 首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg><span>lucca</span></a><span>›</span><a href="../">AI 是怎么回事</a><span>›</span><span>第 11 篇</span></nav>
 <article id="art">
@@ -91,7 +91,7 @@ var _hmt = _hmt || [];
  <div class="lg"><span class="k1">系统提示</span><span class="k2">工具说明书</span><span class="k3">项目说明</span><span class="k4">对话与想法</span><span class="k5">工具结果</span><span class="k6">摘要</span></div>
  <div class="kpis"><div class="kpi">当前上下文<b id="bud-cur">—</b></div><div class="kpi">窗口上限<b>200K</b></div><div class="kpi">累计读过的 token<b class="ac" id="bud-tot">—</b></div></div>
  <p class="pipe-cap" id="bud-cap" style="min-height:3.4em"></p>
- <p class="lbl limit"><b>说明</b>示意数字：假设系统提示 3K、工具说明书 12K、项目说明 4K，每圈新增想法约 0.8K、工具结果约 6K（瘦身后约 1.5K）；窗口按 200K 算，压缩在 160K 时触发、压成 8K 摘要。真实系统差别很大，而且很多服务对重复出现的开头部分有缓存折扣，这里没算。</p>
+ <p class="lbl limit"><b>说明：</b>数字仅作示意。假设系统提示 3K、工具说明书 12K、项目说明 4K，每圈新增想法约 0.8K、工具结果约 6K（瘦身后约 1.5K）；窗口按 200K 算，压缩在 160K 时触发、压成 8K 摘要。真实系统差别很大，而且很多服务对重复出现的开头部分有缓存折扣，这里没算。</p>
 </div>
 <p>几个直观的结论：<b>工具结果是大头</b>；就算窗口没满，每一圈的成本也在变高；什么都不做，几十圈后就会撞上限。Anthropic 在讲多智能体研究系统时给过一组数字：在他们的数据里，智能体用的 token 大约是普通聊天的 <b>4 倍</b>，多智能体系统约 <b>15 倍</b>。</p>
 
@@ -133,7 +133,7 @@ var _hmt = _hmt || [];
  <div class="items" id="cmp-items"></div>
  <p class="lbl" style="margin-bottom:2px">压缩完，它继续干。下一步它要决定怎么改：</p>
  <div class="verdict" id="cmp-v"></div>
- <p class="lbl limit"><b>说明</b>记录和 token 数是虚构的示例。黄色竖条标出的是「当时不起眼、后来很要紧」的细节。</p>
+ <p class="lbl limit"><b>说明：</b>记录和 token 数是虚构的示例。黄色竖条标出的是「当时不起眼、后来很要紧」的细节。</p>
 </div>
 <p>Anthropic 给写压缩提示词的人的建议是：<b>先追求不漏</b>（宁可多留），<b>再慢慢追求精简</b>。而最安全、最轻的一种压缩，是只把<b>很久以前的工具原始结果清掉</b>：调用过了、结论已经写进后面的想法里，原文就没必要一直留着。</p>
 
@@ -167,7 +167,7 @@ var _hmt = _hmt || [];
  <div class="kpis"><div class="kpi">返回大小<b class="ac" id="trim-tk">—</b></div><div class="kpi">比原来少<b id="trim-pc">—</b></div></div>
  <div class="rawbox" id="trim-out" style="max-height:260px"></div>
  <p class="pipe-cap" id="trim-cap" style="min-height:3em"></p>
- <p class="lbl limit"><b>说明</b>订单是虚构的；token 数按「每 4 个英文字符约 1 个 token」粗略估算。</p>
+ <p class="lbl limit"><b>说明：</b>订单是虚构的；token 数按「每 4 个英文字符约 1 个 token」粗略估算。</p>
 </div>
 <p>常见的瘦身办法：<b>只返回需要的字段</b>，去掉内部编号、时间戳这类模型用不上的；<b>分页和截断</b>，并告诉模型还有多少条、怎么取下一页；<b>出错时给一句有用的提示</b>，而不是一整屏报错堆栈；对很长的日志，只返回开头、结尾和含 error 的行。</p>
 
@@ -176,7 +176,7 @@ var _hmt = _hmt || [];
 <p>Anthropic 的多智能体研究系统就是这么搭的：在他们的内部评测里，一个 Opus 4 主智能体带几个 Sonnet 4 子智能体，比单个 Opus 4 智能体<b>好 90.2%</b>；代价是 token 用量大约是普通聊天的 15 倍。什么时候值得这样分、子智能体之间怎么配合，留到第 7 篇「记忆与子任务」细讲。</p>
 
 <h2 id="s10"><span class="k">10</span>记住这些就够了</h2>
-<ol class="keep">
+<ol class="keep" role="list">
 <li>上下文工程 = 每一步替模型决定<b>放什么、丢什么、压成什么样</b>。目标是<b>最少、但信息量最高</b>的那组 token。</li>
 <li>上下文不是越多越好：<b>贵</b>（每圈都要重读）、<b>慢</b>，还会<b>越长越糊涂</b>，中间的信息最容易被忽略。</li>
 <li>四种办法：<b>写</b>（笔记）、<b>选</b>（即用即取）、<b>压</b>（摘要、清理旧工具结果）、<b>隔</b>（子任务）。压缩要先保证不漏关键约束。</li>

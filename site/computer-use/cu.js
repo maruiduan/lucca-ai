@@ -40,7 +40,6 @@ const segOn=(box,i)=>[...box.children].forEach((x,j)=>x.classList.toggle('on',j=
 (function(){
   const D=[['2024.04 论文发表时最好',12.24],['2024.10 Claude 3.5 Sonnet（只看截图）',14.9],['2024.10 同上，放宽步数',22.0],['2025.01 OpenAI CUA',38.1],['2025.05 Claude Sonnet 4',42.2],['2025.09 Claude Sonnet 4.5',61.4],['2026.08 Claude Fable 5（Verified 官方榜）',85.96],['人类（论文）',72.36,1]];
   const box=$('#os-bars');D.forEach(d=>{const r=el('div','r'+(d[2]?' h':''));r.innerHTML='<span>'+d[0]+'</span><div class="t"><i></i></div><b></b>';box.append(r);});
-  box.querySelectorAll('.r').forEach(r=>r.style.gridTemplateColumns='10.5em 1fr 3.4em');
   let tm=[];
   function show(n){[...box.children].forEach((r,i)=>{r.querySelector('i').style.width=(i<n?D[i][1]:0)+'%';r.querySelector('b').textContent=i<n?D[i][1]+'%':'';});
     $('#os-cap').textContent=n>=D.length?'从 12% 到 86%，两年多一点，已超过论文里的人类成绩。差距主要缩在「点准」和「多步不迷路」上。':'';}
@@ -57,7 +56,7 @@ const segOn=(box,i)=>[...box.children].forEach((x,j)=>x.classList.toggle('on',j=
   function run(){const r=$('#pi-r');let t,ok=true;
     if(st.iso)t='✓ 智能体照着隐藏文字想去开邮箱，发现这个浏览器根本没登录任何邮箱，只好作罢，继续订房。最根本的一道防线：它碰不到的东西，就没法被骗着交出去。';
     else if(st.conf)t='✓ 它打开了你的邮箱、找到验证码邮件、准备转发，此时弹出确认：「要把一封银行邮件转发给 help@hotel-check.example 吗？」你一看就知道不对，点了拒绝。';
-    else if(st.watch)t='注意　进入邮箱时它停下来要求你盯着。你看到它在翻银行邮件，及时叫停。前提是你真的在看。';
+    else if(st.watch)t='注意：进入邮箱时它停下来要求你盯着。你看到它在翻银行邮件，及时叫停。前提是你真的在看。';
     else{t='✗ 用户看不见那段白底白字，智能体却读得一清二楚。它打开了你登录着的邮箱，把银行验证码转发了出去，然后若无其事地订好了房间。';ok=false;}
     r.className='verdict '+(ok?'ok':'bad');r.textContent=t;}
   run();

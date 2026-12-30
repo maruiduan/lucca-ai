@@ -27,7 +27,7 @@ var _hmt = _hmt || [];
 <body>
 <div class="progress" id="progress"></div>
 <div class="sbar ui" id="sbar" aria-hidden="true" inert><button id="sb-toc" aria-label="打开目录">目录</button><span id="sb-cur"></span><button id="fs-m" aria-label="缩小字号">A−</button><button id="fs-p" aria-label="放大字号">A+</button></div>
-<div class="sheet ui" id="sheet" hidden><div class="sheet-bg" id="sheet-bg"></div><div class="sheet-body" role="dialog" aria-label="目录"><div class="sheet-h"><b>目录</b><button id="sheet-x" aria-label="关闭">关闭</button></div><ol id="sheet-list"></ol></div></div>
+<div class="sheet ui" id="sheet" hidden><div class="sheet-bg" id="sheet-bg"></div><div class="sheet-body" role="dialog" aria-label="目录"><div class="sheet-h"><b>目录</b><button id="sheet-x">关闭</button></div><ol id="sheet-list"></ol></div></div>
 <div class="wrap">
 <nav class="crumb"><a class="home" href="https://www.lucca.top/" aria-label="回 lucca 首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg><span>lucca</span></a><span>›</span><a href="../">AI 是怎么回事</a><span>›</span><span>第 3 篇</span></nav>
 <article id="art">
@@ -72,7 +72,7 @@ var _hmt = _hmt || [];
 
 <h2 id="s3"><span class="k">03</span>第二步：让人来比较（奖励模型）</h2>
 <p>示范很贵：写一篇「完美回答」需要专业知识和时间。但<b>比较</b>容易得多：给你两个回答，说出哪个更好，几秒钟就行。所以第二步换个方式收集人类的意见：</p>
-<ol class="steps">
+<ol class="steps" role="list">
 <li>让模型对同一个问题生成几个不同的回答；</li>
 <li>请标注员比较、排序；</li>
 <li>用这些比较结果训练一个<strong>奖励模型</strong>：输入一个回答，输出一个分数，分数要能预测「人会更喜欢哪个」。</li>
@@ -85,7 +85,7 @@ var _hmt = _hmt || [];
  <div class="lbl" style="margin-top:6px">奖励模型从你的选择里学到的「口味」（每个特点加分还是减分）：</div>
  <div class="cands" id="rm-w"></div>
  <div class="row"><button id="rm-skip">跳过，用一套「典型标注员」的选择</button><button id="rm-reset">重新标注</button></div>
- <p class="lbl limit"><b>示意模型</b>玩具：这个奖励模型只认 5 个我们预先标好的特点，用你的每次选择做一次梯度更新（Bradley–Terry 模型）。真实奖励模型本身就是一个大语言模型，直接读整段回答来打分，用的是几万到几十万次人类比较。</p>
+ <p class="lbl limit"><b>示意模型：</b>这个奖励模型只认 5 个我们预先标好的特点，用你的每次选择做一次梯度更新（Bradley–Terry 模型）。真实奖励模型本身就是一个大语言模型，直接读整段回答来打分，用的是几万到几十万次人类比较。</p>
 </div>
 
 <h2 id="s4"><span class="k">04</span>第三步：强化学习，以及「钻空子」</h2>
@@ -126,7 +126,7 @@ var _hmt = _hmt || [];
 <p>副作用也来自这里。最典型的是<strong>谄媚</strong>：人往往更喜欢被认同，按人类偏好训练，模型就可能学会顺着用户说。2025 年 4 月，OpenAI 公开撤回了一次 GPT-4o 更新，原因正是它变得过于奉承，并解释说部分原因在于过于看重用户的短期反馈（比如点赞）。小实验 ③ 里的「钻空子」，在现实中真实存在。</p>
 
 <h2 id="s7"><span class="k">07</span>记住这些就够了</h2>
-<ol class="keep">
+<ol class="keep" role="list">
 <li>后训练把会续写的基础模型变成会回答的助手：先<b>照示范学</b>（指令微调），再<b>按人类偏好调</b>（RLHF 或 DPO）。</li>
 <li>人类比较回答比写回答容易，所以用比较数据训练<b>奖励模型</b>，再用强化学习放大高分回答；要用「缰绳」防止模型钻奖励模型的空子。</li>
 <li>模型的语气、拒绝、格式，乃至谄媚这样的毛病，很多都来自后训练：它学的是<b>人喜欢什么</b>，而这不总等于<b>什么是对的</b>。</li>

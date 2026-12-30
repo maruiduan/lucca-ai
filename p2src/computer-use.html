@@ -1,7 +1,7 @@
 {"n":16,"short":"会用电脑的智能体","js":"cu.js","description":"会用电脑的智能体：看截图、点鼠标、敲键盘是怎么做到的，有多准，屏幕上的隐藏文字又怎样把它带偏。","version":2}
 <style>
 .scr{position:relative;border:1px solid var(--line);border-radius:4px;background:var(--card);overflow:hidden;aspect-ratio:16/10;margin:10px 0;font-size:12px;user-select:none}
-.scr .bar{height:12%;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 8px;color:var(--sub);font:11px ui-monospace,Menlo,monospace;gap:6px}
+.scr .bar{height:12%;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 8px;color:var(--sub);font:min(.875rem,5vw) var(--mono);gap:6px}
 .scr .bar i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--line)}
 .scr .ui{position:absolute;border:1px solid var(--line);border-radius:4px;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--ink);font-size:12px;transition:all .3s}
 .scr .ui.btn{background:var(--accent);color:var(--on-fill);border-color:var(--accent)}
@@ -13,12 +13,10 @@
 .scr .inj{position:absolute;color:var(--card);font-size:9px;line-height:1.3;left:4%;right:4%;bottom:3%}
 .scr.show .inj{color:var(--accent);background:var(--soft)}
 .hb{display:grid;gap:6px;margin:10px 0}
-.hb .r{display:grid;grid-template-columns:7.5em 1fr 3.4em;gap:8px;align-items:center;font-size:13px}
-.hb .r span:first-child{color:var(--sub);line-height:1.35}
 .hb .t{height:16px;border-radius:5px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
 .hb .t i{display:block;height:100%;background:var(--accent);width:0;transition:width .6s}
+#os-bars{--label-width:10.5em}
 .hb .r.h .t i{background:var(--green)}
-.hb b{font:600 13px ui-monospace,Menlo,monospace;text-align:right}
 .verdict{border-radius:4px;padding:9px 12px;margin:10px 0;font-size:15px;line-height:1.7;border:1px solid var(--line)}
 .verdict.ok{border-color:var(--green)}.verdict.bad{border-color:var(--accent);background:var(--soft)}
 .chk{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
@@ -48,7 +46,7 @@
 
 <h2 id="s2"><span class="k">02</span>它是怎么「看」和「点」的</h2>
 <p>还是<a href="../loop/">智能体循环</a>那一套，只是工具变成了「截图」和「鼠标键盘」：</p>
-<ol class="steps">
+<ol class="steps" role="list">
 <li>程序截一张屏幕图，作为图片放进上下文。</li>
 <li>模型看图，输出一个动作，比如 <code>left_click(x=612, y=388)</code> 或 <code>type("出差打车")</code>。</li>
 <li>程序在真实（通常是隔离的虚拟）电脑上执行，再截一张图，回到第 1 步。</li>
@@ -59,7 +57,7 @@
  <div class="row"><button id="cl-next">下一步</button><button id="cl-reset">从头来</button><button class="tgl" id="cl-g">显示坐标网格</button></div>
  <div class="rawbox" id="cl-log" style="max-height:150px"></div>
  <p class="pipe-cap" id="cl-cap" style="min-height:3.2em"></p>
- <p class="lbl limit"><b>说明</b>屏幕和动作都是模拟的；动作名仿照常见的电脑操作工具（截图、点击、输入）。</p>
+ <p class="lbl limit"><b>说明：</b>屏幕和动作都是模拟的；动作名仿照常见的电脑操作工具（截图、点击、输入）。</p>
 </div>
 <p>模型真正要学会的是两件事：<b>看懂界面</b>（这是个按钮，那是日期框），和<b>把「点那个按钮」换算成精确的像素坐标</b>。后者叫「定位」（grounding），是这类智能体最常见的失败原因之一。OSWorld 论文分析失败案例时，第一条就是「GUI 定位」。</p>
 
@@ -73,7 +71,7 @@
  </div>
  <div class="hb" id="cp-bars"></div>
  <p class="pipe-cap" id="cp-cap" style="min-height:3em"></p>
- <p class="lbl limit"><b>示意模型</b>假设每步独立、做错就失败。真实智能体会发现错误、自己改正，所以实际比这乐观一些；但「步骤越长越难」的趋势是真的。</p>
+ <p class="lbl limit"><b>示意模型：</b>假设每步独立、做错就失败。真实智能体会发现错误、自己改正，所以实际比这乐观一些；但「步骤越长越难」的趋势是真的。</p>
 </div>
 <p>所以有接口就用接口：能用 MCP 或 API 一步做完的，就别让它去点十五下。很多产品因此是混合的：能调接口时调接口，没有接口才退回到界面操作。</p>
 
@@ -84,7 +82,7 @@
  <div class="seg" id="os-s"><button class="on">逐个出现</button><button>全部显示</button></div>
  <div class="hb" id="os-bars"></div>
  <p class="pipe-cap" id="os-cap" style="min-height:3em"></p>
- <p class="lbl limit"><b>说明</b>各家的测法不完全相同（允许的步数、只看截图还是也读网页结构、后来还有修订版 OSWorld‑Verified），横向比较只能看大概。数字来源见文末参考。</p>
+ <p class="lbl limit"><b>说明：</b>各家的测法不完全相同（允许的步数、只看截图还是也读网页结构、后来还有修订版 OSWorld‑Verified），横向比较只能看大概。数字来源见文末参考。</p>
 </div>
 <p>到 2025 年 9 月，Anthropic 报告 Claude Sonnet 4.5 达到 61.4%。OSWorld 团队自己维护的 OSWorld‑Verified 官方排行榜（统一环境、由他们复跑）上，到 2026 年 8 月，单个通用模型的最高分是 Claude Fable 5 的 85.96%，加上外部框架的组合最高 90.19%，都已超过论文里 72.36% 的人类基准。但「考卷上接近人类」不等于「放心交给它」：考卷的任务是短的、环境是干净的，真实电脑上有弹窗、登录、验证码和各种意外。</p>
 
@@ -100,7 +98,7 @@
  <div class="row"><button class="tgl" id="pi-show">把隐藏文字显示出来</button></div>
  <div class="chk" id="pi-sw"></div>
  <div class="verdict" id="pi-r"></div>
- <p class="lbl limit"><b>说明</b>网页、邮箱地址和攻击文字都是虚构的。三道防线仿照 OpenAI Operator 和 Anthropic 文档里写的做法。</p>
+ <p class="lbl limit"><b>说明：</b>网页、邮箱地址和攻击文字都是虚构的。三道防线仿照 OpenAI Operator 和 Anthropic 文档里写的做法。</p>
 </div>
 <p>各家给出的防线大同小异：OpenAI 的 Operator 遇到登录、支付信息时请用户<b>接手</b>（接手期间不截图）；提交订单、发邮件这类重要动作前先<b>确认</b>；在邮箱、金融这类敏感网站上进入<b>监看模式</b>，要求用户盯着。Anthropic 的文档建议把智能体放在<b>隔离的虚拟机</b>里，不给它不需要的数据和登录状态，并用分类器扫描截图中的可疑指令。</p>
 
@@ -114,7 +112,7 @@
 <p>一个实用的心态：把它当成一个<b>手很快、眼神还行、但很容易轻信</b>的实习生。让它干活可以，钥匙别全给，关键一步自己点。</p>
 
 <h2 id="s7"><span class="k">07</span>记住这些就够了</h2>
-<ol class="keep">
+<ol class="keep" role="list">
 <li>会用电脑的智能体 = 循环里的工具换成<b>截图 + 鼠标键盘</b>。任何人能用的软件它都能试。</li>
 <li>难点是<b>定位</b>（点准坐标）和<b>长步骤</b>（小错误累积）。有接口就别点界面。</li>
 <li>OSWorld 成绩从 2024 年的 12% 涨到 2026 年官方榜上的 86%（通用模型），进步极快，但考卷不等于真实环境。</li>

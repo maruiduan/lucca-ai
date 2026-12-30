@@ -27,7 +27,7 @@ var _hmt = _hmt || [];
 <body>
 <div class="progress" id="progress"></div>
 <div class="sbar ui" id="sbar" aria-hidden="true" inert><button id="sb-toc" aria-label="打开目录">目录</button><span id="sb-cur"></span><button id="fs-m" aria-label="缩小字号">A−</button><button id="fs-p" aria-label="放大字号">A+</button></div>
-<div class="sheet ui" id="sheet" hidden><div class="sheet-bg" id="sheet-bg"></div><div class="sheet-body" role="dialog" aria-label="目录"><div class="sheet-h"><b>目录</b><button id="sheet-x" aria-label="关闭">关闭</button></div><ol id="sheet-list"></ol></div></div>
+<div class="sheet ui" id="sheet" hidden><div class="sheet-bg" id="sheet-bg"></div><div class="sheet-body" role="dialog" aria-label="目录"><div class="sheet-h"><b>目录</b><button id="sheet-x">关闭</button></div><ol id="sheet-list"></ol></div></div>
 <div class="wrap">
 <nav class="crumb"><a class="home" href="https://www.lucca.top/" aria-label="回 lucca 首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg><span>lucca</span></a><span>›</span><a href="../">AI 是怎么回事</a><span>›</span><span>第 7 篇</span></nav>
 <article id="art">
@@ -99,7 +99,7 @@ var _hmt = _hmt || [];
 
 <h2 id="s4"><span class="k">04</span>推理模型：用强化学习练出「会想」</h2>
 <p>思维链提示是「请它先想」，推理模型则是在后训练里<b>专门训练它想</b>。DeepSeek-R1 的论文把做法讲得很清楚，核心出奇简单：</p>
-<ol class="steps">
+<ol class="steps" role="list">
 <li>找大量<b>答案可以自动判对错</b>的题：数学题（对一下最终答案）、编程题（跑一下测试）。</li>
 <li>让模型对每道题写好几遍，每遍都先在 &lt;think&gt; 标签里写思考过程，再给答案。</li>
 <li>只按两条规则打分：<b>答案对不对</b>、<b>格式对不对</b>。不评价过程写得好不好，也不用人类标注者。</li>
@@ -130,7 +130,7 @@ var _hmt = _hmt || [];
 <div class="note">怎么用：数学、编程、复杂分析、需要多步规划的问题，选推理模型或打开「深度思考」；简单问答、润色、聊天，用普通模型就好，又快又便宜。用推理模型时，<b>把目标和条件说清楚就够了</b>，不必再写「请一步步想」，它本来就会。</div>
 
 <h2 id="s6"><span class="k">06</span>记住这些就够了</h2>
-<ol class="keep">
+<ol class="keep" role="list">
 <li>模型每个 token 的计算量是固定的，<b>写出中间步骤 = 多给它思考的时间</b>。这就是思维链有用的原因。</li>
 <li>推理模型用强化学习，在<b>能自动判对错</b>的题上反复练，只奖励答对，「先拆解、再验算」的习惯和更长的思考就自己长出来了。</li>
 <li>多想、多投票都要花更多计算，而且只对难题划算；思维链也不一定忠实反映模型「真正」怎么想的。</li>

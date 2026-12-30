@@ -27,7 +27,7 @@ var _hmt = _hmt || [];
 <body>
 <div class="progress" id="progress"></div>
 <div class="sbar ui" id="sbar" aria-hidden="true" inert><button id="sb-toc" aria-label="打开目录">目录</button><span id="sb-cur"></span><button id="fs-m" aria-label="缩小字号">A−</button><button id="fs-p" aria-label="放大字号">A+</button></div>
-<div class="sheet ui" id="sheet" hidden><div class="sheet-bg" id="sheet-bg"></div><div class="sheet-body" role="dialog" aria-label="目录"><div class="sheet-h"><b>目录</b><button id="sheet-x" aria-label="关闭">关闭</button></div><ol id="sheet-list"></ol></div></div>
+<div class="sheet ui" id="sheet" hidden><div class="sheet-bg" id="sheet-bg"></div><div class="sheet-body" role="dialog" aria-label="目录"><div class="sheet-h"><b>目录</b><button id="sheet-x">关闭</button></div><ol id="sheet-list"></ol></div></div>
 <div class="wrap">
 <nav class="crumb"><a class="home" href="https://www.lucca.top/" aria-label="回 lucca 首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg><span>lucca</span></a><span>›</span><a href="../">AI 是怎么回事</a><span>›</span><span>第 1 篇</span></nav>
 
@@ -171,7 +171,7 @@ var _hmt = _hmt || [];
   <div class="temp-row"><span>0.1 稳重</span><span>2.0 放飞</span></div>
   <div class="row" id="nt-tq"><span class="lbl">快速设：</span><button data-t="0.2">0.2</button><button data-t="1">1.0</button><button data-t="1.8">1.8</button></div>
  </div>
- <p class="lbl limit"><b>示意模型</b>这是一个<b>玩具模型</b>：它只在约 70 句我们手写的短句上「数次数」（三元语法 n-gram），最多只看前 2 个词（黄色高亮的部分），分数就是出现次数的对数。真实的大模型用的是前面讲的 Transformer，词表有几万个 token，能看前面成千上万个 token，但「出概率、按温度抽一个、接上再猜」这个流程是一样的。</p>
+ <p class="lbl limit"><b>示意模型：</b>只在约 70 句我们手写的短句上「数次数」（三元语法 n-gram），最多只看前 2 个词（黄色高亮的部分），分数就是出现次数的对数。真实的大模型用的是前面讲的 Transformer，词表有几万个 token，能看前面成千上万个 token，但「出概率、按温度抽一个、接上再猜」这个流程是一样的。</p>
 </div>
 <p>多玩几次，你大概会发现：</p>
 <ul>
@@ -204,7 +204,7 @@ var _hmt = _hmt || [];
 <p>除了显卡，还要用到：海量的训练文字和清洗数据的流水线；把几千块显卡连成一台「超级计算机」的高速网络；以及让上千亿参数稳定训练的各种工程技巧。这些我们会在「预训练」那篇里展开。</p>
 
 <h2 id="s11"><span class="k">11</span>记住这些就够了</h2>
-<ol class="keep">
+<ol class="keep" role="list">
 <li>LLM 本质上是在<b>猜下一个 token</b>：算出所有候选的概率，抽一个，接上，再猜。长回答就是这样一个一个接出来的。</li>
 <li>它猜之前要做三件事：把文字<b>切成 token</b>，把 token <b>变成向量</b>，再用<b>注意力</b>让每个词结合上下文。Transformer 就是把这几步叠了几十上百层。</li>
 <li><b>温度</b>决定它保守还是大胆。它说得再流畅也只是「最可能的接法」，不保证是事实，重要的信息要自己核对。</li>
