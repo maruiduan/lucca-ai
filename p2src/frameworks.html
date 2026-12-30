@@ -4,17 +4,15 @@
 .code .c{color:var(--sub)}.code .k{color:var(--blue)}.code .hid{display:none;background:var(--gold-soft)}
 .code.open .hid{display:block}
 .pat{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:12px 0;min-height:90px;padding:8px;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
-.pat .n{border:1px solid var(--line);border-radius:4px;padding:5px 9px;font-size:13px;background:var(--card);text-align:center;line-height:1.4}
+.pat .n{border:1px solid var(--line);border-radius:4px;padding:5px 9px;font-size:.875rem;background:var(--card);text-align:center;line-height:1.4}
 .pat .n.l{border-color:var(--blue);color:var(--blue)}.pat .n.g{border-color:var(--gold)}
-.pat .a{color:var(--sub);font-size:13px}.pat .col{display:flex;flex-direction:column;gap:5px}
+.pat .a{color:var(--sub);font-size:.875rem}.pat .col{display:flex;flex-direction:column;gap:5px}
 .nodes{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;align-items:center}
 .nodes .n{border:1px solid var(--line);border-radius:4px;padding:6px 10px;font-size:var(--caption);background:var(--bg);transition:all .3s}
 .nodes .n.done{border-color:var(--green);background:var(--blue-soft)}.nodes .n.redo{border-color:var(--gold);background:var(--gold-soft)}
 .nodes .n.x{border-color:var(--accent);background:var(--soft)}.nodes .n.cp:after{content:" 已保存";font-size:.875em;color:var(--green)}
 .nodes .a{color:var(--sub)}
-.qa{display:grid;gap:8px;margin:10px 0}.qa .q{font-size:14.5px}
-.verdict{border-radius:4px;padding:9px 12px;margin:10px 0;font-size:15px;line-height:1.7;border:1px solid var(--line)}
-.verdict.ok{border-color:var(--green)}.verdict.bad{border-color:var(--accent);background:var(--soft)}
+.qa{display:grid;gap:8px;margin:10px 0}.qa .q{font-size:var(--caption)}
 </style>
 <h1>LangChain 等框架：搭智能体的现成积木</h1>
 <p class="meta-line"><span>第二部分 · 智能体</span><span>第 10 篇</span><span>约 13 分钟</span><span>4 个小实验</span></p>
@@ -112,7 +110,7 @@
  <a href="../coding/"><small>← 上一篇</small>编程智能体</a>
  <a class="nx" href="../eval-safety/"><small>下一篇 →</small>评测与安全</a>
 </div>
-<h2 id="refs" style="font-size:18px"><span class="k">参考</span>想看原版的话</h2>
+<h2 id="refs"><span class="k">参考</span>想看原版的话</h2>
 <ol class="refs">
 <li>Anthropic，<a href="https://www.anthropic.com/engineering/building-effective-agents" rel="noopener">Building effective agents</a>（2024 年 12 月 19 日）。工作流与智能体、五种工作流、关于框架的建议。</li>
 <li><a href="https://github.com/langchain-ai/langchain" rel="noopener">langchain-ai/langchain（GitHub 仓库）</a>：仓库建于 2022 年 10 月 17 日；2026 年 10 月 22 日 GitHub 显示 148,269 星。作者 Harrison Chase，另见 <a href="https://en.wikipedia.org/wiki/LangChain" rel="noopener">维基百科</a>。</li>

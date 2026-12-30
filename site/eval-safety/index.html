@@ -9,7 +9,7 @@
 <title>评测与安全 · AI 是怎么回事 · lucca</title>
 <!--seo--><meta name="description" content="智能体评测与安全：怎么判断一个智能体靠不靠谱，什么是提示词注入，哪些防御办法真正有用。"><link rel="canonical" href="https://ai.lucca.top/eval-safety/"><meta property="og:type" content="article"><meta property="og:site_name" content="AI 是怎么回事 · lucca"><meta property="og:title" content="评测与安全 · AI 是怎么回事 · lucca"><meta property="og:description" content="智能体评测与安全：怎么判断一个智能体靠不靠谱，什么是提示词注入，哪些防御办法真正有用。"><meta property="og:url" content="https://ai.lucca.top/eval-safety/"><meta property="og:locale" content="zh_CN"><meta property="og:image" content="https://ai.lucca.top/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI 是怎么回事 · lucca"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ai.lucca.top/og.png"><meta name="twitter:image:alt" content="AI 是怎么回事 · lucca"><!--/seo-->
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/ai.css?v=8">
+<link rel="stylesheet" href="../assets/ai.css?v=9">
 <style>@font-face{font-family:"Lucca Title";src:url(../assets/fonts/eval-safety.woff2) format("woff2");font-weight:400;font-display:swap;ascent-override:108%;descent-override:21.5%}</style>
 <style>
 .hb{display:grid;gap:8px;margin:10px 0}
@@ -17,13 +17,13 @@
 .hb .t i{display:block;height:100%;transition:width .5s}
 .hb .r.a .t i{background:var(--green)}.hb .r.b .t i{background:var(--accent)}.hb .r.c .t i{background:var(--blue)}
 .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
-.tri button{min-height:74px;line-height:1.4;font-size:13.5px;border-radius:4px;padding:6px}
-.tri button small{display:block;font-size:11.5px;color:var(--sub);margin-top:2px}
-.verdict{border-radius:4px;padding:9px 12px;margin:10px 0;font-size:15px;line-height:1.7;border:1px solid var(--line)}
-.verdict.ok{border-color:var(--green)}.verdict.bad{border-color:var(--accent);background:var(--soft)}.verdict.mid{border-color:var(--gold);background:var(--gold-soft)}
+.tri button{min-height:74px;padding:6px}
+.tri button small{display:block;font-size:.875rem;color:var(--sub);margin-top:2px}
 .gr{display:grid;gap:6px;margin:10px 0}
-.gi{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border:1px solid var(--line);border-radius:4px;padding:7px 10px;background:var(--bg);font-size:14px;line-height:1.55}
-.gi .st{font-size:12px;padding:1px 8px;border-radius:4px;border:1px solid var(--line);white-space:nowrap}
+.gi{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border:1px solid var(--line);border-radius:4px;padding:7px 10px;background:var(--bg);font-size:var(--caption);line-height:1.55}
+.gi small,.gi .st{font-size:.875rem}
+.gi .st{padding:1px 8px;border-radius:4px;border:1px solid var(--line)}
+@media (max-width:22rem){.tri,.gi{grid-template-columns:1fr}.gi .st{justify-self:start}}
 .gi.y .st{color:var(--green);border-color:var(--green)}.gi.n .st{color:var(--accent);border-color:var(--accent)}
 </style>
 <script>
@@ -150,7 +150,7 @@ var _hmt = _hmt || [];
  <a href="../frameworks/"><small>← 上一篇</small>LangChain 等框架</a>
  <a class="nx" href="../"><small>回到目录 →</small>AI 是怎么回事</a>
 </div>
-<h2 id="refs" style="font-size:18px"><span class="k">参考</span>想看原版的话</h2>
+<h2 id="refs"><span class="k">参考</span>想看原版的话</h2>
 <ol class="refs">
 <li>Yao 等，<a href="https://arxiv.org/abs/2406.12045" rel="noopener">τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains</a>（2024 年 6 月）。pass^k；gpt-4o 成功率不到 50%，零售 pass^8 不到 25%。</li>
 <li>Zheng 等，<a href="https://arxiv.org/abs/2306.05685" rel="noopener">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</a>（2023）。一致率超过 80%；位置、长度、自我偏好。</li>
@@ -165,6 +165,6 @@ var _hmt = _hmt || [];
 <footer>© <span id="y"></span> lucca.top</footer>
 </div>
 <script src="../assets/common.js?v=6"></script>
-<script src="es.js?v=2"></script>
+<script src="es.js?v=3"></script>
 </body>
 </html>

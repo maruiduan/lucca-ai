@@ -9,15 +9,13 @@
 <title>上下文工程 · AI 是怎么回事 · lucca</title>
 <!--seo--><meta name="description" content="上下文工程：智能体的上下文为什么越长越糊涂，以及记笔记、按需取、压缩、拆子任务四种应对办法。"><link rel="canonical" href="https://ai.lucca.top/context-eng/"><meta property="og:type" content="article"><meta property="og:site_name" content="AI 是怎么回事 · lucca"><meta property="og:title" content="上下文工程 · AI 是怎么回事 · lucca"><meta property="og:description" content="上下文工程：智能体的上下文为什么越长越糊涂，以及记笔记、按需取、压缩、拆子任务四种应对办法。"><meta property="og:url" content="https://ai.lucca.top/context-eng/"><meta property="og:locale" content="zh_CN"><meta property="og:image" content="https://ai.lucca.top/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI 是怎么回事 · lucca"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ai.lucca.top/og.png"><meta name="twitter:image:alt" content="AI 是怎么回事 · lucca"><!--/seo-->
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/ai.css?v=8">
+<link rel="stylesheet" href="../assets/ai.css?v=9">
 <style>@font-face{font-family:"Lucca Title";src:url(../assets/fonts/context-eng.woff2) format("woff2");font-weight:400;font-display:swap;ascent-override:108%;descent-override:21.5%}</style>
 <style>
-.stack{display:flex;height:34px;border-radius:4px;overflow:hidden;border:1px solid var(--line);background:var(--bg);margin:8px 0 4px;position:relative}
-.stack i{display:block;height:100%;transition:width .45s ease;min-width:0}
+.stack{height:34px;margin:8px 0 4px;position:relative}
 .stack .lim{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.55}
-.lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--sub);margin:4px 0}
-.lg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;background:var(--c)}
-.k1{--c:#8a8476}.k2{--c:#2f6f8f}.k3{--c:#b0812a}.k4{--c:#4f7a4a}.k5{--c:#a33a2b}.k6{--c:#7a5aa0}
+.k1{--c:var(--edge)}.k2{--c:var(--blue)}.k3{--c:var(--gold)}.k4{--c:var(--green)}.k5{--c:var(--accent)}.k6{--c:#7a5aa0}
+@media (prefers-color-scheme:dark){.k6{--c:#cdb0ef}}
 .items{display:grid;gap:6px;margin:10px 0}
 .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:start;font-size:1rem;line-height:1.6;padding:8px 12px;border-radius:4px;border:1px solid var(--line);background:var(--bg);transition:color .14s,background .14s}
 .it .tg{font-size:.875rem;color:var(--sub);margin-right:8px;white-space:nowrap}
@@ -25,14 +23,12 @@
 .it.gone{color:var(--sub);text-decoration:line-through;text-decoration-color:var(--accent)}
 .it.sum{border-color:var(--blue);background:var(--blue-soft)}
 .it.key{border-left:3px solid var(--gold)}
-.verdict{border-radius:4px;padding:9px 12px;margin:10px 0;font-size:15px;line-height:1.7;border:1px solid var(--line)}
-.verdict.ok{border-color:var(--green)}.verdict.bad{border-color:var(--accent);background:var(--soft)}
-.methods a{display:grid;grid-template-columns:3.75rem 1fr;gap:4px 12px;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text);font:var(--caption)/1.65 var(--sans)}
+.methods a{display:grid;grid-template-columns:3.75rem minmax(0,1fr);gap:4px 12px;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text);font:var(--caption)/1.65 var(--sans)}
 .methods a:first-child{border-top:1px solid var(--line)}
 .methods a>b{display:flex;align-items:center;align-self:start;gap:8px;color:var(--ink)}
 .methods svg{width:24px;height:24px;stroke:var(--accent);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .methods small{grid-column:2;color:var(--accent);font-size:.875rem}
-.methods a:hover small{text-decoration:underline}
+@media (hover:hover) and (pointer:fine){.methods a:hover small{text-decoration:underline}}
 .chk{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 </style>
 <script>
@@ -186,7 +182,7 @@ var _hmt = _hmt || [];
  <a href="../loop/"><small>← 上一篇</small>智能体循环</a>
  <a class="nx" href="../mcp/"><small>下一篇 →</small>MCP</a>
 </div>
-<h2 id="refs" style="font-size:18px"><span class="k">参考</span>想看原版的话</h2>
+<h2 id="refs"><span class="k">参考</span>想看原版的话</h2>
 <ol class="refs">
 <li>Anthropic，<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" rel="noopener">Effective context engineering for AI agents</a>（2025 年 9 月）。定义、注意力预算、即用即取、压缩、结构化笔记、子智能体。</li>
 <li>Liu 等，<a href="https://arxiv.org/abs/2307.03172" rel="noopener">Lost in the Middle: How Language Models Use Long Contexts</a>（2023）。U 形曲线；小实验 ② 的数据来自其表 6。</li>
@@ -200,6 +196,6 @@ var _hmt = _hmt || [];
 <footer>© <span id="y"></span> lucca.top</footer>
 </div>
 <script src="../assets/common.js?v=6"></script>
-<script src="ce.js?v=2"></script>
+<script src="ce.js?v=3"></script>
 </body>
 </html>

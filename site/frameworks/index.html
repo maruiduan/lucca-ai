@@ -9,24 +9,22 @@
 <title>LangChain 等框架 · AI 是怎么回事 · lucca</title>
 <!--seo--><meta name="description" content="LangChain 等智能体框架替你做了什么、要付出什么代价，什么时候值得用，什么时候直接写更好。"><link rel="canonical" href="https://ai.lucca.top/frameworks/"><meta property="og:type" content="article"><meta property="og:site_name" content="AI 是怎么回事 · lucca"><meta property="og:title" content="LangChain 等框架 · AI 是怎么回事 · lucca"><meta property="og:description" content="LangChain 等智能体框架替你做了什么、要付出什么代价，什么时候值得用，什么时候直接写更好。"><meta property="og:url" content="https://ai.lucca.top/frameworks/"><meta property="og:locale" content="zh_CN"><meta property="og:image" content="https://ai.lucca.top/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI 是怎么回事 · lucca"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ai.lucca.top/og.png"><meta name="twitter:image:alt" content="AI 是怎么回事 · lucca"><!--/seo-->
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/ai.css?v=8">
+<link rel="stylesheet" href="../assets/ai.css?v=9">
 <style>@font-face{font-family:"Lucca Title";src:url(../assets/fonts/frameworks.woff2) format("woff2");font-weight:400;font-display:swap;ascent-override:108%;descent-override:21.5%}</style>
 <style>
 .code{font:var(--code)/1.6 var(--mono);white-space:break-spaces;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin:10px 0}
 .code .c{color:var(--sub)}.code .k{color:var(--blue)}.code .hid{display:none;background:var(--gold-soft)}
 .code.open .hid{display:block}
 .pat{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:12px 0;min-height:90px;padding:8px;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
-.pat .n{border:1px solid var(--line);border-radius:4px;padding:5px 9px;font-size:13px;background:var(--card);text-align:center;line-height:1.4}
+.pat .n{border:1px solid var(--line);border-radius:4px;padding:5px 9px;font-size:.875rem;background:var(--card);text-align:center;line-height:1.4}
 .pat .n.l{border-color:var(--blue);color:var(--blue)}.pat .n.g{border-color:var(--gold)}
-.pat .a{color:var(--sub);font-size:13px}.pat .col{display:flex;flex-direction:column;gap:5px}
+.pat .a{color:var(--sub);font-size:.875rem}.pat .col{display:flex;flex-direction:column;gap:5px}
 .nodes{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;align-items:center}
 .nodes .n{border:1px solid var(--line);border-radius:4px;padding:6px 10px;font-size:var(--caption);background:var(--bg);transition:all .3s}
 .nodes .n.done{border-color:var(--green);background:var(--blue-soft)}.nodes .n.redo{border-color:var(--gold);background:var(--gold-soft)}
 .nodes .n.x{border-color:var(--accent);background:var(--soft)}.nodes .n.cp:after{content:" 已保存";font-size:.875em;color:var(--green)}
 .nodes .a{color:var(--sub)}
-.qa{display:grid;gap:8px;margin:10px 0}.qa .q{font-size:14.5px}
-.verdict{border-radius:4px;padding:9px 12px;margin:10px 0;font-size:15px;line-height:1.7;border:1px solid var(--line)}
-.verdict.ok{border-color:var(--green)}.verdict.bad{border-color:var(--accent);background:var(--soft)}
+.qa{display:grid;gap:8px;margin:10px 0}.qa .q{font-size:var(--caption)}
 </style>
 <script>
 var _hmt = _hmt || [];
@@ -144,7 +142,7 @@ var _hmt = _hmt || [];
  <a href="../coding/"><small>← 上一篇</small>编程智能体</a>
  <a class="nx" href="../eval-safety/"><small>下一篇 →</small>评测与安全</a>
 </div>
-<h2 id="refs" style="font-size:18px"><span class="k">参考</span>想看原版的话</h2>
+<h2 id="refs"><span class="k">参考</span>想看原版的话</h2>
 <ol class="refs">
 <li>Anthropic，<a href="https://www.anthropic.com/engineering/building-effective-agents" rel="noopener">Building effective agents</a>（2024 年 12 月 19 日）。工作流与智能体、五种工作流、关于框架的建议。</li>
 <li><a href="https://github.com/langchain-ai/langchain" rel="noopener">langchain-ai/langchain（GitHub 仓库）</a>：仓库建于 2022 年 10 月 17 日；2026 年 10 月 22 日 GitHub 显示 148,269 星。作者 Harrison Chase，另见 <a href="https://en.wikipedia.org/wiki/LangChain" rel="noopener">维基百科</a>。</li>

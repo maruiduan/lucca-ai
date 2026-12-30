@@ -1,7 +1,7 @@
 <!--title: 推理模型：先想一想，再回答-->
 <!--short: 推理模型-->
 <!--description: 推理模型是什么：为什么让模型「先想一想再回答」能明显提高数学和编程题的正确率，代价又是什么。-->
-<!--version: 5-->
+<!--version: 6-->
 <!--meta: <span>第一部分 · 大模型本身</span><span>第 7 篇</span><span>约 14 分钟</span><span>3 个小实验</span>-->
 <!--lead: 推理模型会在回答前先写一大段<strong>草稿</strong>（思维链），把难题拆成小步、一步步算、回头检查。道理很朴素：模型每写一个 token 只能做固定量的计算，<strong>多写草稿就等于多给它思考时间</strong>。2024 年起，人们开始用强化学习，专门把这种「先想再答」的习惯练出来。-->
 
@@ -97,7 +97,7 @@
 <li>多想、多投票都要花更多计算，而且只对难题划算；思维链也不一定忠实反映模型「真正」怎么想的。</li>
 </ol>
 <!--PN-->
-<h2 id="refs" style="font-size:18px"><span class="k">参考</span>想看原版的话</h2>
+<h2 id="refs"><span class="k">参考</span>想看原版的话</h2>
 <ol class="refs">
 <li>Wei 等，<a href="https://arxiv.org/abs/2201.11903" rel="noopener">Chain-of-Thought Prompting Elicits Reasoning in Large Language Models</a>（2022）。8 道例题、PaLM 540B、GSM8K。</li>
 <li>Kojima 等，<a href="https://arxiv.org/abs/2205.11916" rel="noopener">Large Language Models are Zero-Shot Reasoners</a>（2022）。“Let's think step by step”，MultiArith 17.7%→78.7%。</li>

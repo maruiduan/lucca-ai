@@ -1,7 +1,7 @@
 <!--title: 后训练：从会接话到会回答-->
 <!--short: 后训练-->
 <!--description: 后训练是怎么回事：指令微调和人类反馈强化学习（RLHF）如何把只会接话的模型变成会回答问题的助手。-->
-<!--version: 4-->
+<!--version: 5-->
 <!--meta: <span>第一部分 · 大模型本身</span><span>第 3 篇</span><span>约 14 分钟</span><span>3 个小实验</span>-->
 <!--lead: 后训练是在基础模型上<strong>再补一段课</strong>：先用人写的示范对话教它「答题的样子」（指令微调），再请人比较回答的好坏，用这些偏好把它推向更有用、更诚实、更安全的方向（人类反馈强化学习，RLHF）。它花的算力比预训练少得多，却决定了模型像不像一个好助手。-->
 
@@ -92,7 +92,7 @@
 <li>模型的语气、拒绝、格式，乃至谄媚这样的毛病，很多都来自后训练：它学的是<b>人喜欢什么</b>，而这不总等于<b>什么是对的</b>。</li>
 </ol>
 <!--PN-->
-<h2 id="refs" style="font-size:18px"><span class="k">参考</span>想看原版的话</h2>
+<h2 id="refs"><span class="k">参考</span>想看原版的话</h2>
 <ol class="refs">
 <li>Ouyang 等，<a href="https://arxiv.org/abs/2203.02155" rel="noopener">Training language models to follow instructions with human feedback</a>（InstructGPT，2022）及 OpenAI 博客 <a href="https://openai.com/index/instruction-following/" rel="noopener">Aligning language models to follow instructions</a>。三步法、13 亿 vs 1750 亿的对比、PPO。</li>
 <li>Andrej Karpathy，<a href="https://www.youtube.com/watch?v=zjkBMFhNj_g" rel="noopener">Intro to Large Language Models</a> 与 <a href="https://www.youtube.com/watch?v=7xTGNNLPyMI" rel="noopener">Deep Dive into LLMs like ChatGPT</a>。约十万条示范、标注说明、训练约一天。</li>

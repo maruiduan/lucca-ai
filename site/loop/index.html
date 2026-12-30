@@ -9,7 +9,7 @@
 <title>智能体循环 · AI 是怎么回事 · lucca</title>
 <!--seo--><meta name="description" content="智能体循环：AI 智能体怎样想一步、做一步，遇到工具出错或结果不对时如何发现问题并改计划。"><link rel="canonical" href="https://ai.lucca.top/loop/"><meta property="og:type" content="article"><meta property="og:site_name" content="AI 是怎么回事 · lucca"><meta property="og:title" content="智能体循环 · AI 是怎么回事 · lucca"><meta property="og:description" content="智能体循环：AI 智能体怎样想一步、做一步，遇到工具出错或结果不对时如何发现问题并改计划。"><meta property="og:url" content="https://ai.lucca.top/loop/"><meta property="og:locale" content="zh_CN"><meta property="og:image" content="https://ai.lucca.top/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI 是怎么回事 · lucca"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ai.lucca.top/og.png"><meta name="twitter:image:alt" content="AI 是怎么回事 · lucca"><!--/seo-->
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/ai.css?v=8">
+<link rel="stylesheet" href="../assets/ai.css?v=9">
 <style>@font-face{font-family:"Lucca Title";src:url(../assets/fonts/loop.woff2) format("woff2");font-weight:400;font-display:swap;ascent-override:108%;descent-override:21.5%}</style>
 <style>
 .lanes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 4px}
@@ -18,10 +18,10 @@
 .sc.th{border-style:dashed}.sc.act{border-color:var(--accent)}.sc.obs{border-color:var(--blue)}.sc.err{border-color:var(--accent);background:var(--soft)}.sc.end{border-color:var(--green);border-width:2px}.sc.stop{border-color:var(--gold);background:var(--gold-soft)}
 .sc pre{margin:4px 0 0;font:var(--code)/1.6 var(--mono);white-space:break-spaces;overflow-wrap:anywhere}
 .slog{display:flex;flex-direction:column;gap:8px;margin:10px 0;max-height:440px;overflow:auto;padding-right:2px}
-.pad{border:1px solid var(--line);border-radius:4px;background:var(--card);padding:8px 11px;margin:10px 0;font-size:14px;line-height:1.7}
-.pad h4{margin:0 0 4px;font-size:13px;color:var(--sub);font-weight:600}
+.pad{border:1px solid var(--line);border-radius:4px;background:var(--card);padding:8px 11px;margin:10px 0;font-size:var(--caption);line-height:1.7}
+.pad h4{margin:0 0 4px;font-size:.875rem;color:var(--sub);font-weight:600}
 .pad ul{list-style:none;padding:0!important;margin:0}
-.pad li{margin:2px 0;padding-left:22px;position:relative}
+.pad li{margin:2px 0;padding-left:1.375em;position:relative}
 .pad li:before{content:"○";position:absolute;left:2px;color:var(--sub)}
 .pad li.ok:before{content:"✓";color:var(--green);font-weight:700}
 .pad li.x:before{content:"!";color:var(--accent);font-weight:700}
@@ -29,7 +29,7 @@
 .meter{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}
 .meter i{width:22px;height:10px;border-radius:3px;background:var(--line)}
 .meter i.u{background:var(--accent)}
-.flowbox{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0;font-size:13.5px}
+.flowbox{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0;font-size:var(--caption)}
 .flowbox span{padding:6px 9px;border-radius:4px;border:1px solid var(--line);background:var(--bg)}
 .flowbox span.hot{border-color:var(--accent);background:var(--soft)}
 .flowbox span.bad{border-color:var(--accent);color:var(--accent);text-decoration:line-through}
@@ -219,7 +219,7 @@ var _hmt = _hmt || [];
  <a href="../tools/"><small>← 上一篇</small>工具调用</a>
  <a class="nx" href="../context-eng/"><small>下一篇 →</small>上下文工程</a>
 </div>
-<h2 id="refs" style="font-size:18px"><span class="k">参考</span>想看原版的话</h2>
+<h2 id="refs"><span class="k">参考</span>想看原版的话</h2>
 <ol class="refs">
 <li>Anthropic，<a href="https://www.anthropic.com/research/building-effective-agents" rel="noopener">Building effective agents</a>（2024）。智能体的定义、五种工作流、「先用最简单的办法」。</li>
 <li>Yao 等，<a href="https://arxiv.org/abs/2210.03629" rel="noopener">ReAct: Synergizing Reasoning and Acting in Language Models</a>（2022）。想法—行动—观察。</li>

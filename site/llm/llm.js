@@ -137,7 +137,11 @@ renderTok();
   const op=v=>(.25+v*.75).toFixed(2);
   const cands=[['好',.48],['不错',.22],['冷',.13],['晴朗',.09],['……',.08]];
   const defs=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker>
-  <style>#pipe .st{opacity:0;transition:opacity .5s}#pipe .lab{font-size:13px;fill:var(--sub)}#pipe .bx{fill:var(--card);stroke:var(--line)}#pipe .tx{font-size:17px;fill:var(--ink)}#pipe .pbar{transform-box:fill-box;transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}#pipe.s4on .pbar{transform:scaleX(1)}#pipe .flow{stroke-dasharray:5 5;animation:dash 1s linear 2}#pipe.paused .flow{animation-play-state:paused}@keyframes dash{to{stroke-dashoffset:-20}}</style></defs>`;
+  <style>#pipe .st{opacity:0;transition:opacity .5s}#pipe .lab{font-size:13px;fill:var(--sub)}#pipe .bx{fill:var(--card);stroke:var(--line)}#pipe .tx{font-size:17px;fill:var(--ink)}#pipe .pbar{transform-box:fill-box;transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}#pipe.s4on .pbar{transform:scaleX(1)}
+  #pipe .flow{stroke-dasharray:5 5}
+  #pipe .current .flow{animation:dash 1s linear 2}
+  #pipe.paused .flow{animation-play-state:paused}
+  @keyframes dash{to{stroke-dashoffset:-20}}</style></defs>`;
   function wide(){
     let h=defs;
     [['① 切 token',50],['② 变向量',160],['③ 注意力 × 很多层',315],['④ 概率',490],['⑤ 抽一个',600]].forEach(([t,x],i)=>h+=`<text class="lab st g${i+1}" x="${x}" y="22" text-anchor="middle">${t}</text>`);
@@ -181,8 +185,17 @@ renderTok();
    '⑤ 按概率抽中「好」，接到句尾。整句再送回模型，继续猜下一个。'];
   const cap=$('#pipe-cap'),play=$('#pipe-play'),dotsBox=$('#pipe-dots');let step=0,timer=null,mode='';
   const dots=caps.map((c,i)=>{const b=el('button','dot');b.setAttribute('aria-label','第 '+i+' 步');b.textContent=i?i:'始';b.onclick=()=>{stop();show(i);};dotsBox.append(b);return b;});
-  function build(){const m=svg.parentElement.clientWidth<560?'tall':'wide';if(m===mode)return;mode=m;const [vb,h]=m==='tall'?tall():wide();svg.setAttribute('viewBox',vb);svg.innerHTML=h;show(step,true);}
-  function show(s,instant){step=s;for(let i=1;i<=5;i++)svg.querySelectorAll('.g'+i).forEach(g=>g.style.opacity=i<=s?1:0);svg.classList.toggle('s4on',s>=4);cap.textContent=caps[s];dots.forEach((d,i)=>d.classList.toggle('on',i===s));}
+  function build(){const m=svg.parentElement.clientWidth<560?'tall':'wide';if(m===mode)return;mode=m;const [vb,h]=m==='tall'?tall():wide();svg.setAttribute('viewBox',vb);svg.innerHTML=h;show(step);}
+  function show(s){
+    step=s;
+    for(let i=1;i<=5;i++)svg.querySelectorAll('.g'+i).forEach(g=>{
+      g.style.opacity=i<=s?1:0;
+      g.classList.toggle('current',i===s);
+    });
+    svg.classList.toggle('s4on',s>=4);
+    cap.textContent=caps[s];
+    dots.forEach((d,i)=>d.classList.toggle('on',i===s));
+  }
   function stop(){clearInterval(timer);timer=null;play.textContent='播放';}
   function start(){if(step>=5)show(0);timer=setInterval(()=>{if(step>=5){stop();return;}show(step+1);},2600);play.textContent='暂停';}
   play.onclick=()=>timer?stop():start();
@@ -331,9 +344,9 @@ renderTok();
     if(d.length>8)cands.append(el('div','lbl',`……还有 ${d.length-8} 个概率更小的候选没列出来。`));
     // softmax 表
     const top=d.slice(0,4);
-    let h=`<table style="width:100%;border-collapse:collapse;font-size:13px;min-width:420px"><thead><tr style="color:var(--sub);text-align:right"><th style="text-align:left;padding:4px">候选</th><th>出现次数</th><th>分数 = ln(次数)</th><th>÷ 温度 ${T.toFixed(1)}</th><th>e 的次方</th><th>概率</th></tr></thead><tbody>`;
+    let h=`<table style="width:100%;border-collapse:collapse;font-size:.875rem;min-width:26.25rem"><thead><tr style="color:var(--sub);text-align:right"><th style="text-align:left;padding:4px">候选</th><th>出现次数</th><th>分数 = ln(次数)</th><th>÷ 温度 ${T.toFixed(1)}</th><th>e 的次方</th><th>概率</th></tr></thead><tbody>`;
     const Zall=d.reduce((s,a)=>s+Math.exp(a.s/T),0);
-    top.forEach(a=>{const e=Math.exp(a.s/T);h+=`<tr style="text-align:right;border-top:1px solid var(--line)"><td style="text-align:left;padding:5px 4px;font-size:15px">${a.w.replace(/</g,'&lt;')}</td><td>${a.c}</td><td>${a.s.toFixed(2)}</td><td>${(a.s/T).toFixed(2)}</td><td>${e<1000?e.toFixed(2):e.toExponential(1)}</td><td style="color:var(--accent);font-weight:600">${(e/Zall*100).toFixed(1)}%</td></tr>`;});
+    top.forEach(a=>{const e=Math.exp(a.s/T);h+=`<tr style="text-align:right;border-top:1px solid var(--line)"><td style="text-align:left;padding:5px 4px;font-size:.9375rem">${a.w.replace(/</g,'&lt;')}</td><td>${a.c}</td><td>${a.s.toFixed(2)}</td><td>${(a.s/T).toFixed(2)}</td><td>${e<1000?e.toFixed(2):e.toExponential(1)}</td><td style="color:var(--accent);font-weight:600">${(e/Zall*100).toFixed(1)}%</td></tr>`;});
     h+=`</tbody></table><div class="lbl" style="margin-top:6px">概率 = 这一行的「e 的次方」÷ 所有 ${d.length} 个候选的「e 的次方」之和。${d.length>4?'表里只列了前 4 个。':''}</div>`;
     sm.innerHTML=h;
     return d;

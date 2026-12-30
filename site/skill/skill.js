@@ -6,8 +6,8 @@ const K=v=>v>=1000?(v/1000).toFixed(1).replace(/\.0$/,'')+'K':Math.round(v)+'';
 const segOn=(box,i)=>[...box.children].forEach((x,j)=>x.classList.toggle('on',j==i));
 /* ① */
 (function(){
-  const COL=['#8a8476','#2f6f8f','#b0812a','#a33a2b'],W=200000;let t=0;
-  function bar(id,parts){const b=$(id);b.innerHTML='';parts.forEach((v,i)=>{const s=el('i');s.style.background=COL[i];s.style.width=Math.min(100,v/W*100)+'%';b.append(s);});}
+  const W=200000;let t=0;
+  function bar(id,parts){const b=$(id);b.innerHTML='';parts.forEach((v,i)=>{const s=el('i','k'+(i+1));s.style.width=Math.min(100,v/W*100)+'%';b.append(s);});}
   function run(){const n=+$('#pd-n').value;$('#pd-nv').textContent=n;
     const all=20000+n*100+n*3000+n*4000;
     const used=t==0?0:1,ref=t==2?4000:0;

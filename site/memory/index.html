@@ -9,7 +9,7 @@
 <title>记忆与子任务 · AI 是怎么回事 · lucca</title>
 <!--seo--><meta name="description" content="记忆与子任务：智能体怎样记住该记的事，什么时候该把任务拆给多个子智能体。"><link rel="canonical" href="https://ai.lucca.top/memory/"><meta property="og:type" content="article"><meta property="og:site_name" content="AI 是怎么回事 · lucca"><meta property="og:title" content="记忆与子任务 · AI 是怎么回事 · lucca"><meta property="og:description" content="记忆与子任务：智能体怎样记住该记的事，什么时候该把任务拆给多个子智能体。"><meta property="og:url" content="https://ai.lucca.top/memory/"><meta property="og:locale" content="zh_CN"><meta property="og:image" content="https://ai.lucca.top/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI 是怎么回事 · lucca"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ai.lucca.top/og.png"><meta name="twitter:image:alt" content="AI 是怎么回事 · lucca"><!--/seo-->
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/ai.css?v=8">
+<link rel="stylesheet" href="../assets/ai.css?v=9">
 <style>@font-face{font-family:"Lucca Title";src:url(../assets/fonts/memory.woff2) format("woff2");font-weight:400;font-display:swap;ascent-override:108%;descent-override:21.5%}</style>
 <style>
 .mem{display:grid;gap:6px;margin:10px 0}
@@ -18,11 +18,9 @@
 .mr .sc{font:600 .875rem var(--mono);color:var(--sub)}
 .mr.top{border-color:var(--green);background:var(--blue-soft)}.mr.top .sc{color:var(--green)}
 .mr.dim{color:var(--sub);border-style:dashed}.mr.bad{border-color:var(--accent);background:var(--soft)}
-.verdict{border-radius:4px;padding:9px 12px;margin:10px 0;font-size:15px;line-height:1.7;border:1px solid var(--line)}
-.verdict.ok{border-color:var(--green)}.verdict.bad{border-color:var(--accent);background:var(--soft)}
-.ag{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}
-.ag div{border:1px solid var(--line);border-radius:4px;padding:8px 10px;background:var(--bg);font-size:13.5px;line-height:1.55}
-.ag b{display:block;font-size:13px;color:var(--sub)}
+.ag{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(8.125rem,100%),1fr));gap:8px;margin:10px 0}
+.ag div{border:1px solid var(--line);border-radius:4px;padding:8px 10px;background:var(--bg);font-size:var(--caption);line-height:1.55}
+.ag b{display:block;font-size:.875rem;color:var(--sub)}
 .ag .x{border-color:var(--accent);background:var(--soft)}.ag .y{border-color:var(--green)}
 </style>
 <script>
@@ -151,7 +149,7 @@ var _hmt = _hmt || [];
  <a href="../plugins/"><small>← 上一篇</small>扩展与插件</a>
  <a class="nx" href="../computer-use/"><small>下一篇 →</small>会用电脑的智能体</a>
 </div>
-<h2 id="refs" style="font-size:18px"><span class="k">参考</span>想看原版的话</h2>
+<h2 id="refs"><span class="k">参考</span>想看原版的话</h2>
 <ol class="refs">
 <li>Packer 等，<a href="https://arxiv.org/abs/2310.08560" rel="noopener">MemGPT: Towards LLMs as Operating Systems</a>（2023 年 10 月）。虚拟上下文管理。</li>
 <li>Park 等，<a href="https://arxiv.org/abs/2304.03442" rel="noopener">Generative Agents: Interactive Simulacra of Human Behavior</a>（2023 年 4 月）。25 个居民、记忆流、新近/重要/相关打分（0.995 衰减、等权）、反思阈值 150。</li>

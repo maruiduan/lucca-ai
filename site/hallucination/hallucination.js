@@ -15,7 +15,7 @@ const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim
   function draw(){const d=Q[qi].d;let r=Math.random();for(const [w,p] of d){r-=p;if(r<=0)return w==='其他日期'?OTHER[Math.floor(Math.random()*OTHER.length)]:w==='其他'?'杜牧':w;}return d[0][0];}
   function render(){const x=Q[qi];$('#fam-prompt').textContent=x.q;bars($('#fam-bars'),x.d.map(([w,p])=>({w,p})));$('#fam-ans').innerHTML='';$('#fam-cap').textContent='';}
   $('#fam-ask').onclick=()=>{const a=[];for(let i=0;i<5;i++)a.push(draw());const box=$('#fam-ans');box.innerHTML='';
-    a.forEach((w,i)=>{const s=el('span',null,'');s.textContent=w;s.style.cssText='width:auto;padding:0 8px;height:32px;font-size:13px;background:var(--blue);animation-delay:'+(i*80)+'ms';box.append(s);});
+    a.forEach(w=>box.append(el('span',null,w)));
     const u=new Set(a).size;$('#fam-cap').textContent=u===1?`5 次答案完全一样（${a[0]}）：概率表很「尖」，模型有把握。`:`5 次给出了 ${u} 种答案，每次都说得很肯定：概率表很「平」，它其实不知道，只是每次都抽了一个写出来。`;};
   render();
 })();

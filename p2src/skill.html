@@ -1,22 +1,17 @@
-{"n":13,"short":"Skill","js":"skill.js","description":"Agent Skill 是什么：一个带说明文件的文件夹，内容分三层、用到才读，让智能体省上下文地掌握新本事。","version":2}
+{"n":13,"short":"Skill","js":"skill.js","description":"Agent Skill 是什么：一个带说明文件的文件夹，内容分三层、用到才读，让智能体省上下文地掌握新本事。","version":3}
 <style>
-.stack{display:flex;height:30px;border-radius:4px;overflow:hidden;border:1px solid var(--line);background:var(--bg);margin:6px 0 2px}
-.stack i{display:block;height:100%;transition:width .45s ease;min-width:0}
-.blbl{font-size:13px;color:var(--sub);margin-top:8px}
-.lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--sub);margin:4px 0}
-.lg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;background:var(--c)}
-.k1{--c:#8a8476}.k2{--c:#2f6f8f}.k3{--c:#b0812a}.k4{--c:#a33a2b}
+.stack{height:30px;margin:6px 0 2px}
+.blbl{font-size:.875rem;color:var(--sub);margin-top:8px}
+.k1{--c:var(--edge)}.k2{--c:var(--blue)}.k3{--c:var(--gold)}.k4{--c:var(--accent)}
 .sk{display:grid;gap:6px;margin:10px 0}
-.ski{border:1px solid var(--line);border-radius:4px;padding:7px 10px;background:var(--bg);font-size:14px;line-height:1.55;transition:all .3s}
-.ski code{font-weight:600}.ski small{display:block;color:var(--sub)}
+.ski{min-width:0;border:1px solid var(--line);border-radius:4px;padding:7px 10px;background:var(--bg);font-size:var(--caption);line-height:1.55;transition:all .3s}
+.ski code{font-weight:600;overflow-wrap:anywhere}.ski small{display:block;font-size:.875rem;color:var(--sub)}
 .ski.hit{border-color:var(--green);background:var(--blue-soft)}
 .ski.wrong{border-color:var(--accent);background:var(--soft)}
-.fld{display:block;font-size:13px;color:var(--sub);margin:8px 0 3px}
+.fld{display:block;font-size:.875rem;color:var(--sub);margin:8px 0 3px}
 .fld input,.fld textarea{display:block;width:100%;box-sizing:border-box;margin-top:3px;font:1rem/1.5 var(--mono)}
-.rules{list-style:none;padding:0;margin:8px 0;font-size:14px;line-height:1.7}
+.rules{list-style:none;padding:0;margin:8px 0;font-size:var(--caption);line-height:1.7}
 .rules li.bad{color:var(--accent)}
-.verdict{border-radius:4px;padding:9px 12px;margin:10px 0;font-size:15px;line-height:1.7;border:1px solid var(--line)}
-.verdict.ok{border-color:var(--green)}.verdict.bad{border-color:var(--accent);background:var(--soft)}
 </style>
 <h1>Skill：把经验写成一本「用时才翻」的说明书</h1>
 <p class="meta-line"><span>第二部分 · 智能体</span><span>第 5 篇</span><span>约 14 分钟</span><span>4 个小实验</span></p>
@@ -143,7 +138,7 @@ description: 按市场部格式撰写周报。用户提到"周报"、
  <a href="../mcp/"><small>← 上一篇</small>MCP</a>
  <a class="nx" href="../plugins/"><small>下一篇 →</small>扩展与插件</a>
 </div>
-<h2 id="refs" style="font-size:18px"><span class="k">参考</span>想看原版的话</h2>
+<h2 id="refs"><span class="k">参考</span>想看原版的话</h2>
 <ol class="refs">
 <li>Anthropic，<a href="https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills" rel="noopener">Equipping agents for the real world with Agent Skills</a>（2025 年 10 月 16 日）。文件夹结构、三层渐进披露、PDF 技能与 forms.md 的例子。</li>
 <li>Agent Skills，<a href="https://agentskills.io/specification" rel="noopener">Specification</a>。name/description 的限制、约 100 token 封面、正文建议不超过 5000 token 和 500 行、scripts/references/assets 目录。</li>

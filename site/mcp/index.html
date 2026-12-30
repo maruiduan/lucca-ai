@@ -9,12 +9,12 @@
 <title>MCP · AI 是怎么回事 · lucca</title>
 <!--seo--><meta name="description" content="MCP（模型上下文协议）是什么：AI 应用连接外部工具的统一接口，角色分工、一次调用的内容和工具投毒等风险。"><link rel="canonical" href="https://ai.lucca.top/mcp/"><meta property="og:type" content="article"><meta property="og:site_name" content="AI 是怎么回事 · lucca"><meta property="og:title" content="MCP · AI 是怎么回事 · lucca"><meta property="og:description" content="MCP（模型上下文协议）是什么：AI 应用连接外部工具的统一接口，角色分工、一次调用的内容和工具投毒等风险。"><meta property="og:url" content="https://ai.lucca.top/mcp/"><meta property="og:locale" content="zh_CN"><meta property="og:image" content="https://ai.lucca.top/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI 是怎么回事 · lucca"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ai.lucca.top/og.png"><meta name="twitter:image:alt" content="AI 是怎么回事 · lucca"><!--/seo-->
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/ai.css?v=8">
+<link rel="stylesheet" href="../assets/ai.css?v=9">
 <style>@font-face{font-family:"Lucca Title";src:url(../assets/fonts/mcp.woff2) format("woff2");font-weight:400;font-display:swap;ascent-override:108%;descent-override:21.5%}</style>
 <style>
 .mx{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
 .mx svg{width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
-.mx figcaption{font-size:12.5px;color:var(--sub);text-align:center;margin-top:2px}
+.mx figcaption{font-size:.875rem;color:var(--sub);text-align:center;margin-top:2px}
 .mx line{stroke:var(--accent);stroke-width:1;opacity:.55}.mx .hub{fill:var(--blue)}.mx text{fill:var(--on-fill)}
 .mx .a{fill:var(--gold)}.mx .t{fill:var(--green)}
 .seq{display:grid;gap:8px;margin:10px 0}
@@ -23,13 +23,11 @@
 .sq .who{font-size:.875rem;color:var(--sub)}.sq .who b{color:var(--ink)}
 .sq pre{font:var(--code)/1.6 var(--mono);white-space:break-spaces;overflow-wrap:anywhere;margin:6px 0 0;color:var(--blue)}
 .qz{display:grid;gap:8px;margin:10px 0}
-.qi{border:1px solid var(--line);border-radius:4px;padding:8px 10px;background:var(--bg);font-size:14.5px;line-height:1.6}
-.qi .seg{margin-top:6px}.qi .fb{font-size:13px;color:var(--sub);margin-top:4px;min-height:0}
+.qi{border:1px solid var(--line);border-radius:4px;padding:8px 10px;background:var(--bg);font-size:var(--caption);line-height:1.6}
+.qi .seg{margin-top:6px}.qi .fb{font-size:.875rem;color:var(--sub);margin-top:4px;min-height:0}
 .qi.ok{border-color:var(--green)}.qi.no{border-color:var(--accent)}
 .two{display:grid;grid-template-columns:1fr;gap:8px}
 @media(min-width:700px){.two{grid-template-columns:1fr 1fr}}
-.verdict{border-radius:4px;padding:9px 12px;margin:10px 0;font-size:15px;line-height:1.7;border:1px solid var(--line)}
-.verdict.ok{border-color:var(--green)}.verdict.bad{border-color:var(--accent);background:var(--soft)}
 .chk{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 </style>
 <script>
@@ -165,7 +163,7 @@ var _hmt = _hmt || [];
  <a href="../context-eng/"><small>← 上一篇</small>上下文工程</a>
  <a class="nx" href="../skill/"><small>下一篇 →</small>Skill</a>
 </div>
-<h2 id="refs" style="font-size:18px"><span class="k">参考</span>想看原版的话</h2>
+<h2 id="refs"><span class="k">参考</span>想看原版的话</h2>
 <ol class="refs">
 <li>Anthropic，<a href="https://www.anthropic.com/news/model-context-protocol" rel="noopener">Introducing the Model Context Protocol</a>（2024 年 11 月 25 日）。</li>
 <li>MCP 官方规范 <a href="https://modelcontextprotocol.io/specification/2026-07-28" rel="noopener">2026‑07‑28 版</a> 及其<a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog" rel="noopener">变更记录</a>：主机/客户端/服务器、JSON‑RPC 2.0、工具/资源/提示模板、去掉 initialize 握手、弃用 roots 与 sampling、tools/list 固定顺序。</li>

@@ -53,8 +53,9 @@ python3 scripts/build_fonts.py --check
 ```
 
 The builder verifies the input TTF hash. Both modes check the hashes of
-`OFL.txt` and `NOTICE.txt`. The offline check flags missing or orphaned subsets,
-compares each Unicode map with the page headings and checks font names,
+`OFL.txt` and `NOTICE.txt` and report orphaned subsets. A source build stops
+before writing if any orphaned files remain. The offline check also flags missing
+subsets, compares each Unicode map with the page headings and checks font names,
 weight and the 40 KiB limit per page. Check in the subsets under
 `site/assets/fonts/`. Normal builds and CI use them directly. The stamp step
 rewrites their URLs in the HTML.

@@ -98,7 +98,7 @@ function segs(box,items,cur,cb){items.forEach(([k,n])=>{const b=el('button',k===
     [['acc','--green',YA],['len','--blue',YL]].forEach(([k,col,Y])=>{c.strokeStyle=css(col);c.lineWidth=3;c.beginPath();hist.forEach((h,i)=>i?c.lineTo(X(i),Y(h[k])):c.moveTo(X(i),Y(h[k])));c.stroke();});}
   function render(cap){const p=pi(),s=stat(p);
     bars($('#rl-bars'),S.map((x,i)=>({w:'①②③④'[i]+x.n,p:p[i],label:(p[i]*100).toFixed(0)+'%'})));
-    $('#rl-bars').querySelectorAll('.w').forEach((w,i)=>{w.style.fontSize='14px';w.title=`答对率 ${S[i].acc*100}%，约 ${S[i].len} token`;});
+    $('#rl-bars').querySelectorAll('.w').forEach((w,i)=>{w.title=`答对率 ${S[i].acc*100}%，约 ${S[i].len} token`;});
     $('#rl-k0').textContent=hist.length-1;$('#rl-k1').textContent=(s.acc*100).toFixed(0)+'%';$('#rl-k2').textContent=Math.round(s.len);
     if(hist.length-1>=MAXR)cap+=` 已训练 ${MAXR} 轮：奖励只看答对，回答却从平均约 ${Math.round(hist[0].len)} 个 token 变成约 ${Math.round(s.len)} 个。在这个玩具里，长是因为「验算」本身更长又更准，这和 R1-Zero 回答自己越写越长是同一个道理。`;
     $('#rl-cap').textContent=cap;plot();

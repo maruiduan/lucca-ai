@@ -125,14 +125,13 @@ def main():
         if not parser.codes:
             raise SystemExit(f"{path}: no title text")
         pages["index" if home else path.parent.name] = parser.codes
+    expected = {f"{slug}.woff2" for slug in pages}
+    actual = {path.name for path in FONTS.glob("*.woff2")}
+    missing, orphaned = sorted(expected - actual), sorted(actual - expected)
+    if orphaned or (not source and missing):
+        raise SystemExit(f"Font files mismatch, missing {missing}, orphaned {orphaned}")
     if source:
         data = static_font(source, set.union(*pages.values()))
-    else:
-        expected = {f"{slug}.woff2" for slug in pages}
-        actual = {path.name for path in FONTS.glob("*.woff2")}
-        if expected != actual:
-            raise SystemExit(f"Font files mismatch, missing {sorted(expected - actual)}, "
-                             f"orphaned {sorted(actual - expected)}")
     for slug, codes in pages.items():
         path = FONTS / f"{slug}.woff2"
         woff2 = render(data, slug, codes) if source else path.read_bytes()

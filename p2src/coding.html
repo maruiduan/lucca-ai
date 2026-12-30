@@ -1,12 +1,10 @@
 {"n":17,"short":"编程智能体","js":"coding.js","description":"编程智能体：完整走一遍读代码、改代码、跑测试修 bug 的过程，以及 AI 编程到底让程序员快了还是慢了。","version":2}
 <style>
 .tr{display:grid;gap:6px;margin:10px 0}
-.tc{border:1px solid var(--line);border-radius:4px;padding:7px 10px;background:var(--bg);font-size:14px;line-height:1.55}
+.tc{min-width:0;border:1px solid var(--line);border-radius:4px;padding:7px 10px;background:var(--bg);font-size:var(--caption);line-height:1.55}
 .tc.off{display:none}.tc.cur{border-color:var(--accent);background:var(--soft)}
-.tc .h{font-size:12px;color:var(--sub)}.tc code{display:block;white-space:break-spaces;overflow-wrap:anywhere;margin-top:3px}
+.tc .h{font-size:.875rem;color:var(--sub)}.tc code{display:block;white-space:break-spaces;overflow-wrap:anywhere;margin-top:3px}
 .tc .ok{color:var(--green);font-weight:600}.tc .no{color:var(--accent);font-weight:600}
-.verdict{border-radius:4px;padding:9px 12px;margin:10px 0;font-size:15px;line-height:1.7;border:1px solid var(--line)}
-.verdict.ok{border-color:var(--green)}.verdict.bad{border-color:var(--accent);background:var(--soft)}
 .hb{display:grid;gap:8px;margin:10px 0}
 .hb .t{position:relative;height:18px;border-radius:5px;background:var(--bg);border:1px solid var(--line)}
 .hb .t:before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--ink);opacity:.4}
@@ -113,7 +111,7 @@
  <a href="../computer-use/"><small>← 上一篇</small>会用电脑的智能体</a>
  <a class="nx" href="../frameworks/"><small>下一篇 →</small>LangChain 等框架</a>
 </div>
-<h2 id="refs" style="font-size:18px"><span class="k">参考</span>想看原版的话</h2>
+<h2 id="refs"><span class="k">参考</span>想看原版的话</h2>
 <ol class="refs">
 <li>Yang 等，<a href="https://arxiv.org/abs/2405.15793" rel="noopener">SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering</a>（2024 年 5 月）。ACI、SWE-bench 12.5%。</li>
 <li>Jimenez 等，<a href="https://arxiv.org/abs/2310.06770" rel="noopener">SWE-bench</a>（2023）。12 个 Python 项目的 2294 个真实问题。</li>

@@ -6,7 +6,7 @@ const K=v=>v>=1000?(v/1000).toFixed(v>=10000?1:2).replace(/\.?0+$/,'')+'M':(v>=1
 
 /* ① 预算 */
 (function(){
-  const COL=['#8a8476','#2f6f8f','#b0812a','#4f7a4a','#a33a2b','#7a5aa0'],W=200,BASE=[3,12,4];
+  const W=200,BASE=[3,12,4];
   let trim=false,cmp=false;
   function sim(n){const tool=trim?1.5:6;let conv=0,res=0,sum=0,tot=0,comp=0,over=false;
     for(let i=1;i<=n;i++){conv+=.8;res+=tool;let cur=19+conv+res+sum;
@@ -15,7 +15,7 @@ const K=v=>v>=1000?(v/1000).toFixed(v>=10000?1:2).replace(/\.?0+$/,'')+'M':(v>=1
     return {seg:[...BASE,conv,res,sum],cur:19+conv+res+sum,tot,comp,over};}
   function run(){const n=+$('#bud-n').value;$('#bud-nv').textContent=n;const r=sim(n);
     const bar=$('#bud-bar');bar.innerHTML='';
-    r.seg.forEach((v,i)=>{const s=el('i');s.style.background=COL[i];s.style.width=Math.min(100,v/W*100)+'%';bar.append(s);});
+    r.seg.forEach((v,i)=>{const s=el('i','k'+(i+1));s.style.width=Math.min(100,v/W*100)+'%';bar.append(s);});
     if(cmp){const l=el('span','lim');l.style.left='80%';bar.append(l);}
     const pct=r.cur/W*100;$('#bud-pct').textContent='占窗口 '+(pct>100?'100%+':pct.toFixed(0)+'%');
     $('#bud-cur').textContent=K(Math.min(r.cur,W))+(r.cur>W?' 超限':'');$('#bud-tot').textContent=K(r.tot);

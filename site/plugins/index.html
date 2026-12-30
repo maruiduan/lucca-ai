@@ -9,7 +9,7 @@
 <title>扩展与插件 · AI 是怎么回事 · lucca</title>
 <!--seo--><meta name="description" content="扩展与插件：从 2023 年的 ChatGPT 插件到今天把命令、Skill、MCP、钩子打成一个包的插件。"><link rel="canonical" href="https://ai.lucca.top/plugins/"><meta property="og:type" content="article"><meta property="og:site_name" content="AI 是怎么回事 · lucca"><meta property="og:title" content="扩展与插件 · AI 是怎么回事 · lucca"><meta property="og:description" content="扩展与插件：从 2023 年的 ChatGPT 插件到今天把命令、Skill、MCP、钩子打成一个包的插件。"><meta property="og:url" content="https://ai.lucca.top/plugins/"><meta property="og:locale" content="zh_CN"><meta property="og:image" content="https://ai.lucca.top/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI 是怎么回事 · lucca"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ai.lucca.top/og.png"><meta name="twitter:image:alt" content="AI 是怎么回事 · lucca"><!--/seo-->
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/ai.css?v=8">
+<link rel="stylesheet" href="../assets/ai.css?v=9">
 <style>@font-face{font-family:"Lucca Title";src:url(../assets/fonts/plugins.woff2) format("woff2");font-weight:400;font-display:swap;ascent-override:108%;descent-override:21.5%}</style>
 <style>
 .chk{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
@@ -21,12 +21,10 @@
 @media (max-width:22rem){.cl{grid-template-columns:1fr}.cl .st{justify-self:start;white-space:normal}}
 .cl.blk{border-color:var(--green)}.cl.blk .st{color:var(--green);border-color:var(--green)}
 .cl.bad{border-color:var(--accent);background:var(--soft)}.cl.bad .st{color:var(--accent);border-color:var(--accent)}
-.verdict{border-radius:4px;padding:9px 12px;margin:10px 0;font-size:15px;line-height:1.7;border:1px solid var(--line)}
-.verdict.ok{border-color:var(--green)}.verdict.bad{border-color:var(--accent);background:var(--soft)}
 .tl{list-style:none;padding:0;margin:10px 0;border-left:2px solid var(--line)}
-.tl li{position:relative;padding:4px 0 10px 16px;font-size:15px;line-height:1.7}
+.tl li{position:relative;padding:4px 0 10px 16px;font-size:var(--caption);line-height:1.7}
 .tl li:before{content:"";position:absolute;left:-6px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
-.tl b{font-size:13px;color:var(--accent);display:block}
+.tl b{font-size:.875rem;color:var(--accent);display:block}
 </style>
 <script>
 var _hmt = _hmt || [];
@@ -142,7 +140,7 @@ var _hmt = _hmt || [];
  <a href="../skill/"><small>← 上一篇</small>Skill</a>
  <a class="nx" href="../memory/"><small>下一篇 →</small>记忆与子任务</a>
 </div>
-<h2 id="refs" style="font-size:18px"><span class="k">参考</span>想看原版的话</h2>
+<h2 id="refs"><span class="k">参考</span>想看原版的话</h2>
 <ol class="refs">
 <li>OpenAI，<a href="https://web.archive.org/web/20230323213712/openai.com/blog/chatgpt-plugins" rel="noopener">ChatGPT plugins</a>（2023 年 3 月 23 日，存档）。首批插件名单。</li>
 <li>OpenAI，<a href="https://openai.com/index/introducing-gpts/" rel="noopener">Introducing GPTs</a>（2023 年 11 月 6 日）。可带说明、额外知识和自定义动作（actions）；GPT 商店同月晚些时候上线。</li>

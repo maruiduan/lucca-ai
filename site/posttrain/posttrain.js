@@ -40,7 +40,7 @@ const RM={w:[0,0,0,0,0]};
   function render(){
     if(i>=P.length){$('#rm-prog').textContent=`标注完成（${choices.length} 次比较）。奖励模型学到的口味如下，小实验 ③ 会用它来打分。`;$('#rm-prompt').textContent='全部比较完了';$('#rm-pair').innerHTML='';return;}
     const x=P[i];$('#rm-prog').textContent=`第 ${i+1} / ${P.length} 题：哪个回答更好？点它。`;$('#rm-prompt').textContent=x.q;
-    const box=$('#rm-pair');box.innerHTML='';[['a','回答 A'],['b','回答 B']].forEach(([k,n])=>{const b=el('button');b.innerHTML=`<b style="font-size:12px;color:var(--sub)">${n}</b><br>`+esc(x[k].t);b.onclick=()=>{const o=k==='a'?'b':'a';choices.push([x[k].f,x[o].f]);i++;fit();showW();render();};box.append(b);});
+    const box=$('#rm-pair');box.innerHTML='';[['a','回答 A'],['b','回答 B']].forEach(([k,n])=>{const b=el('button');b.innerHTML=`<b class="lbl">${n}</b><br>`+esc(x[k].t);b.onclick=()=>{const o=k==='a'?'b':'a';choices.push([x[k].f,x[o].f]);i++;fit();showW();render();};box.append(b);});
   }
   $('#rm-skip').onclick=()=>{choices=P.map((x,j)=>TYP[j]==='a'?[x.a.f,x.b.f]:[x.b.f,x.a.f]);i=P.length;fit();showW();render();};
   $('#rm-reset').onclick=()=>{choices=[];i=0;RM.w=[0,0,0,0,0];showW();render();};

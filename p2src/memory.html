@@ -6,11 +6,9 @@
 .mr .sc{font:600 .875rem var(--mono);color:var(--sub)}
 .mr.top{border-color:var(--green);background:var(--blue-soft)}.mr.top .sc{color:var(--green)}
 .mr.dim{color:var(--sub);border-style:dashed}.mr.bad{border-color:var(--accent);background:var(--soft)}
-.verdict{border-radius:4px;padding:9px 12px;margin:10px 0;font-size:15px;line-height:1.7;border:1px solid var(--line)}
-.verdict.ok{border-color:var(--green)}.verdict.bad{border-color:var(--accent);background:var(--soft)}
-.ag{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}
-.ag div{border:1px solid var(--line);border-radius:4px;padding:8px 10px;background:var(--bg);font-size:13.5px;line-height:1.55}
-.ag b{display:block;font-size:13px;color:var(--sub)}
+.ag{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(8.125rem,100%),1fr));gap:8px;margin:10px 0}
+.ag div{border:1px solid var(--line);border-radius:4px;padding:8px 10px;background:var(--bg);font-size:var(--caption);line-height:1.55}
+.ag b{display:block;font-size:.875rem;color:var(--sub)}
 .ag .x{border-color:var(--accent);background:var(--soft)}.ag .y{border-color:var(--green)}
 </style>
 <h1>记忆与子任务：记住该记的，分出去该分的</h1>
@@ -119,7 +117,7 @@
  <a href="../plugins/"><small>← 上一篇</small>扩展与插件</a>
  <a class="nx" href="../computer-use/"><small>下一篇 →</small>会用电脑的智能体</a>
 </div>
-<h2 id="refs" style="font-size:18px"><span class="k">参考</span>想看原版的话</h2>
+<h2 id="refs"><span class="k">参考</span>想看原版的话</h2>
 <ol class="refs">
 <li>Packer 等，<a href="https://arxiv.org/abs/2310.08560" rel="noopener">MemGPT: Towards LLMs as Operating Systems</a>（2023 年 10 月）。虚拟上下文管理。</li>
 <li>Park 等，<a href="https://arxiv.org/abs/2304.03442" rel="noopener">Generative Agents: Interactive Simulacra of Human Behavior</a>（2023 年 4 月）。25 个居民、记忆流、新近/重要/相关打分（0.995 衰减、等权）、反思阈值 150。</li>
